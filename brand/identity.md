@@ -14,9 +14,15 @@ that leaves the deck for an interface becomes a token here first.
 
 ## 1 · The idea
 
-**Ink on slate, with no hue of its own.** Hierarchy comes from weight, size and space. Colour
-appears only where it carries information. The family's one exception is the SABCD grade
-colours (§7). Innovue's blue appears only on Innovue's own marks and cards (§8).
+**We're the ground. Others shine on it.** Patent knowledge is the foundation that products, deals
+and decisions are built on, and TIS Terrain looks like that: quiet, exact, dependable.
+
+- **The ground** is ink on slate, with no hue of its own. Hierarchy comes from weight, size and
+  space.
+- **Colour arrives with whoever stands on the ground**: a partner, the audience in the room, or a
+  result that matters. It enters through one treatment, the glow (§3), and never through TIS's own
+  elements.
+- **The voice matches:** say less, say it exactly, and let the work speak.
 
 ## 2 · Colour
 
@@ -59,7 +65,7 @@ grid, grey crop marks, dark TIS submark.
 **The accent is ink.** It marks the primary action (one per surface), the focus ring, the
 selected control, and the open row. It never marks data.
 
-## 3 · The two gradients
+## 3 · One light, one edge, one glow
 
 1. **The ground light**: the radial above, on the page ground only.
 2. **The silver edge**:
@@ -71,16 +77,35 @@ selected control, and the open row. It never marks data.
    - TIS-led cards in a deck;
    - in interfaces, **Find similar** and the **relevance score chip**.
 
-**The silver glow, decks only.** A TIS-led card keeps the silver edge and fills with
-`linear-gradient(180deg, <panel> 0%, <panel> 45%, #353C44 100%)`. Neutral cards stay flat, so
-the glow keeps marking what leads.
+### The glow: colour belongs to whoever shines
+
+One recipe, a metallic edge plus a fill rising from the foot, in different inks. Silver is ours;
+every other ink belongs to someone standing on the foundation.
+
+| Ink | Marks | Edge (135°, five stops) | Glow end |
+| --- | --- | --- | --- |
+| **Silver** | where TIS leads | `#3A4148 #C9D0D6 #4A5158 #9AA2AA #3A4148` | `#353C44` from 45% |
+| **Innovue blue** | a partner: the engine | `#296898 #B1DDFF #2677B2 #6CB2EC #296898` | `#142536` from 55% |
+| **Berkeley gold** | the audience in the room | `#7A6C34 #E8DCA0 #9C8A42 #DCC060 #7A6C34` | `#29281C` from 55% |
+| **Grade green** | a result that matters | `#3C5E4C #C6F5DA #4B7E63 #90CEAC #3C5E4C` | `#17342A` from 50% |
+
+- **The edge** is the ink at five stops, at 135°: dark, light, mid, light-mid, dark. This is the
+  silver edge's shape rebuilt in the new ink, so a new partner's colour is built the same way.
+- **The glow** keeps the card's own panel (`#1C2025`) to about half its height, then rises to a deep,
+  low-chroma tint of the ink.
+- **One colour glow per slide**, so it keeps meaning something. Neutral cards stay flat.
+- **TIS never glows in colour.** A partner's or a result's ink never reaches a TIS button, border,
+  tile or lockup.
+- The glow is a deck and marketing treatment. It reaches a product interface only by a decision
+  recorded here.
 
 ## 4 · The drawing sheet (decks)
 
 Every dark slide carries, in this order: the ground, the ground light, then one SVG:
 
 - **Dot grid:** a 32 × 32 pattern offset to `x=16 y=12`, with a dot of radius 1.3 in `#FFFFFF`.
-  The cover uses 12% opacity and content slides use 6%.
+  The cover and statement slides use 12% opacity and content slides use 6%. On light slides the
+  dot is `#252525` at 10% and the crop marks are `#9AA2AA`.
 - **Crop marks:** the four corners described in §2.
 
 ## 5 · Type
@@ -147,21 +172,29 @@ line, then the five small tiles with this one lit and the rest off, all over a `
 
 ## 7 · Colour that carries data
 
-**SABCD grades** are the family's one data hue. They print as letters, always beside the
-letter and never alone:
+**SABCD grades** are the family's data colour (proposed). Each grade has its own soft colour, set on
+its letter and never shown without it. The one grade a slide is about may take the grade-green glow
+(§3).
 
-| | Light | Dark |
+| Grade | Means | Dark ground |
 | --- | --- | --- |
-| S | `#8B6914` | `#D4AF37` |
-| A | `#047857` | `#34D399` |
-| B to D | `--text-2` | `--text-2` |
+| S | Top strategic patent | `#E3CB99` |
+| A | High-value core patent | `#A6DCBE` |
+| B | Practical technology patent | `#A4D5F7` |
+| C | General defensive patent | `#D0C5F8` |
+| D | Basic positioning patent | `#F3C2A3` |
+
+Light-ground values are still to set and check for contrast before any product uses them. Grading's
+old azure retires.
 
 Legal status prints as a word, never a coloured chip.
 
-## 8 · Innovue and IPTECH
+## 8 · Partners: Innovue, IPTECH and the audience
 
-TIS Terrain is the brand and Innovue is the engine: Innovue is named openly, and IPTECH is named
-as the analyst platform.
+Partners are who the foundation exists for, so they bring their own colour and TIS supplies the
+ground. TIS Terrain is the brand and Innovue is the engine: Innovue is named openly, and IPTECH is
+named as the analyst platform. An audience can take the same place: on the Berkeley ask slide,
+Berkeley's card glowed in its gold.
 
 - **Their marks** are used as supplied. Innovue's is in [`logos/innovue/`](logos/innovue/), in
   blue for light grounds and white for dark ones. IPTECH's is drawn in `#F0F0F0` on dark.
@@ -201,5 +234,7 @@ word is:
 | Reports | Terrain 報告 |
 | Portfolio | Terrain 管理 |
 
-A Chinese surface needs a CJK face (Noto Sans TC, in four subset files). It is added when the
-first one ships.
+**Chinese typeface (proposed): Noto Sans TC**, in one stack after Urbanist, at the same weights:
+400–500 for text and 600 for headings. On the web it ships as four subset files, and all four are
+needed or part of the character set falls back silently. It is added to `fonts/` with the first
+zh-TW surface.

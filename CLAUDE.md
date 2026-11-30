@@ -58,7 +58,9 @@ in `family/` and the shared look goes in `brand/`.
 
 **The brand.** Read `brand/identity.md` before touching anything visual: a slide, a page, a
 component.
-- Ink on slate, no hue of its own. The SABCD grade colours are the one data exception.
+- **We're the ground; others shine on it.** TIS Terrain is ink on slate with no hue of its own.
+  Colour arrives only with whoever stands on it (a partner, the audience, a result that matters),
+  through the glow (`identity.md` §3), one per slide, and never on a TIS element.
 - Two typefaces: Urbanist for words, Inconsolata for numbers.
 - Icons are Lucide only, because mixing sets shows in stroke and radius.
 
