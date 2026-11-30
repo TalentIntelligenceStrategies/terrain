@@ -157,13 +157,7 @@ for (const theme of ['light', 'dark']) {
   await esc(page);
   await step(page, 'export-menu' + t, async () => { if (!(await click(page, /^Export this record$/))) throw new Error('no record export'); });
   await esc(page);
-  await step(page, 'star' + t, async () => {
-    const s = page.locator('button[aria-label^="Star"]:visible').first();
-    if (!(await s.count())) throw new Error('no star control');
-    await s.click(); await page.waitForTimeout(800);
-  });
   await step(page, 'find-similar' + t, async () => { if (!(await click(page, /^Find similar$/, 12000))) throw new Error('no find similar'); await page.evaluate(() => scrollTo(0, 0)); });
-  await step(page, 'starred-set' + t, async () => { if (!(await click(page, /starred set/i, 3000))) throw new Error('no starred set'); });
   if (!isTouch) {
     await page.setViewportSize({ width: 390, height: 844 });
     await step(page, 'phone' + t, async () => { await page.waitForTimeout(1500); });

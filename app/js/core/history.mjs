@@ -7,18 +7,18 @@
  * on Tuesday, run again. So the masthead keeps a list of searches, each one
  * press away from running, and the engine is not asked for any of it.
  *
- * ═══ IT IS starred.mjs's STORAGE, AND FOR ITS REASONS ══════════════════════
+ * ═══ WHERE IT IS KEPT ══════════════════════════════════════════════════════
  * One browser on one machine, behind read() and write(), every access wrapped
  * because Safari in private mode throws on setItem, and a versioned payload so
  * a stored entry in a shape this file no longer writes is dropped rather than
- * drawn. When the session model arrives it replaces read() and write() and
- * nothing else changes. platform.md §10 item 2.
+ * drawn. When a session model arrives it replaces read() and write() and
+ * nothing else changes.
  *
  * ═══ THIRTY, AND THE SAME SEARCH ONCE ═════════════════════════════════════
  * Running the same sentence under the same field and mode again moves it to
  * the top rather than adding a second line: history is where you go back to,
  * and a list of one search ten times is a list with one thing in it. Thirty
- * is PI-VuePat's own cap, and a list longer than a menu holds is a page.
+ * is the live build's own cap, and a list longer than a menu holds is a page.
  */
 const KEY = 'terrain:history';
 const VERSION = 1;

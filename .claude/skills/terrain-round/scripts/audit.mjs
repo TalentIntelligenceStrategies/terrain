@@ -286,13 +286,6 @@ const J = {
     r.log.push('Clipboard after Copy citation:', '```', clip, '```', '');
     const out = await page.locator('a:visible', { hasText: /IPtech/ }).first().getAttribute('href').catch(() => null);
     r.log.push(`Open in IPtech goes to: ${out || '(not found)'}`, '');
-    await r.step('star', async () => {
-      const s = page.locator('button[aria-label^="Star"]:visible');
-      if (!(await s.count())) throw new Error('no star control: nothing can be collected');
-      for (const b of (await s.all()).slice(0, 3)) { await b.click(); await page.waitForTimeout(500); }
-    });
-    await r.step('starred-set', async () => { if (!(await click(page, /starred set/i, 2500))) throw new Error('no starred set'); });
-    await r.step('starred-download', async () => { if (!(await click(page, /^Download CSV$/, 2500))) throw new Error('no set download'); });
     await page.waitForTimeout(1500);
     for (const f of dl) {
       const head = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').slice(0, 6).join('\n') : '(not saved)';

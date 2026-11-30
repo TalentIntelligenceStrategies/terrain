@@ -105,10 +105,9 @@ async function loadPartials() {
    the arriving one — a leaving view is painted ABOVE the arriving one whenever
    it comes later in the DOM, which the work surface does and the home surface
    does not. */
-/* WHICH HASH LANDS ON WHICH VIEW. Two surfaces: home, and the results. A hash
-   that names a surface Terrain no longer has — #starred, #report, #account,
-   #billing, #help, from a bookmark or an old link — lands on home rather than
-   on nothing. */
+/* WHICH HASH LANDS ON WHICH VIEW. Two surfaces: home, and the results. Any
+   other hash, from a bookmark or an old link, lands on home rather than on
+   nothing. */
 function viewForHash(h) {
   if (h === 'work' || h.startsWith('set')) return 'work';
   return 'home';
