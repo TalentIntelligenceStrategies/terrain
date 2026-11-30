@@ -27,7 +27,7 @@ touches anything outside the region.
 import sys, os, io
 
 ROOT   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE = 'app/styles/tokens.css'
+SOURCE = 'brand/tokens.css'
 OPEN   = '/* ══ tokens · generated ══ */'
 CLOSE  = '/* ══ end tokens ══ */'
 
@@ -59,7 +59,7 @@ CLOSE  = '/* ══ end tokens ══ */'
 # somebody may open on its own, so it carries the bytes; that is the rule's
 # test, and app/index.html cannot meet it, so it links tokens.css instead.
 TARGETS = [
-    'design/previews/terrain-loading-lab.html',
+    'products/search/loading-lab.html',
 ]
 
 def read(p):

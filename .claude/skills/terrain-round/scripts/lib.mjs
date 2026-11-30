@@ -12,13 +12,14 @@ import path from 'node:path';
 import fs from 'node:fs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
+export const SEARCH = path.join(ROOT, 'products', 'search');
 export const THEIRS = 'https://terrain.innovue.ltd/VuePat/';
 /* The path their build is served under ('VuePat'), from its address. A mirror
    records the address it was taken from, so an older round's mirror still
    serves under its own path. */
 export const baseOf = url => new URL(url).pathname.replace(/^\/|\/$/g, '');
 export const BASE = baseOf(THEIRS);
-export const OURS_LOCAL = 'http://127.0.0.1:8765/app/';
+export const OURS_LOCAL = 'http://127.0.0.1:8765/products/search/app/';
 export const QUERY = 'A semiconductor package with a through-silicon via and a heat spreader that reduces warpage';
 
 export function args() {
@@ -34,7 +35,7 @@ export function args() {
 
 export function roundDir(n, ...sub) {
   if (!n) die('--round N is required');
-  const d = path.join(ROOT, 'visual-reference', 'innovue-build', `round-${n}`, ...sub);
+  const d = path.join(SEARCH, 'rounds', `round-${n}`, ...sub);
   fs.mkdirSync(d, { recursive: true });
   return d;
 }
@@ -227,7 +228,7 @@ export async function openRecord(page) {
    by the first route change. The init script appends it at DOMContentLoaded and
    a MutationObserver puts it back if it is ever removed. */
 export function readOverlay(round, item, without = []) {
-  const dir = path.join(ROOT, 'design', 'overlays', `round-${round}`);
+  const dir = path.join(SEARCH, 'overlays', `round-${round}`);
   if (!fs.existsSync(dir)) die(`${path.relative(ROOT, dir)} does not exist`);
   const files = fs.readdirSync(dir)
     /* A variant (R1-09a) also takes its item's shared files (R1-09.js). */

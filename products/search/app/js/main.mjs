@@ -236,7 +236,7 @@ boot().catch(err => {
       color:var(--text-1);background:var(--surface-sunken);
       border-block-end:1px solid var(--text-1);white-space:pre-wrap">` +
     `app/ did not boot.\n\n${err && err.message}\n\n` +
-    `Serve the repository root over http and open /app/ — a module script is ` +
+    `Serve the repository root over http and open /products/search/app/ — a module script is ` +
     `CORS-fetched and a file:// origin is opaque, so opening index.html from ` +
     `the filesystem cannot work.</pre>`);
 });

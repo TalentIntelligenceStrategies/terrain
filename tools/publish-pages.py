@@ -10,11 +10,18 @@ at a frozen file. Every refusal below is a thing that has to be true before a
 stranger can open the result.
 
 ═══ WHAT GOES UP, AND WHY EACH PIECE ══════════════════════════════════════════
-  app/      the product
-  demo/     the fake engine — the seam has to survive, because a corpus that
+  app/      the product         (from products/search/app/)
+  demo/     the fake engine     (from products/search/demo/) — the seam has to survive, because a corpus that
             fails to load must fall back rather than show a dead page
   brand/    fonts and the two Innovue marks the attribution line renders
   corpus/   engine.mjs · data.mjs · figures/ · thumbs/ AND NOTHING ELSE
+            (from products/search/corpus/)
+
+THE PUBLISHED TREE KEEPS ITS OLD SHAPE so the shared URL, /terrain/app/, does
+not move. In the repository the app sits three levels below brand/ and links
+it as '../../../brand/'; on the site it sits one level below, so every staged
+app/ file has that one prefix rewritten to '../brand/', and a staged file that
+still carries it is refused.
 
 WHAT STAYS LOCAL IS NAMED RATHER THAN FILTERED. corpus/raw/ (58M of scraped
 HTML) and corpus/patents/ (19M of intermediate JSON) are build inputs the app
@@ -35,10 +42,12 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SEARCH = ROOT / 'products' / 'search'
 BRANCH = 'gh-pages'
 
-# Whole directories that go up as they are.
-TREES = ['app', 'demo', 'brand']
+# Whole directories that go up as they are: published name -> source.
+TREES = {'app': SEARCH / 'app', 'demo': SEARCH / 'demo', 'brand': ROOT / 'brand'}
+REPO_BRAND, SITE_BRAND = '../../../brand/', '../brand/'
 
 # corpus/ is named file by file, because it is the one directory where what
 # stays back is larger than what goes.
@@ -74,10 +83,10 @@ def checks():
 
     # 3 · THE CORPUS IS PRESENT AND IS THE RUNTIME SET.
     for f in CORPUS_FILES:
-        if not (ROOT / 'corpus' / f).is_file():
+        if not (SEARCH / 'corpus' / f).is_file():
             refuse(f'corpus/{f} is missing — the site would fall back to demo/')
     for d in CORPUS_TREES:
-        if not (ROOT / 'corpus' / d).is_dir():
+        if not (SEARCH / 'corpus' / d).is_dir():
             refuse(f'corpus/{d}/ is missing — drawings would 404')
 
     # 4 · NOTHING LOCAL-ONLY RIDES ALONG. These are named because a directory
@@ -90,20 +99,28 @@ def checks():
     #     vendor's interface as pixels and is local by decision; it is not in
     #     TREES, and this asserts that rather than trusting it.
     for tree in TREES:
-        if tree in ('visual-reference', 'corpus'):
+        if tree in ('rounds', 'corpus', 'reference'):
             refuse(f'{tree} must not be published wholesale')
 
 
 def stage(dest: Path):
-    for tree in TREES:
-        shutil.copytree(ROOT / tree, dest / tree, dirs_exist_ok=True)
+    for name, src in TREES.items():
+        shutil.copytree(src, dest / name, dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns('.DS_Store'))
+
+    for f in (dest / 'app').rglob('*'):
+        if f.suffix in ('.html', '.mjs', '.css') and f.is_file():
+            t = f.read_text(encoding='utf-8')
+            if REPO_BRAND in t:
+                f.write_text(t.replace(REPO_BRAND, SITE_BRAND), encoding='utf-8')
 
     corpus = dest / 'corpus'
     corpus.mkdir(parents=True, exist_ok=True)
     for f in CORPUS_FILES:
-        shutil.copy2(ROOT / 'corpus' / f, corpus / f)
+        shutil.copy2(SEARCH / 'corpus' / f, corpus / f)
     for d in CORPUS_TREES:
-        shutil.copytree(ROOT / 'corpus' / d, corpus / d, dirs_exist_ok=True)
+        shutil.copytree(SEARCH / 'corpus' / d, corpus / d, dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns('.DS_Store'))
 
     # .nojekyll — Pages otherwise runs Jekyll, which SKIPS any directory whose
     # name begins with an underscore and adds a build step to a site that has
@@ -131,8 +148,26 @@ def stage(dest: Path):
     # one copy of it happens to be hosted.
     (dest / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
 
+    left = [str(f.relative_to(dest)) for f in (dest / 'app').rglob('*')
+            if f.is_file() and f.suffix in ('.html', '.mjs', '.css')
+            and REPO_BRAND in f.read_text(encoding='utf-8')]
+    if left:
+        raise SystemExit(f'refusing to publish: {left} still link {REPO_BRAND}')
+
+
+def dry_run():
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        stage(Path(d))
+        n = sum(1 for f in Path(d).rglob('*') if f.is_file())
+        tops = sorted(p.name for p in Path(d).iterdir())
+        print(f'dry run: {n} files would be published at {tops}')
+    return 0
+
 
 def main():
+    if '--dry-run' in sys.argv:
+        return dry_run()
     checks()
     if FAIL:
         print('refusing to publish:', file=sys.stderr)

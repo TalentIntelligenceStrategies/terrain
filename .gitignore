@@ -1,74 +1,18 @@
-# ── Local only. These are in the working tree and must never be pushed. ──────
-# Captures of Innovue's IPtech platform rendering a client's patent data, the
-# crops taken from them, and the two artifacts built out of those crops.
-# CLAUDE.md explains why the line sits here and not at "anything about Innovue".
-#
-# All three capture folders moved under visual-reference/ on 2026-09-08. The
-# parent entry covers whatever is put there next; the bare names below are kept
-# because this file has already been defeated once by a rename, and a stale
-# entry costs nothing while a missing one cost 6 MB.
-visual-reference/
-iptech-screenshots/
-iptech-screenshots-identified/
-design/previews/comparison-assets/   # moved under visual-reference/, kept as a hint
-design/previews/iptech-terrain-comparison.html
-design/previews/iptech-feature-request.html
+# ── Local only: never pushed while this repository is public ─────────────────
+# Real patent data, captures of Innovue's build, Innovue's own research, and
+# the sales answer bank. Each one prints real names or unconfirmed figures.
+products/search/corpus/
+products/search/rounds/
+reference/
+sales/
+.gh-pages-worktree/
 
-# Mood-board captures. ALL names: the folder was visual_inspo/, was renamed to
-# visual-inspiration/ outside the repo on 2026-09-08 -- at which point the old
-# entry stopped matching and `git add -A` staged all 6 MB of it, caught before
-# the commit -- and now lives under visual-reference/. The raster rule at the
-# bottom is the real guard; these are hints.
-visual_inspo/
-visual-inspiration/
-
-# A third party's trademark files. Cited in the documents, not redistributed --
-# with one exception, and it is the whole folder minus one file.
-#
-# The product attributes Innovue, and from 2026-09-08 it does so with their mark
-# rather than with the words alone: docs/brief.md section 3 carries the argument
-# and the two limits on it. An attribution line that ships a broken image is not
-# an attribution, so the variants the dashboard renders are tracked -- TWO of
-# them, because the line is theme-aware: their primary blue in light, their own
-# white mark in dark. The other six stay out -- the Chinese lockups because
-# nothing here is bilingual, the other colourways because nothing uses them.
-#
-# The trailing /* is load-bearing and is not a tidier spelling of the directory.
-# Git will not descend into an excluded DIRECTORY, so a negation under one never
-# fires -- `brand/logos/innovue/` followed by a ! line silently ignores all eight
-# and reports nothing. Excluding the CONTENTS leaves the directory walkable and
-# the negation works. Verified with git check-ignore, which is the only way to
-# see this: the wrong form fails exactly like the right one until you look.
+# ── Innovue's marks: two tracked, the rest local ─────────────────────────────
+# The trailing /* matters: git will not descend into an excluded directory, so
+# a ! negation under `brand/logos/innovue/` would silently never fire.
 brand/logos/innovue/*
 !brand/logos/innovue/Innovue_Logo_Blue_eng_inline.svg
 !brand/logos/innovue/Innovue_Logo_Light_eng_inline.svg
-
-# ── The stress-test corpus. Local only, and the whole directory. ─────────────
-# Ten semiconductor patents captured from Google Patents -- the raw pages, the
-# parsed records, and roughly 110 drawing PNGs -- used to run app/ against real
-# text instead of demo/'s well-behaved synthetic rows.
-#
-# The DIRECTORY is excluded rather than its contents, and that is the decision
-# rather than a shorthand for one. One line refuses three things that would
-# otherwise each need their own argument: a third party's drawings, which the
-# raster rule below already refuses and which would need ~110 literal
-# exceptions to track; real assignee and inventor names, which CLAUDE.md keeps
-# out of tracked files; and 4 MB of archived HTML, kept so that a field nobody
-# thought to extract is a reparse rather than a refetch.
-#
-# What IS tracked is the mechanism, not the data: the fail-soft ?data=real seam
-# in app/js/main.mjs degrades to the demo when this directory is absent. The
-# instrument is local; the fact that it exists is not.
-corpus/
-
-# ── The sales answer bank. Local only, and the whole directory. ──────────────
-# What a buyer will ask about the technology, answered from Innovue's own
-# research on their engine (visual-reference/innovue-research/). Innovue shared
-# that research with TIS, and its figures are not published by anyone -- so a
-# tracked copy would publish them on the next push, which is exactly what the
-# recheck rule in docs/brief.md section 3 exists to stop. The decisions it
-# rests on are tracked in brief.md; the figures and the answers stay here.
-sales/
 
 # ── Build output and cruft ───────────────────────────────────────────────────
 .DS_Store
@@ -80,12 +24,10 @@ build/
 .env
 .env.local
 
-# ── The invariant, not a name blocklist ──────────────────────────────────────
-# This repository legitimately contains no raster images at all: the pages are
-# HTML, the marks are SVG, the typefaces are woff2. Every screenshot here is
-# either a capture of a third party's product or a mood board, and neither is
-# ours to publish. So rasters are refused wholesale -- a directory rename
-# cannot get around this the way it got around the entries above.
+# ── No rasters on main ───────────────────────────────────────────────────────
+# Pages are HTML, marks are SVG, type is woff2. A raster here is almost always
+# a capture, so they are refused wholesale rather than by folder name. The
+# published drawings reach gh-pages only through tools/publish-pages.py.
 *.png
 *.jpg
 *.jpeg

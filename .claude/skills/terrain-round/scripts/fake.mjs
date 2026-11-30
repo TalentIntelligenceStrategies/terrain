@@ -34,7 +34,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { args, roundDir, die, ROOT, buildApply, baseOf } from './lib.mjs';
+import { args, roundDir, die, ROOT, SEARCH as SEARCH_DIR, buildApply, baseOf } from './lib.mjs';
 import { page as pkgPage } from './pkgview.mjs';
 
 const a = args();
@@ -45,11 +45,11 @@ const meta = path.join(mirror, 'MIRROR.json');
 if (!fs.existsSync(meta)) die(`no ${path.relative(process.cwd(), meta)}: run mirror.mjs --round ${a.round} first`);
 const { version, files, from } = JSON.parse(fs.readFileSync(meta, 'utf8'));
 const base = baseOf(from);
-const demoPath = path.join(ROOT, 'demo', 'data.mjs');
+const demoPath = path.join(SEARCH_DIR, 'demo', 'data.mjs');
 if (!fs.existsSync(demoPath)) die('no demo/data.mjs: the fake answers are built from it');
 const D = await import(demoPath);
 const CORPUS = a.data === 'corpus';
-const corpusDir = path.join(ROOT, 'corpus');
+const corpusDir = path.join(SEARCH_DIR, 'corpus');
 if (CORPUS && !fs.existsSync(path.join(corpusDir, 'data.mjs'))) die('no corpus/data.mjs: --data corpus reads it');
 const C = CORPUS ? await import(path.join(corpusDir, 'data.mjs')) : null;
 const VISUAL = String(a.visual || '').split(',').filter(Boolean);
@@ -61,7 +61,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
   '.json': 'application/json', '.ico': 'image/x-icon', '.txt': 'text/plain' };
 const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:">`;
 /* ── the package ──────────────────────────────────────────────────────────── */
-const odir = path.join(ROOT, 'design', 'overlays', `round-${a.round}`);
+const odir = path.join(SEARCH_DIR, 'overlays', `round-${a.round}`);
 const zipName = fs.readdirSync(roundDir(a.round)).filter(f => /^terrain-handoff-.*\.zip$/.test(f)).sort().pop();
 const tag = zipName ? zipName.replace(/^terrain-|\.zip$/g, '') : `round-${a.round}`;
 const unzip = name => { try { return execFileSync('unzip', ['-p', path.join(roundDir(a.round), zipName), name], { maxBuffer: 1 << 26 }).toString('utf8'); } catch { return null; } };

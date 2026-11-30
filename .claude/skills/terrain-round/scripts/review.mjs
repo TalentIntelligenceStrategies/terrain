@@ -9,10 +9,10 @@
  * It shows real holder names (the shots do), which is why it is local only. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { args, roundDir, ROOT } from './lib.mjs';
+import { args, roundDir, ROOT, SEARCH } from './lib.mjs';
 
 const a = args();
-const dir = path.join(ROOT, 'design', 'overlays', `round-${a.round}`);
+const dir = path.join(SEARCH, 'overlays', `round-${a.round}`);
 const out = roundDir(a.round, 'overlay');
 const files = fs.readdirSync(dir).filter(f => /\.(css|js)$/.test(f)).sort();
 const shots = fs.readdirSync(out).filter(f => f.endsWith('.png'));

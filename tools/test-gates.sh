@@ -29,14 +29,15 @@ pass=0; fail=0
 # A source mirror: everything the two source checkers read, and nothing else.
 mirror() {
   local d=$1
-  mkdir -p "$d"
+  mkdir -p "$d/products/search" "$d/brand" "$d/docs" "$d/design"
   cp -R tools "$d"/
-  [ -d app ]  && cp -R app  "$d"/
-  [ -d demo ] && cp -R demo "$d"/
-  mkdir -p "$d/design/previews" "$d/docs"
-  cp design/previews/terrain-loading-lab.html "$d/design/previews/" 2>/dev/null
+  cp brand/tokens.css "$d/brand/"
+  [ -d products/search/app ]  && cp -R products/search/app  "$d/products/search/"
+  [ -d products/search/demo ] && cp -R products/search/demo "$d/products/search/"
+  cp products/search/loading-lab.html "$d/products/search/" 2>/dev/null
   cp docs/*.md "$d/docs/" 2>/dev/null
   cp design/components.md "$d/design/" 2>/dev/null
+  cp CLAUDE.md "$d/" 2>/dev/null
 }
 
 runsrc() { # runsrc <name> <expected-substring> <checker-args> <setup-fn>
@@ -53,7 +54,7 @@ runsrc() { # runsrc <name> <expected-substring> <checker-args> <setup-fn>
   fi
 }
 
-TOK=app/styles/tokens.css
+TOK=brand/tokens.css
 
 # ── sync · the region must match tokens.css BYTE for byte ──
 # THE VIOLATION GOES WHERE THE GATE LOOKS, which is sync-tokens.py's TARGETS
@@ -62,22 +63,22 @@ TOK=app/styles/tokens.css
 # violation in a file the gate does not read, and reported FAIL on a gate that
 # was working perfectly. A test that fails for the wrong reason costs the same
 # attention as one that passes for the wrong reason and buys less.
-s_value()    { sed -i.bak 's|--border:#3A4148|--border:#3A4149|' "$1/design/previews/terrain-loading-lab.html"; rm -f "$1"/design/previews/*.bak; }
-s_comment()  { sed -i.bak 's|even in L\*|even in L star|' "$1/design/previews/terrain-loading-lab.html"; rm -f "$1"/design/previews/*.bak; }
-s_sentinel() { sed -i.bak 's|/\* ══ end tokens ══ \*/||' "$1/design/previews/terrain-loading-lab.html"; rm -f "$1"/design/previews/*.bak; }
+s_value()    { sed -i.bak 's|--border:#3A4148|--border:#3A4149|' "$1/products/search/loading-lab.html"; rm -f "$1"/products/search/*.bak; }
+s_comment()  { sed -i.bak 's|even in L\*|even in L star|' "$1/products/search/loading-lab.html"; rm -f "$1"/products/search/*.bak; }
+s_sentinel() { sed -i.bak 's|/\* ══ end tokens ══ \*/||' "$1/products/search/loading-lab.html"; rm -f "$1"/products/search/*.bak; }
 
 # ── A · a component reading a primitive, a raw hex, or an inline alpha ──
-a_prim()  { printf '.probe{color:var(--n-7)}\n'          > "$1/app/styles/90-probe.css"; }
-a_hex()   { printf '.probe{color:#BADA55}\n'             > "$1/app/styles/90-probe.css"; }
-a_alpha() { printf '.probe{color:rgba(0,0,0,.4)}\n'      > "$1/app/styles/90-probe.css"; }
+a_prim()  { printf '.probe{color:var(--n-7)}\n'          > "$1/products/search/app/styles/90-probe.css"; }
+a_hex()   { printf '.probe{color:#BADA55}\n'             > "$1/products/search/app/styles/90-probe.css"; }
+a_alpha() { printf '.probe{color:rgba(0,0,0,.4)}\n'      > "$1/products/search/app/styles/90-probe.css"; }
 # ── A · a raw hex in a MODULE. The gate read app/styles only, and main.mjs's
 #    boot banner carried three Tailwind reds in an inline style the whole time.
 a_hexjs() { printf 'export const probe = `<i style="color:#BADA55"></i>`;\n' \
-                                                     > "$1/app/js/probe.mjs"; }
+                                                     > "$1/products/search/app/js/probe.mjs"; }
 # ── B · a var() set by nothing, with no fallback. THE --rest SHAPE ──
-b_novar() { printf '.probe{opacity:var(--rest)}\n'       > "$1/app/styles/90-probe.css"; }
+b_novar() { printf '.probe{opacity:var(--rest)}\n'       > "$1/products/search/app/styles/90-probe.css"; }
 # ── C · a custom property on :root outside tokens.css ──
-c_root()  { printf ':root{--probe:#fff}\n'               > "$1/app/styles/90-probe.css"; }
+c_root()  { printf ':root{--probe:#fff}\n'               > "$1/products/search/app/styles/90-probe.css"; }
 # ── D · a token added to light and forgotten in dark ──
 d_drift() { python3 - "$1/$TOK" <<'PY'
 import io,sys
@@ -88,19 +89,19 @@ io.open(p,'w',encoding='utf-8').write(s)
 PY
 }
 # ── E · a theme selector reaching into a component ──
-e_theme() { printf ':root[data-theme="dark"] .probe{color:var(--text-1)}\n' > "$1/app/styles/90-probe.css"; }
+e_theme() { printf ':root[data-theme="dark"] .probe{color:var(--text-1)}\n' > "$1/products/search/app/styles/90-probe.css"; }
 # ── F · a base rule inside a hover gate. THE .pg-back SHAPE ──
-f_base()  { printf '@media (hover:hover) and (pointer:fine){\n  .probe{display:inline-flex;height:30px}\n  .probe:hover{color:var(--text-1)}\n}\n' > "$1/app/styles/90-probe.css"; }
+f_base()  { printf '@media (hover:hover) and (pointer:fine){\n  .probe{display:inline-flex;height:30px}\n  .probe:hover{color:var(--text-1)}\n}\n' > "$1/products/search/app/styles/90-probe.css"; }
 # ── a mirror class for a state ARIA already has a word for ──
-m_mirror(){ printf '.probe.is-selected{color:var(--text-1)}\n' > "$1/app/styles/90-probe.css"; }
+m_mirror(){ printf '.probe.is-selected{color:var(--text-1)}\n' > "$1/products/search/app/styles/90-probe.css"; }
 # ── H · a comment that closes early, orphaning its own '*/' ──
 # THE 35-record.css SHAPE, and the reason this gate exists. The braces still
 # balance, so the depth scanner passes; the prose between the two closers is
 # consumed as a selector prelude and takes the ENTIRE rule after it down. Two
 # plants, because the two halves fail differently: a stray closer mid-file and
 # an opener that never closes at all.
-h_orphan(){ printf '/* one */\n   two */\n.probe{color:var(--text-1)}\n' > "$1/app/styles/90-probe.css"; }
-h_unterm(){ printf '.probe{color:var(--text-1)}\n/* never closed\n' > "$1/app/styles/90-probe.css"; }
+h_orphan(){ printf '/* one */\n   two */\n.probe{color:var(--text-1)}\n' > "$1/products/search/app/styles/90-probe.css"; }
+h_unterm(){ printf '.probe{color:var(--text-1)}\n/* never closed\n' > "$1/products/search/app/styles/90-probe.css"; }
 # ── G · a printed token count that disagrees with tokens.css ──
 # The one gate here whose subject is a DOCUMENT rather than code. It exists
 # because the sentence it replaced asked three files to stay equal by memory
@@ -110,13 +111,13 @@ h_unterm(){ printf '.probe{color:var(--text-1)}\n/* never closed\n' > "$1/app/st
 # broke the day tokens.css went to 32 -- a test that has to be edited whenever
 # the thing it guards changes is a second copy of the number it exists to stop
 # anyone keeping. Any digits in, an impossible number out.
-i_type() { printf '.probe{font-size:17px}\n'               > "$1/app/styles/90-probe.css"; }
+i_type() { printf '.probe{font-size:17px}\n'               > "$1/products/search/app/styles/90-probe.css"; }
 # ── I · the same size written in the font shorthand, which the gate once missed ──
-i_font() { printf ".probe{font:600 17px/1.3 'Urbanist',sans-serif}\\n" > "$1/app/styles/90-probe.css"; }
+i_font() { printf ".probe{font:600 17px/1.3 'Urbanist',sans-serif}\\n" > "$1/products/search/app/styles/90-probe.css"; }
 g_count() { sed -i.bak -E 's|\*\*[0-9]+ semantic tokens\*\*|**999 semantic tokens**|' "$1/docs/design-language.md"; rm -f "$1"/docs/*.bak; }
 # ── a second demo/ import outside main.mjs ──
-x_demo()  { mkdir -p "$1/app/js" "$1/demo"; printf 'export const x=1\n' > "$1/demo/engine.mjs";
-            printf "import {x} from '../../demo/engine.mjs'\nexport const y=x\n" > "$1/app/js/probe.mjs"; }
+x_demo()  { mkdir -p "$1/products/search/app/js" "$1/products/search/demo"; printf 'export const x=1\n' > "$1/products/search/demo/engine.mjs";
+            printf "import {x} from '../../demo/engine.mjs'\nexport const y=x\n" > "$1/products/search/app/js/probe.mjs"; }
 
 echo
 echo "planting violations against the source tree:"

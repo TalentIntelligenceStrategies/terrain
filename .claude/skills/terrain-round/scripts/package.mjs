@@ -32,7 +32,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { ROOT, args, die, buildApply } from './lib.mjs';
+import { ROOT, SEARCH, args, die, buildApply } from './lib.mjs';
 
 const a = args();
 if (!a.tag || !/^handoff-\d{4}-\d{2}-\d{2}$/.test(a.tag)) die('--tag handoff-YYYY-MM-DD is required');
@@ -51,7 +51,7 @@ for (const [cmd, ...rest] of [['python3', 'tools/check-app.py'], ['python3', 'to
 }
 
 if (!a.round) die('--round N is required');
-const rdir = path.join(ROOT, 'visual-reference', 'innovue-build', `round-${a.round}`);
+const rdir = path.join(SEARCH, 'rounds', `round-${a.round}`);
 const pdir = path.join(rdir, 'package');
 const changes = path.join(pdir, 'CHANGES.md');
 const images = [];
@@ -98,7 +98,12 @@ for (const doc of docsMd) {
 /* AN EMPTY DIFF IS NOT SENT: it is a file Innovue opens to find nothing in.
    The README says the contract did not change, and that is the record. */
 const putDiff = (name, ...p) => { const d = git('diff', base, a.tag, '--', ...p); if (d.trim()) put(name, d + '\n'); };
-putDiff('contract/contract.diff', 'app/js/ports.mjs', 'design/components.md');
+/* BOTH SPELLINGS OF EACH PATH: the tree moved under products/search/ after
+   handoff-2026-11-17, and a diff across the move needs the old name and the
+   new one for git to pair them as a rename. */
+const S = 'products/search/';
+const short = f => f.startsWith(S) ? f.slice(S.length) : f;
+putDiff('contract/contract.diff', 'app/js/ports.mjs', S + 'app/js/ports.mjs', 'design/components.md', S + 'engine.md');
 const extra = path.join(pdir, 'contract');
 if (fs.existsSync(extra)) for (const f of fs.readdirSync(extra, { recursive: true }))
   if (fs.statSync(path.join(extra, f)).isFile()) put(`contract/${f}`, fs.readFileSync(path.join(extra, f)));
@@ -121,11 +126,11 @@ for (const f of fs.readdirSync(pdir)) if (f.endsWith('.pdf')) put(f, fs.readFile
 const at = f => spawnSync('git', ['cat-file', '-e', `${a.tag}:${f}`], { cwd: ROOT }).status === 0;
 const show = f => execFileSync('git', ['show', `${a.tag}:${f}`], { cwd: ROOT });
 const namesIn = (...p) => git('diff', '--name-only', base, a.tag, '--', ...p).split('\n').filter(Boolean);
-const changed = namesIn('app/', 'demo/');
-for (const f of changed) if (at(f)) put(`code/${f}`, show(f));
-putDiff('code/app.diff', 'app/');
-putDiff('code/demo.diff', 'demo/');
-const DOCS = ['docs/design-language.md', 'design/components.md'];
+const changed = namesIn('app/', 'demo/', S + 'app/', S + 'demo/');
+for (const f of changed) if (at(f)) put(`code/${short(f)}`, show(f));
+putDiff('code/app.diff', 'app/', S + 'app/', 'brand/tokens.css');
+putDiff('code/demo.diff', 'demo/', S + 'demo/');
+const DOCS = ['docs/design-language.md', 'design/components.md', 'brand/identity.md', S + 'engine.md', S + 'spec.md'];
 const docs = namesIn(...DOCS);
 for (const f of docs) if (at(f)) put(`docs/${path.basename(f)}`, show(f));
 if (docs.length) put('docs/docs.diff', git('diff', base, a.tag, '--', ...DOCS) + '\n');
@@ -137,7 +142,7 @@ if (docs.length) put('docs/docs.diff', git('diff', base, a.tag, '--', ...DOCS) +
    stylesheet and one script is not sent as well: apply.js already is that,
    with each item kept apart, and a third copy is only a third thing to
    keep in step. */
-const odir = `design/overlays/round-${a.round}`;
+const odir = `${S}overlays/round-${a.round}`;
 const ofiles = git('ls-tree', '-r', '--name-only', a.tag, '--', odir).split('\n').filter(Boolean).sort();
 if (ofiles.length) {
 for (const f of ofiles) put(`overlays/${path.basename(f)}`, show(f));

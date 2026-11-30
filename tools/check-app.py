@@ -46,19 +46,21 @@ def walk(rel, exts):
                 out.append(os.path.relpath(os.path.join(dp, f), ROOT))
     return sorted(out)
 
-APP_CSS  = walk('app/styles', ('.css',))
-APP_JS   = walk('app/js', ('.mjs', '.js'))
-DEMO_JS  = walk('demo', ('.mjs', '.js'))
-APP_HTML = [p for p in walk('app', ('.html',))]
-PARTIALS = walk('app/partials', ('.html',))
-PREVIEWS = ['design/previews/terrain-prototype.html',
-            'design/previews/terrain-loading-lab.html']
-TOKENS   = 'app/styles/tokens.css'
+SEARCH   = 'products/search'
+APP      = SEARCH + '/app'
+
+APP_CSS  = walk(APP + '/styles', ('.css',))
+APP_JS   = walk(APP + '/js', ('.mjs', '.js'))
+DEMO_JS  = walk(SEARCH + '/demo', ('.mjs', '.js'))
+APP_HTML = [p for p in walk(APP, ('.html',))]
+PARTIALS = walk(APP + '/partials', ('.html',))
+PREVIEWS = [SEARCH + '/loading-lab.html']
+TOKENS   = 'brand/tokens.css'
 
 def read(p):
     return io.open(os.path.join(ROOT, p), encoding='utf-8').read()
 
-texts = {p: read(p) for p in APP_CSS + APP_JS + DEMO_JS + APP_HTML + PARTIALS
+texts = {p: read(p) for p in [TOKENS] + APP_CSS + APP_JS + DEMO_JS + APP_HTML + PARTIALS
          + [p for p in PREVIEWS if os.path.exists(os.path.join(ROOT, p))]}
 
 def strip_comments_css(css):
@@ -231,9 +233,9 @@ if os.path.exists(os.path.join(ROOT, TOKENS)) and len(light) >= 4:
          r'\|\s*\*\*derived\*\*\s*\|\s*(\d+)\s*\|', 'derived'),
         ('CLAUDE.md',
          r'swap of \*\*(\d+) semantic tokens\*\*', 'semantic'),
-        ('app/README.md',
+        (APP + '/README.md',
          r'\|\s*semantic\s*\|\s*(\d+)\s*\|', 'semantic'),
-        ('app/README.md',
+        (APP + '/README.md',
          r'\|\s*derived\s*\|\s*(\d+)\s*\|', 'derived'),
     ]
     for rel, pat, tier in PRINTED:
@@ -294,7 +296,7 @@ for p in APP_CSS + PREVIEWS:
 # which for opacity is 1, and which turned the reduced-motion loader into a
 # solid block while every grep for the token found it.
 def js_interface():
-    doc = os.path.join(ROOT, 'app/README.md')
+    doc = os.path.join(ROOT, APP, 'README.md')
     if not os.path.exists(doc):
         return None
     t = io.open(doc, encoding='utf-8').read()
@@ -305,7 +307,7 @@ def js_interface():
 # declarations would make the gate pass on a token app/ has not extracted yet,
 # which is the loophole that lets the extraction ship a var() set by nothing.
 declared = set()
-for p in APP_CSS:
+for p in [TOKENS] + APP_CSS:
     for blk in styles_in(p, texts[p]):
         declared |= set(re.findall(r'(--[\w-]+)\s*:', strip_comments_css(blk)))
 iface = js_interface()
@@ -367,7 +369,7 @@ if iface:
 # makes a rule report clean while the tree breaks it.
 TYPE_SCALE = {'11px', '12px', '13px', '14px', '15px', '16px', '18px', '20px', '24px', '26px', '36px'}
 TYPE_EXEMPT_RULES = {'.wordmark'}
-TYPE_EXEMPT_FILES = {'app/styles/98-bench.css'}
+TYPE_EXEMPT_FILES = {APP + '/styles/98-bench.css'}
 SHORTHAND_SIZE = re.compile(r'(?:^|\s)(\d+(?:\.\d+)?px)(?=\s*/|\s+[\'"a-zA-Z])')
 for p in APP_CSS:
     if p == TOKENS or p in TYPE_EXEMPT_FILES:
@@ -413,7 +415,7 @@ for p in APP_CSS + APP_JS:
 # comparison and the check would only report that the extraction is unfinished
 # -- which is not what it is for, and a check that fires on a known-incomplete
 # tree is a check people learn to skip.
-SURFACES = walk('app/js/surfaces', ('.mjs',))
+SURFACES = walk(APP + '/js/surfaces', ('.mjs',))
 if SURFACES:
     alljs = '\n'.join(texts[p] for p in APP_JS)
     styled = set()
@@ -433,7 +435,7 @@ demo_importers = []
 for p in APP_JS:
     for m in re.finditer(r'''(?:from|import)\s*['"]([^'"]*\bdemo/[^'"]*)['"]''', texts[p]):
         demo_importers.append((p, m.group(1)))
-allowed = 'app/js/main.mjs'
+allowed = APP + '/js/main.mjs'
 for p, ref in demo_importers:
     if p != allowed:
         fail(f"{p}: imports {ref}. demo/ is imported exactly once, in {allowed}, so that "
@@ -455,7 +457,7 @@ for p in APP_HTML:
     if not links:
         continue
     for l in links:
-        if not os.path.exists(os.path.join(ROOT, 'app', l)):
+        if not os.path.exists(os.path.join(ROOT, APP, l)):
             fail(f"{p}: links {l}, which does not exist")
     linked = [os.path.basename(l) for l in links]
     linked_anywhere |= set(linked)
