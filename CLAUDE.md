@@ -20,7 +20,7 @@ once this repository has a private home (see *Public, for now*).
    live site from handoff packages built from it, one round at a time (`/terrain-round`). When this
    folder and the mock-up disagree about what Search *should* do, the mock-up is right.
 3. **The UC Berkeley deck is the brand** (claude.ai artifact `8rXrQUU8vJaVWdPogQhmg6`). Its slate
-   ground, drawing sheet, silver-edged tiles and type are the family look, and `brand/identity.md`
+   ground, silver edge, glow, tiles and type are the family look, and `brand/identity.md`
    is that look written down.
 
 ## Run the mock-up
@@ -58,9 +58,9 @@ in `family/` and the shared look goes in `brand/`.
 
 **The brand.** Read `brand/identity.md` before touching anything visual: a slide, a page, a
 component.
-- **We're the ground; others shine on it.** TIS Terrain is ink on slate with no hue of its own.
-  Colour arrives only with whoever stands on it (a partner, the audience, a result that matters),
-  through the glow (`identity.md` §3), one per slide, and never on a TIS element.
+- **Built to be built on.** TIS Terrain is ink, slate and silver, with no hue of its own. Colour is
+  used rarely and only where it counts (a partner, the audience, a result), through the glow
+  (`identity.md` §3), one per page, and never on a TIS element.
 - Two typefaces: Urbanist for words, Inconsolata for numbers.
 - Icons are Lucide only, because mixing sets shows in stroke and radius.
 
