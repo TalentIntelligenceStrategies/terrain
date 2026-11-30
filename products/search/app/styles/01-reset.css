@@ -1,6 +1,6 @@
 /* ══ 01 · RESET ═══════════════════════════════════════════════════════════
    THE FOCUS RING READS --focus, WHICH IS NOW DERIVED FROM --accent
-   (design-language.md §3.8, site 2 of 3). One edit to --accent moves the ring,
+   (brand/identity.md, site 2 of 3). One edit to --accent moves the ring,
    the primary fill and the selected control together.
 
    #acctMenu .menu-item:focus-visible IS IN 20-shell.css, NOT HERE. It sat in
@@ -14,7 +14,7 @@ html,body{height:100%}
 body{
   margin:0; color:var(--text-1);
   /* the ground and its one light, fixed so every layer that paints the
-     ground lines up with it · design-language.md §2 */
+     ground lines up with it · brand/identity.md */
   background:var(--ground-light) fixed; background-color:var(--ground);
   font-family:'Urbanist',system-ui,-apple-system,'Segoe UI',sans-serif;
   font-size:16px; line-height:1.55; font-weight:400;
@@ -38,11 +38,11 @@ a{text-decoration:none;color:inherit}
 
    Found while speccing the field and the switch: three new components were
    about to carry a :focus-visible radius override apiece, which is the same
-   bug paid for a fourth time. design-language.md §7 has the ruling. */
+   bug paid for a fourth time. brand/identity.md has the ruling. */
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 [tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
 
-/* ── the theme swap, for one frame · design-language.md §6 ──────────────
+/* ── the theme swap, for one frame · brand/identity.md ──────────────
    THE THIRD !important, AND IT WAS DOCUMENTED IN TWO PLACES AND DECLARED IN
    NEITHER. main.mjs adds .theme-switching, waits two frames and removes it;
    nothing listened, so every one of the 39 colour, border and shadow

@@ -3,13 +3,13 @@
 Run all four. Every item is checkable by two reviewers independently. A failure is a rewrite.
 
 Adapted from [great-writer](https://github.com/d-wwei/great-writer) (MIT). Where it disagrees with
-`docs/brief.md` or the banned lists the skill names, **those win**.
+`family/architecture.md` or the banned lists the skill names, **those win**.
 
 ---
 
 ## 1 · Say it out loud
 
-Would you say this sentence to a smart founder across a table? No → rewrite.
+Would you say this sentence to a smart buyer across a table? No → rewrite.
 
 **Keep** the connectors that are how thought turns: *but*, *so*. **Cut** the filing-cabinet ones:
 *Furthermore*, *Additionally*, *It is worth noting that*, *Moreover*.
@@ -84,6 +84,6 @@ fatal for a product whose claim is trust.
 - [ ] No filler, no poster lines
 - [ ] Passes the swap test
 - [ ] Every claim carries its basis in the same sentence or the note beside it
-- [ ] Nothing reads the set, anywhere; nothing Terrain produces is called a *report*
+- [ ] Search's copy never reads the set; no legal conclusion is stated as fact
 - [ ] Opening enters directly — no context-setting
 - [ ] Closing doesn't restate what was just said

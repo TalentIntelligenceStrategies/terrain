@@ -1,6 +1,6 @@
 /* ports — the engine contract, as code.
  *
- * WHAT THIS FILE IS. design/components.md §1 is a table of what each component
+ * WHAT THIS FILE IS. engine.md is a table of what each component
  * needs from the engine. This is that table made executable: one named port
  * per data-bearing row, a typedef for each shape, and a NullEngine that
  * implements every one of them by refusing. It is the seam an engine team
@@ -8,7 +8,7 @@
  *
  * ═══ THE ONE ENVELOPE ═══════════════════════════════════════════════════════
  * Every port resolves to { ok:true, data } or { ok:false, code, retryable }.
- * That is components.md §0.1 made executable, and each clause of it is load
+ * That is engine.md made executable, and each clause of it is load
  * bearing:
  *
  *   A FAILURE IS A RESPONSE AND IS NOT THE SAME AS AN EMPTY ONE. "No patents
@@ -26,11 +26,11 @@
  *   exactly what core/wait.mjs's failHTML(say, act) consumes: retryable true
  *   means pass an `act` and the block offers `Try again`; false means pass
  *   none, and the block says there is no way forward BY HAVING NO BUTTON.
- *   Guessing wrong in either direction wastes the founder's time or hides
+ *   Guessing wrong in either direction wastes the person's time or hides
  *   their way out.
  *
  * ═══ null MEANS RENDER THE SKELETON BAR ═════════════════════════════════════
- * AND IT IS THE ONLY THING THAT MEANS THAT. components.md already uses this
+ * AND IT IS THE ONLY THING THAT MEANS THAT. engine.md already uses this
  * device once, for the map's holders; here it is a system rule. Four things
  * follow, and the fourth is the one that matters most:
  *
@@ -72,7 +72,7 @@ export const CODE = {
 
 /* ─────────────────────────────────────────────────────────────────────────
  * THE SHAPES. Field names are ours and illustrative; the SHAPE is the claim.
- * Each names the components.md row it comes from.
+ * Each names the engine.md row it comes from.
  * ───────────────────────────────────────────────────────────────────────── */
 
 /** @typedef {{id:string, label:string|null}} Labelled — label null renders a bar */
@@ -133,7 +133,7 @@ export const CODE = {
  *             figures:Figure[], url:string|null, sourceUrl:string|null}} Record */
 
 /* ─────────────────────────────────────────────────────────────────────────
- * THE PORTS. One per data-bearing row of components.md §1, named after it.
+ * THE PORTS. One per data-bearing row of engine.md, named after it.
  * Every one returns Promise<Result>.
  * ───────────────────────────────────────────────────────────────────────── */
 export const PORTS = [
@@ -199,7 +199,7 @@ export function assertEngine(engine) {
     throw new Error(
       `engine is missing ${missing.length} port(s): ${missing.join(', ')}. ` +
       `Every port in ports.mjs is named after a data-bearing row of ` +
-      `design/components.md §1; an engine that cannot answer one has to say so ` +
+      `engine.md; an engine that cannot answer one has to say so ` +
       `with { ok:false, code, retryable } rather than by not being there.`);
   }
   return engine;

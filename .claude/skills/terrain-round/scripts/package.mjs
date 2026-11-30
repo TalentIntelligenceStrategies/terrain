@@ -5,7 +5,7 @@
  *
  * --base defaults to the newest handoff-* tag older than --tag.
  *
- * Reads visual-reference/innovue-build/round-N/package/CHANGES.md (written in
+ * Reads products/search/rounds/round-N/package/CHANGES.md (written in
  * phase 6) and writes round-N/terrain-handoff-<date>.zip next to it:
  *
  *   CHANGES.md   as written, and every other .md in package/ beside it
@@ -15,7 +15,7 @@
  *                contract/ when both are empty
  *   code/        the app/ and demo/ files changed since --base, at --tag,
  *                with app.diff and demo.diff, each only when not empty
- *   docs/        design-language.md and components.md when they changed, at
+ *   docs/        brand/identity.md, engine.md and spec.md when they changed, at
  *                --tag, and docs.diff. brief.md and platform.md are ours and
  *                do not go (platform.md §13.3)
  *   overlays/    design/overlays/round-N/ at --tag, plus apply.js, the whole
@@ -117,11 +117,11 @@ for (const f of fs.readdirSync(pdir)) if (f.endsWith('.pdf')) put(f, fs.readFile
 
 /* THE CODE IS app/ AND demo/, AND THE ENGINEERING DOCUMENTS GO WITH IT.
    demo/ is the working example of the contract, so a port that changed shape
-   changed it too; design-language.md and components.md are what an engineer
+   changed it too; identity.md, engine.md and spec.md are what an engineer
    builds against, and a delta that leaves them out leaves Innovue reading
-   stale copies. brief.md and platform.md stay ours: the first argues the
-   product to us, and the second's round section is our process, and the
-   cards carry what Innovue needs from both. Each changed file at --tag, and
+   stale copies. product.md stays ours: the cards carry what Innovue needs
+   from it. The old paths are listed too, so a diff across the move pairs
+   the renames. Each changed file at --tag, and
    one diff per tree. */
 const at = f => spawnSync('git', ['cat-file', '-e', `${a.tag}:${f}`], { cwd: ROOT }).status === 0;
 const show = f => execFileSync('git', ['show', `${a.tag}:${f}`], { cwd: ROOT });

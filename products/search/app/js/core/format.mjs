@@ -1,5 +1,5 @@
 /* core/format — two fields printed the same way on every surface.
- * design-language.md §4 *Case*, platform.md §13.4 R1-13 and R1-31.
+ * brand/identity.md *Case*, an earlier round.
  *
  * THE JURISDICTION IS A TWO-LETTER CODE on every data surface: the row, the
  * record, the coverage table and both downloads. One fact in

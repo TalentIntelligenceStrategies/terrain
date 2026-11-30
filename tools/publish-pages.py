@@ -95,9 +95,9 @@ def checks():
         if never in CORPUS_FILES or never in CORPUS_TREES:
             refuse(f'corpus/{never} is in the publish set and must not be')
 
-    # 5 · NO CAPTURE OF A THIRD PARTY'S PRODUCT. visual-reference/ renders a
-    #     vendor's interface as pixels and is local by decision; it is not in
-    #     TREES, and this asserts that rather than trusting it.
+    # 5 · NOTHING LOCAL-ONLY GOES UP WHOLESALE. rounds/ holds captures of
+    #     Innovue's build and reference/ their research; neither is in TREES,
+    #     and this asserts that rather than trusting it.
     for tree in TREES:
         if tree in ('rounds', 'corpus', 'reference'):
             refuse(f'{tree} must not be published wholesale')

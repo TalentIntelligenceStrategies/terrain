@@ -1,12 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════════════
    20 · THE SHELL — the views, the shared controls, the masthead.
-   Lifted from the V8 detail lab (visual-reference/innovue-build/round-4/
-   detail-lab/split-v8.html), which is the visual direction. The lab is one
+   Lifted from the V8 detail lab (round 4's split-v8.html, now archived),
+   which is the visual direction. The lab is one
    page; app/ is several files, so its rules are split by region and every
    phone rule is a media query here rather than an html.phone class, so the
    layout follows a resize instead of the width the page loaded at.
 
-   ONE SYSTEM OF SIZES, the lab's (design-language.md §4, §5, §9). The
+   ONE SYSTEM OF SIZES, the lab's (brand/identity.md, §5, §9). The
    masthead is Innovue's, every control 28; the page under it is the lab's,
    every control 36, a chip 32 or 28, and 44 on a touch screen below 640px.
 
@@ -68,7 +68,7 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .go svg.i{width:18px;height:18px}
 .go[aria-disabled="true"]{opacity:.45;cursor:default}
 /* A CONTROL THAT IS WAITING KEEPS ITS LABEL AND LOSES INK. There is no loader
-   (design-language.md §6): aria-busy says it to a screen reader, and the
+   (brand/identity.md): aria-busy says it to a screen reader, and the
    reduced ink says it to everyone else, without moving. */
 :is(.go,.ctl,.edge,.btn-quiet)[data-waiting]{opacity:.6;cursor:progress}
 .btn-quiet{height:36px;padding:0 var(--s-10);border:0;border-radius:var(--r-control);background:none;color:var(--text-2);font-size:14px;

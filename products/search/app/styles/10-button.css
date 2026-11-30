@@ -1,5 +1,5 @@
 /* ══ 10 · BUTTON ══════════════════════════════════════════════════════════
-   THE PRIMARY ACTION READS --accent, NOT --text-1 (design-language.md §3.8,
+   THE PRIMARY ACTION READS --accent, NOT --text-1 (brand/identity.md,
    site 1 of 3). They resolve to the same near-black, because the accent is
    achromatic -- but they answer different questions, and the token is what
    lets §3.8 name its three sites.
@@ -24,7 +24,7 @@
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
 .btn-secondary{background:var(--surface);border:1px solid var(--border);color:var(--text-1)}
 .btn-ghost{color:var(--text-2)}
-/* THE SILVER EDGE · design-language.md §3.8. A 2px --edge-silver border on
+/* THE SILVER EDGE · brand/identity.md A 2px --edge-silver border on
    the fill, drawn as a second background clipped to the border box, so no
    wrapper element carries it. Three sites and the whole list, one per
    surface: the home composer (30-composer.css), Find similar and Export
@@ -61,7 +61,7 @@
    would say something is off without saying what. */
 .btn:disabled{opacity:.45;cursor:default}
 .btn:disabled:active{transform:none}
-/* ── a control that is unavailable FOR A REASON · platform.md §7.2 ─────────
+/* ── a control that is unavailable FOR A REASON · spec.md ─────────
    SAME PIXELS, DIFFERENT TREE. `disabled` removes a button from the tab order,
    so a keyboard or screen-reader user can never land on it and never meets the
    sentence explaining why it will not act -- they hear the reason announced
@@ -72,8 +72,8 @@
 
    It is not a general replacement for `disabled`. The composer's send button
    and the account Save stay natively disabled, because "there is nothing typed
-   yet" is a state the founder can see and does not need read to them. */
-/* ***NOT OPACITY, AND design-language.md §7 ALREADY SAID SO — 2026-09-16.***
+   yet" is a state the person can see and does not need read to them. */
+/* ***NOT OPACITY, AND brand/identity.md ALREADY SAID SO — 2026-09-16.***
    "Disabled is not opacity, and neither is invalid. A button may fade because
    its label is all there is in it." THAT LICENCE DOES NOT COVER A FILLED
    BUTTON: .btn-secondary has a fill as well as a label, and at 45% the fill
@@ -89,8 +89,8 @@
    sunken fill and keep the text legible.
 
    AND IT IS NOT A CONTRAST EXEMPTION QUESTION. WCAG excuses an inactive
-   control, and that excuse is exactly wrong here: platform.md §8 keeps these
-   focusable BECAUSE the founder is meant to read them and learn what is not
+   control, and that excuse is exactly wrong here: spec.md keeps these
+   focusable BECAUSE the person is meant to read them and learn what is not
    ready. A treatment that makes the label unreadable defeats what the
    treatment is for. */
 /* --text-2 AND NOT --text-3, measured rather than guessed. §3.1 tunes --text-3
@@ -101,7 +101,7 @@
       border-color:var(--border);cursor:default}
 .btn[aria-disabled="true"] svg{color:var(--text-3)}
 .btn[aria-disabled="true"]:active{transform:none}
-/* ── WHAT IS INERT SAYS SO · platform.md §8, 2026-09-15 ──────────────────
+/* ── WHAT IS INERT SAYS SO · spec.md, 2026-09-15 ──────────────────
    The same two declarations for the menu row, because Sign out is the one
    inert control that is not a .btn. Written out rather than folded into the
    selector above: .menu-item has no :active transform to cancel and adding it
@@ -144,7 +144,7 @@
 .btn[hidden]{display:none}
 
 /* ══ ON A COARSE POINTER EVERY CONTROL IS REACHED THROUGH 44×44 ══════════
-   design-language.md §7. Measured at 390 before this, by sampling a 44×44
+   brand/identity.md Measured at 390 before this, by sampling a 44×44
    square on each control's centre (not its box, which is what a thumb does
    not see): the record's stepping pair and close reached 31% of it and each
    overlapped the next, the appearance switch 31%, a row's star 43%.
@@ -182,7 +182,7 @@
   .btn-ghost:hover{background:var(--surface-sunken)}
   .icon-btn:hover{color:var(--text-1);background:var(--surface-sunken)}
   /* ***AND THE HOVER PAINT IS REFUSED WHILE IT WORKS.*** The pointer is still
-     over the button the founder just pressed, so .btn-primary:hover at (0,3,0)
+     over the button the person just pressed, so .btn-primary:hover at (0,3,0)
      was repainting the fill that [data-waiting] had just taken off — which is
      why the box survived two attempts to remove it and only a render caught
      it. Refused here rather than overridden elsewhere, which is the shape

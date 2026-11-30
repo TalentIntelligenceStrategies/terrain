@@ -4,12 +4,12 @@
  * except the thing the press asked for, the button holds it: Search, Find
  * similar, a sort.
  *
- * THE LABEL STAYS AND THE INK DROPS. There is no loader (design-language.md
+ * THE LABEL STAYS AND THE INK DROPS. There is no loader (brand/identity.md
  * §6): `data-waiting` reduces the control's ink in CSS, without motion, and
  * `aria-busy` says it is working to a screen reader. The accessible name is
  * the visible label throughout, because nothing hides it.
  *
- * NOT `disabled`: the founder's focus is on this button -- they just pressed
+ * NOT `disabled`: the person's focus is on this button -- they just pressed
  * it -- and disabling a focused control drops focus to <body>. The re-press
  * guard is the RETURN VALUE.
  */

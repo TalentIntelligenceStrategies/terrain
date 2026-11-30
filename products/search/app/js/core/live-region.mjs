@@ -8,7 +8,7 @@
  *
  * THE ASSERTIVE ONE CARRIES FAILURE ALONE. An assertive region that also
  * carries routine confirmations trains the listener to ignore it, and then the
- * one message that had to interrupt does not. design-language.md §7.
+ * one message that had to interrupt does not. brand/identity.md
  */
 import { $ } from './dom.mjs';
 
@@ -27,7 +27,7 @@ const POLITE = {
 
 /* A LIVE REGION RE-SET TO THE STRING IT ALREADY HOLDS is a mutation several
  * screen readers do not announce. So a SECOND IDENTICAL failure would be
- * silent -- which is precisely the case that matters, because the founder has
+ * silent -- which is precisely the case that matters, because the person has
  * just pressed the same button again and needs to know it failed again rather
  * than that nothing happened. Clearing first, then writing on the next tick,
  * makes the second one as audible as the first. */

@@ -57,7 +57,7 @@ function factHTML(label, value, mono) {
 }
 
 /* the legal status as the source states it: the word, then its expiry with the
-   date in mono, on the same line (components.md: status is {word, expires}) */
+   date in mono, on the same line (engine.md: status is {word, expires}) */
 function statusHTML(st) {
   if (!st || !st.word) return `<div><dt>Legal status</dt><dd class="missing">${DASH}</dd></div>`;
   return `<div><dt>Legal status</dt><dd>${esc(st.word)}${st.expires ? ` <span class="sub">· expires <span class="mono">${esc(st.expires)}</span></span>` : ''}</dd></div>`;

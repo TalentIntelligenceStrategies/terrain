@@ -29,15 +29,12 @@ pass=0; fail=0
 # A source mirror: everything the two source checkers read, and nothing else.
 mirror() {
   local d=$1
-  mkdir -p "$d/products/search" "$d/brand" "$d/docs" "$d/design"
+  mkdir -p "$d/products/search" "$d/brand"
   cp -R tools "$d"/
-  cp brand/tokens.css "$d/brand/"
+  cp brand/tokens.css brand/identity.md "$d/brand/"
   [ -d products/search/app ]  && cp -R products/search/app  "$d/products/search/"
   [ -d products/search/demo ] && cp -R products/search/demo "$d/products/search/"
   cp products/search/loading-lab.html "$d/products/search/" 2>/dev/null
-  cp docs/*.md "$d/docs/" 2>/dev/null
-  cp design/components.md "$d/design/" 2>/dev/null
-  cp CLAUDE.md "$d/" 2>/dev/null
 }
 
 runsrc() { # runsrc <name> <expected-substring> <checker-args> <setup-fn>
@@ -114,7 +111,7 @@ h_unterm(){ printf '.probe{color:var(--text-1)}\n/* never closed\n' > "$1/produc
 i_type() { printf '.probe{font-size:17px}\n'               > "$1/products/search/app/styles/90-probe.css"; }
 # ── I · the same size written in the font shorthand, which the gate once missed ──
 i_font() { printf ".probe{font:600 17px/1.3 'Urbanist',sans-serif}\\n" > "$1/products/search/app/styles/90-probe.css"; }
-g_count() { sed -i.bak -E 's|\*\*[0-9]+ semantic tokens\*\*|**999 semantic tokens**|' "$1/docs/design-language.md"; rm -f "$1"/docs/*.bak; }
+g_count() { sed -i.bak -E 's|[0-9]+ semantic tokens|999 semantic tokens|' "$1/brand/identity.md"; rm -f "$1"/brand/*.bak; }
 # ── a second demo/ import outside main.mjs ──
 x_demo()  { mkdir -p "$1/products/search/app/js" "$1/products/search/demo"; printf 'export const x=1\n' > "$1/products/search/demo/engine.mjs";
             printf "import {x} from '../../demo/engine.mjs'\nexport const y=x\n" > "$1/products/search/app/js/probe.mjs"; }

@@ -1,6 +1,6 @@
 ---
 name: presentation-content
-description: Write Terrain / Patent Search slide copy — headlines, supporting lines and bullets that are bold, minimal and spoken to rather than read. Use when writing slides, or asking "write content for…", "draft slides about…", "help me phrase this slide…". Works from an outline made with presentation-outline.
+description: Write TIS Terrain slide copy (the family or one product) — headlines, supporting lines and bullets that are bold, minimal and spoken to rather than read. Use when writing slides, or asking "write content for…", "draft slides about…", "help me phrase this slide…". Works from an outline made with presentation-outline.
 ---
 
 # /presentation-content
@@ -51,7 +51,7 @@ Its own numbers, holder, dates, claims and drawings. Nothing generated in the se
 **Type:** Product
 **Headline:** One sentence in. The patents near it out.
 **Capture:** results surface, corpus, light theme
-**Basis:** brief §1 · ✅
+**Basis:** architecture, Search · ✅
 ```
 
 A data slide prints the figure **and its scope** on the slide, and only figures marked ✅. A 🔒
@@ -62,19 +62,20 @@ figure is a marked placeholder.
 Three rules that hold across published decks, whichever market they were made for:
 
 - **One accent, used once.** On a slide, the accent marks the one thing to look at. Terrain's accent
-  is the ink pair (`docs/design-language.md` §3.8), so this is weight and position, not a hue.
+  is the ink pair (`brand/identity.md` §2), so this is weight and position, not a hue. On a dark
+  slide, what leads takes the silver edge and glow (§3).
 - **Fix a bland slide with containment and label density, never with colour.** A panel, a rule, a
   label on every value — not a tint.
 - **Every figure's source sits on the slide that carries it**, footnoted, not on a sources page at
   the end.
-- **The engine's maker is *our IP-technology provider*** on a slide, in a footnote and in the notes,
-  and no slide carries their mark (`docs/brief.md` §3). The footer is the TIS submark alone.
+- **Innovue is named**, with its mark, as the engine; IPTECH as the analyst platform. Their blue
+  stays on their own cards (`brand/identity.md` §8).
 
 ## What a Terrain slide never says
 
 `sales/answers.md` Part 4 is the list. The ones a slide reaches for most: *accurate*, *strong
-match*, *white space*, *insights*, *AI-powered*, *free*, *report* for anything but the patent report, a chatbot's name, a score as a
-percentage, and any figure without its scope.
+match*, *insights*, *AI-powered*, a chatbot's name, a score as a percentage, and any figure without its
+scope.
 
 ## Before and after
 

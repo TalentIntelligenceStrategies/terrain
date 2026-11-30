@@ -35,29 +35,11 @@ CLOSE  = '/* ══ end tokens ══ */'
 # putting the two sentinels in it -- a page with no sentinels is refused
 # rather than skipped, because skipping is how a copy goes stale in silence.
 #
-# app/index.html IS NOT ON THIS LIST, and the reason is the rule's own reason.
-# Pages inline their tokens so that a prototype somebody opens from a download
-# works with nothing beside it. app/ cannot work with nothing beside it under
-# any circumstances -- it needs a server, a stylesheet manifest and a module
-# graph -- so it LINKS app/styles/tokens.css, which sits in the directory next
-# to it. A third copy of the block, generated into the page that owns the
-# authored one, would be drift risk bought for nothing.
-# terrain-prototype.html IS NOT ON THIS LIST EITHER, AND IT WAS. It is FROZEN
-# AT v1 -- the landscape product, with the map. app/ no longer renders a map, so
-# the chart, density and categorical-mark tokens left the authored file; the
-# prototype still reads 28 of them, and regenerating its block would blank the
-# page rather than update it.
-#
-# Freezing is the narrow move rather than deleting the page: every partial in
-# app/ names it as the file it was extracted from, so it is the provenance for
-# a tree nobody would otherwise be able to trace. It is kept, not maintained,
-# and it stops claiming to track a file it no longer agrees with. The cost is
-# that its block can no longer be verified, and that is why the page carries
-# its own note saying which it is.
-#
-# The list is the one bench in design/previews/: the loading lab. It is a page
-# somebody may open on its own, so it carries the bytes; that is the rule's
-# test, and app/index.html cannot meet it, so it links tokens.css instead.
+# products/search/app/index.html IS NOT ON THIS LIST. Pages inline their tokens
+# so that a page somebody opens on its own works with nothing beside it. The
+# app cannot work on its own under any circumstances -- it needs a server and a
+# module graph -- so it links brand/tokens.css instead, and a generated copy
+# beside the authored one would be drift risk bought for nothing.
 TARGETS = [
     'products/search/loading-lab.html',
 ]

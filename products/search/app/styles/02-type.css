@@ -1,6 +1,6 @@
 /* ══ 02 · TYPE ════════════════════════════════════════════════════════════
    A ROLE IS FAMILY, SIZE, WEIGHT AND TRACKING TOGETHER, which is what
-   design-language.md §4 says and what the .fig selector list now matches. It
+   brand/identity.md says and what the .fig selector list now matches. It
    was split in half once -- .fig held family plus tabular-nums, .fig-m held
    only a size -- so the role was two classes that had to travel together, and
    NINE MARKUP SITES CARRIED ONLY ONE. Every one rendered a numeral in Urbanist
@@ -20,10 +20,10 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* ── type roles ─────────────────────────────────────────── */
-/* SIX SIZES, AND EACH IS A ROLE · design-language.md §4. 11 micro, 13 meta,
+/* SIX SIZES, AND EACH IS A ROLE · brand/identity.md 11 micro, 13 meta,
    16 body, 20 heading, 26 title, 36 display: Innovue's own sizes merged into
    the fewest steps that still separate every role their build and this one
-   draw (platform.md §13.4, R1-38). A size that is not one of the six is a
+   draw (an earlier round). A size that is not one of the six is a
    role nobody named, and check-app.py refuses it. Weight descends with level
    from the record's title down; the landing headline is the one display and
    takes 600, because at 36 it needs less weight to lead. */
@@ -56,7 +56,7 @@
    It is invisible by construction: a numeral in the wrong face at the right
    size is still a numeral, and no screenshot at any width says which face
    drew it. The two that were caught were caught by reading the computed
-   style, not the page. design-language.md §4 names these as ROLES -- family,
+   style, not the page. brand/identity.md names these as ROLES -- family,
    size, weight and tracking together -- so the CSS now matches the document
    rather than splitting a role in half and hoping both halves get used.
 

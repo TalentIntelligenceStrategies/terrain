@@ -1,7 +1,7 @@
 /* ══ 03 · SKELETON ══════════════════════════════════════════════════════════
    A BAR IS NOT A LOADER AND THE DIFFERENCE IS PERMANENCE. A bar says a value
    EXISTS AND IS BEING WITHHELD and stays; a loader says work is in flight and
-   goes when the work does. design-language.md §8.
+   goes when the work does. brand/identity.md
 
    In the engine contract this is one rule: **null on an identity field means
    render the skeleton bar, and it is the only thing that means that.** A real

@@ -8,7 +8,7 @@
  * THEIR SERVICE: a key the recording lacks is aborted and listed, not
  * fetched. What is saved is what any visitor's browser downloads (HTML,
  * _nuxt/, CSS, fonts, icons, drawing images), by path, under round-N/mirror/.
- * That folder is their code, so it stays in visual-reference/, untracked. */
+ * That folder is their code, so it stays in products/search/rounds/, untracked. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { args, roundDir, die, open, reachTheirs, THEIRS, THEIRS_STATES, BASE } from './lib.mjs';

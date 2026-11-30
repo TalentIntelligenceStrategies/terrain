@@ -38,7 +38,7 @@
  * same as one that honours it; a touch job sets an iPhone's insets (47 top,
  * 34 bottom) unless it says "safeArea": false. And every control on a touch
  * job carries the share of a 44×44 square, centred on it, that a tap would
- * land on it — the number design-language.md §7 asks for, read from
+ * land on it — the number brand/identity.md asks for, read from
  * elementFromPoint rather than from its box, so an enlarged hit area counts
  * and a neighbour lying over it does not. */
 import fs from 'node:fs';

@@ -1,5 +1,5 @@
 /* surfaces/masthead — the lockup, New, History, the appearance control and the
- * release notes, at Innovue's 28px recipe (design-language.md §7).
+ * release notes, at Innovue's 28px recipe (brand/identity.md).
  *
  * HISTORY IS THE FOUNDER'S OWN and lives in this browser (core/history.mjs):
  * the menu lists the searches run here, newest first, and picking one runs it

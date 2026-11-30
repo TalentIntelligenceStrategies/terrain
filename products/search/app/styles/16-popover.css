@@ -5,7 +5,7 @@
    which is why it is wider, sectioned, and does not close when you touch it.
 
    IT FLOATS FREE OVER CONTENT IT DOES NOT PUSH ASIDE, which is exactly the
-   case design-language.md §5 names for --shadow-float: "menus, popovers, the
+   case brand/identity.md names for --shadow-float: "menus, popovers, the
    record over the right pane". The hairline is still what draws the edge — the
    shadow is downward-biased with a -6px spread and contributes almost nothing
    at a vertical one.
@@ -18,7 +18,7 @@
 
 /* 36, ABOVE THE BAR MENUS AT 35. Both can be open on the results surface —
    they are anchored 300px apart and neither closes the other — and a settings
-   panel that opened beneath the sort menu would be a panel the founder cannot
+   panel that opened beneath the sort menu would be a panel the person cannot
    read. 50 stays burned: both deleted scrims sat there. */
 .pop{position:absolute;z-index:36;
      /* THE FLOOR IS CAPPED BY THE SAME EXPRESSION AS THE CEILING, and a bare
@@ -63,7 +63,7 @@
 /* A CEILING AND A SCROLLBAR, because the panel's height is content and the
    viewport's is not. 14-menu.css caps the masthead menu the same way and for
    the same reason: a panel taller than the window is a panel with controls
-   nobody can reach, and the founder cannot scroll a page that the popover is
+   nobody can reach, and the person cannot scroll a page that the popover is
    floating over to find them. */
 .pop{max-height:min(72vh,560px);overflow:hidden}
 /* min-height:0 IS THE WHOLE OF WHY THIS SCROLLS. A flex item's default
@@ -98,7 +98,7 @@
    keyed off aria-pressed, so there is one source of truth for "chosen" and no
    way for the mark and the attribute to disagree.
 
-   A TICK WHEN ON, NOTHING WHEN OFF (platform.md §3.3). A filled square read as
+   A TICK WHEN ON, NOTHING WHEN OFF (spec.md). A filled square read as
    a stop control, and an outlined one beside it was easy to miss, so "on" was
    a shape and "off" was nearly nothing anyway. The tick is Lucide's `check`,
    drawn as a mask on the same 12px box the square used, so nothing new is
@@ -152,7 +152,7 @@
    button's own padding. A zero-size wrapper keeps the two facts apart. */
 .pop-wrap{position:relative;flex:0 0 auto;display:flex}
 
-/* THE TRIGGER SAYS SOMETHING IS SET, because the founder cannot see inside a
+/* THE TRIGGER SAYS SOMETHING IS SET, because the person cannot see inside a
    closed panel and a search narrowed to one jurisdiction has to look different
    from one over all six.
 

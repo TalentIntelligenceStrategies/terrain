@@ -1,5 +1,5 @@
 /* ══ 12 · FIELD, SWITCH AND THE PREFERENCE ROW ═════════════════════════════
-   DISABLED IS NOT OPACITY, AND NEITHER IS INVALID (design-language.md §7).
+   DISABLED IS NOT OPACITY, AND NEITHER IS INVALID (brand/identity.md).
    The fill is the signal and the text stays legible -- the licence to fade
    covers a control whose label is ALL there is in it, and a filled control
    fades its fill and its label TOWARDS each other. Measured: a secondary
@@ -75,7 +75,7 @@
    not the default — one row in four validates anything. */
 .pref-val-col{flex-direction:column;align-items:flex-end;gap:var(--s-6)}
 .pref-editrow{display:flex;align-items:center;gap:var(--s-8);min-width:0}
-/* a value the founder has just changed. --skeleton-strong is the token for
+/* a value the person has just changed. --skeleton-strong is the token for
    exactly this and had one user; this is its second. One step darker, so
    "changed" reads without leaving the skeleton grammar. */
 .pref-val .sk[data-changed]{background:var(--skeleton-strong)}
@@ -125,7 +125,7 @@
 /* a multiline field — the same object at a different height. resize is
    vertical rather than the composer's none-plus-autogrow, because nothing
    here is one component at two sizes: this is a box you write a paragraph
-   in and the founder may want it bigger. */
+   in and the person may want it bigger. */
 .ta{display:block;width:100%;min-height:104px;padding:var(--s-10);
      font:inherit;font-size:16px;line-height:1.55;
      color:var(--text-1);background:var(--surface);
@@ -142,7 +142,7 @@
 /* INVALID IS WEIGHT, NOT COLOUR, and the reason is narrower than §2's.
    §2 would permit a hue — an error is a discrete state — but the hue it
    would take is --state-expired, which in this product means EXPIRED PATENT
-   and may be on a chip the founder is reading on the same screen. Two reds
+   and may be on a chip the person is reading on the same screen. Two reds
    meaning two things is worse than no red. So the edge doubles in weight:
    an inset 1px ring over the 1px border, two pixels of ink and no layout
    change. A border-width change would move the value one pixel right,

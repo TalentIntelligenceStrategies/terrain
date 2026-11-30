@@ -129,7 +129,7 @@ export function go(view) {
   /* EVERY ARMED FAILURE IS DISARMED ON A ROUTE, and the registry is what makes
      that whole rather than a hand-maintained list. A flag set by one surface
      and consumed by the next press of one control would otherwise fire on a
-     founder who came back through the state list and pressed something
+     person who came back through the state list and pressed something
      unrelated. */
   disarmAll();
   sayNothing();
@@ -149,7 +149,7 @@ function route() {
   go(viewForHash(location.hash.slice(1)));
 }
 
-/* ── theme · design-language.md §10.4 ─────────────────────────────────────
+/* ── theme · brand/identity.md ─────────────────────────────────────
    The stored choice is applied before first paint by the inline block in
    index.html. This is only the control. */
 function applyTheme(next) {
@@ -170,7 +170,7 @@ function applyTheme(next) {
 /* THE SYSTEM CAN SWITCH THE THEME TOO. Under "Match your system" no control
    runs when the OS flips to dark at sunset, so the same one frame without
    transitions is taken here — otherwise every coloured property cross-fades
-   at once, which is the smear applyTheme exists to stop (platform.md §13,
+   at once, which is the smear applyTheme exists to stop (an earlier round,
    R1-45). */
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   const root = document.documentElement;
@@ -185,7 +185,7 @@ async function boot() {
   await loadPartials();
 
   /* AT MOUNT, NOT AT FIRST USE. A missing port is otherwise a TypeError at the
-     moment a founder presses something, several surfaces into the product, and
+     moment a person presses something, several surfaces into the product, and
      it reads as that surface being broken rather than as the engine being
      incomplete. */
   const engine = assertEngine(await resolveEngine() || NullEngine);
@@ -211,7 +211,7 @@ async function boot() {
   document.documentElement.setAttribute('data-booted', '1');
 }
 
-/* ── the boot banner · design-language.md §7 ──────────────────────────────
+/* ── the boot banner · brand/identity.md ──────────────────────────────
    NO HUE, WHICH IS THE RULE AND WAS BEING BROKEN BY THE ONE THING NOBODY
    STYLES. This carried three raw Tailwind reds -- #7f1d1d on #fef2f2 over a
    4px #b91c1c edge -- and every part of that was wrong twice over: §7 says a

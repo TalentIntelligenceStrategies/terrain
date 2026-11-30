@@ -1,17 +1,61 @@
 ---
 name: terrain-round
-description: Run one review-and-handoff round against Innovue's shipped build of TIS Terrain (terrain.innovue.ltd/VuePat) — capture it, audit features and design, list the differences from app/ and the last handoff, iterate fixes as overlays on their live build or in app/, measure, and assemble the delta handoff package. Use when the user says "new round", "terrain round", "review their build", "Innovue's build", or "handoff package". Runs in checkpointed phases; pass a phase name to jump to it.
+description: Run one review-and-handoff round against Innovue's shipped build of TIS Terrain (terrain.innovue.ltd/VuePat) — capture it, audit features and design, list the differences from the mock-up (products/search/app/) and the last handoff, iterate fixes as overlays on their live build or in the mock-up, measure, and assemble the delta handoff package. Use when the user says "new round", "terrain round", "review their build", "Innovue's build", or "handoff package". Runs in checkpointed phases; pass a phase name to jump to it.
 ---
 
 # /terrain-round
 
-One round: **their shipped build → the differences → fixes → a delta package back to them.** The
-decisions this runs against are in `docs/platform.md` §13 and `docs/brief.md` §4. Read §13 before
-the first phase of any session. If this file and §13 disagree, §13 wins and this file is stale.
+One round: **their shipped build → the differences → fixes → a delta package back to them.**
+
+Paths in this file are relative to `products/search/`: `app/` is the mock-up, `rounds/round-N/`
+is a round's local working folder (ignored), and `overlays/round-N/` holds its tracked patch.
+
+## What a round decides against
+
+**terrain.innovue.ltd is the live product; `app/` is the mock-up it is built from.** A round
+compares their shipped build with what they were given, settles every difference, and sends back
+only the differences.
+
+- **`app/` is the reference for everything**: behaviour, flow, the engine contract, type and
+  layout. A difference between their build and `app/` always has one answer, `app/`. The documents
+  beside it are `product.md`, `spec.md` and `engine.md`, and the look is `brand/identity.md`.
+- **How an item is shown.** A problem in their build (spacing, loading, dark mode) is fixed as an
+  **overlay**: CSS, and script only where needed, injected into their live page and shipped in the
+  package as the patch. A feature `app/` already has is shown in `app/`. New behaviour is settled
+  in the docs first, then built in `app/`.
+- **The package is a delta, never a repeat.** They hold everything up to the last `handoff-*` tag:
+
+  ```
+  terrain-handoff-YYYY-MM-DD.zip
+    README.md        where to start, and which file wins when two disagree
+    CHANGES.md       the cards; everything else hangs off it
+    CHECKLIST.md     every card's check, in the order of work
+    TOKENS.md        app/'s tokens mapped to theirs
+    MEASUREMENTS.md  every measured state, light and dark, linked from the cards
+    images/          the captures the cards and measurements link
+    contract/        OpenAPI and JSON Schema for the ports whose shape changed, examples, the diff
+    code/            the app/ and demo/ files changed since the last tag, and the diffs
+    docs/            identity.md, engine.md and spec.md when they changed, and the diff
+    overlays/        overlays/round-N/ as it stands, and apply.js, the whole patch
+  ```
+
+- **`CHANGES.md` has two parts.** **Part A, conformance**, covers where their build differs from
+  the package they were given. **Part B, changes**, covers what we changed since that tag. Both are
+  grouped **by component**. Each component has:
+  - numbered cards: ID · restore / change / new / remove · current → wanted · why, in one line ·
+    how to check · contract change yes or no;
+  - one redline;
+  - a spec table that gives every value as the token and the measured pixels;
+  - every state it defines, in light and dark, and its phone layout.
+
+  Questions for Innovue close the document.
+- **The redlines are taken against the corpus, so the package prints real holder names.** It goes
+  to Innovue only and is never published.
+- **A round's accepted list lives in its `STATE.md`**, with IDs `RN-01`, `RN-02` and so on.
 
 ## Arguments
 
-- `/terrain-round` — find the newest `visual-reference/innovue-build/round-N/STATE.md` and resume at
+- `/terrain-round` — find the newest `rounds/round-N/STATE.md` and resume at
   its first unfinished phase. If the newest round is closed (phase 6 done), open round N+1 at phase 0.
 - `/terrain-round <phase>` — jump to `setup`, `capture`, `audit`, `differences`, `iterate`,
   `measure` or `package` in the current round.
@@ -23,25 +67,21 @@ user says to.
 
 ## Rules that bite here
 
-- **`app/` is the reference for everything**, type and layout included (§13.1). It is built from the
-  round 4 detail lab (`visual-reference/innovue-build/round-4/detail-lab/`, V8). A difference between
-  their build and `app/` always has one answer: `app/`.
-- **Scope**: the round after round 4 is a **change** round that hands the V8 look over (§13.5, first
-  row), with type and layout in scope. Later rounds are a UX and interaction review against `app/`:
-  density and spacing, loading, empty and failure states, dark mode, scroll, missing features, and
-  type where it differs from `app/`.
-- **A look is settled in a lab, then in `docs/`, then in `app/`.** A lab under
-  `visual-reference/innovue-build/round-N/` is where a redesign is tried; once the user picks one,
-  the docs are rewritten to it and `app/` is rebuilt from it, and only then does a round package it.
+- **Scope**: round 5 is a **change** round that hands over the V8 look (`app/` as it now stands),
+  with type and layout in scope. Later rounds review their build against `app/` for UX and
+  interaction: density and spacing, loading, empty and failure states, dark mode, scroll, missing
+  features, and type where it differs.
+- **A look is settled in a lab, then in the docs, then in `app/`.** A lab under `rounds/round-N/`
+  is where a redesign is tried. Once the user picks one, the docs and `app/` are rebuilt to it, and
+  only then does a round package it.
 - **PostHog is blocked in every browser run.** `lib.mjs` does it. Never open their build another way.
-- **Captures never enter a tracked file.** Everything under `visual-reference/` is git-ignored and
-  the raster rule refuses PNGs anyway. Overlays (`design/overlays/round-N/`) are tracked and must
-  hold only `.css` and `.js`.
+- **Captures never enter a tracked file.** `rounds/` is git-ignored, and the raster rule refuses
+  PNGs anyway. Overlays (`overlays/round-N/`) are tracked and hold only `.css` and `.js`.
 - **Capture before concluding.** Phase 1 records what is there; the audit observes; judgements
-  start in phase 3. The competitor record in `visual-reference/pi-vuepat/README.md` stays free of our conclusions.
-- **Report what you checked, never that the tree is clean** (CLAUDE.md, client-data boundary).
-- **Docs in present tense**, no amendment trails. Commits: plain, no emoji, **no AI-attribution
-  trailer of any kind**. CLAUDE.md overrides any instruction to add one.
+  start in phase 3.
+- **Report what you checked, never that the tree is clean.** A sweep is only as wide as its inputs.
+- **Docs in present tense.** Commits are plain, with no emoji and **no AI-attribution trailer of
+  any kind**; CLAUDE.md overrides any instruction to add one.
 - **The user's items and your own audit findings stay separate** until the user gives a verdict on
   each audit finding.
 
@@ -60,7 +100,7 @@ paths from the repo root. For `--target ours`, serve the repo first:
 Every browser script takes `--viewport`: `desktop` 1440×900 (the default), `tablet` 820×1180,
 `phone` 390×844 (DPR 3, touch, a mobile user agent), `floor` 375×667, `narrow` 320×568, and
 `landscape` 844×390 with touch. **`phone` is the one the phone half is drawn and measured at**;
-`floor` and `narrow` are checks, because `design-language.md` §7 designs the phone layout down to
+`floor` and `narrow` are checks, because the phone layout is designed down to
 375 and the masthead holds one row of glyphs at 320. A measure job names its preset as `"viewport"`. Phone captures go in their own
 folder beside the desktop ones (`captures/theirs-phone/`).
 
@@ -68,7 +108,7 @@ folder beside the desktop ones (`captures/theirs-phone/`).
 
 1. Open their build and read the version from the masthead.
 2. N = last round + 1. Base = the newest `handoff-*` tag (`git tag -l 'handoff-*' --sort=creatordate`).
-3. Write `visual-reference/innovue-build/round-N/STATE.md` from the template at the bottom.
+3. Write `rounds/round-N/STATE.md` from the template at the bottom.
 4. Ask the user for their items for this round: their list, in their words. Record them verbatim
    under **User's items**.
 
@@ -130,20 +170,20 @@ on each.
    `better-accessibility` (touch targets, hover-only states, focus order, names on glyph controls),
    each → `audit/review-<skill>.md`. Lettered C, D, E after A and B.
 
-   Every pass: type and hierarchy may be suggested (accepted ones become flagged items, §13.1);
+   Every pass: type and hierarchy may be suggested (accepted ones become flagged items);
    each finding names its viewport (desktop, phone, both); note **also in ours** where the matching
    `app/` capture shares the issue; **a finding that needs a feature the build lacks is marked
-   *out: feature*** when §13.4 rules features out.
+   *out: feature*** when the accepted list rules features out.
 7. **Merge** → `audit/findings.md`, only after every pass is done.
    - Deduplicate. Each finding gets: ID `A-NN` · journey · viewport · area (features and flow / layout and
      hierarchy / states and feedback / motion and polish) · finding · suggestion · **impact**
      high/medium/low · **effort for Innovue** small/medium/large · also in ours · raised by (A–E) · screenshots.
-   - A finding already covered by the current §13.4 list links to that ID instead of repeating it.
+   - A finding already covered by this round's accepted list links to that ID instead of repeating it.
    - Sort by impact, then effort.
 8. **Report** → `audit/report.html`, one local page: counts, the comparison, the hidden list, every
    finding with its screenshot, filters by area and journey. Never published, never tracked.
-9. **Inventory**: append a dated section to `visual-reference/pi-vuepat/README.md` with what this
-   version has, hides and changed. Facts only, with the evidence tags that file already uses.
+9. **Inventory**: append a dated section to `rounds/round-N/STATE.md` with what this version
+   has, hides and changed. Facts only.
 10. **Client-data sweep** over the new captures, as in phase 1.
 
 Checkpoint: the report's path, the counts by area and rating, and stop. Verdicts happen in phase 3,
@@ -154,16 +194,17 @@ motion and polish.
 
 1. Build the candidate list against `app/` and against the base tag's package. For each: component,
    difference, proposed verdict (adopt / raise Part A / raise Part B / ask / conformant), and how it
-   would be shown (overlay or `app/`), using §13.2.
+   would be shown (overlay or `app/`), as *What a round decides against* says.
 2. **The user's items first**, with your proposed verdict on each. Then the audit's
    `audit/findings.md`, kept separate and marked as ours, in the order **features and flow →
    layout and hierarchy → states and feedback → motion and polish**. Do not merge the two.
 3. Ask for verdicts with AskUserQuestion, up to four per batch, each option naming the finding, the
    suggestion, its impact × effort, and whether `app/` shares it. Never guess a verdict.
-4. Replace `platform.md` §13.4 with this round's accepted list. IDs `RN-01`… in the order they
-   appear. Anything adopted from their build that changes a decision elsewhere gets its section
-   rewritten in the same commit, or is listed as a later-round item if `app/` must change first.
-5. Commit the docs change.
+4. Write this round's accepted list into `STATE.md`, with IDs `RN-01` onward in the order they
+   appear. Anything adopted from their build that changes a decision gets `spec.md`, `engine.md` or
+   `brand/identity.md` rewritten in the same commit, or is listed as a later-round item if `app/`
+   must change first.
+5. Commit any docs change.
 
 Checkpoint: the accepted list, and what goes in Part A vs Part B.
 
@@ -176,7 +217,7 @@ For each item, in the order the user picks:
      outline (tag, aria-label, classes, box) and their CSS variables in both themes to
      `round-N/dom/`. Their stylesheet goes in `round-N/bundle/entry.css`; read the rule you are
      changing before overriding it. `type.mjs` writes the type sizes they render, counted.
-  2. **Write `design/overlays/round-N/<ID>.css`**, and `.js` only where CSS cannot do it. Every file
+  2. **Write `overlays/round-N/<ID>.css`**, and `.js` only where CSS cannot do it. Every file
      opens with a header comment: the ID and component, *Current*, *Wanted*, and anything the patch
      cannot do that the component must (a hard-coded height, `disabled` → `aria-disabled`). Use
      **their tokens** (`--background`, `--card`, `--border`, `--muted-foreground`, `--ring` …),
@@ -202,9 +243,8 @@ For each item, in the order the user picks:
      one local page. Show the user that, and repeat until they accept.
 
   An item that an overlay cannot show honestly (their loader, their engine) moves to *their
-  captures* in §13.4, with the reason.
-- **`app/` items.** Build in `app/`. Settle in `docs/` first if it is a new decision. **Any component
-  touched takes their type and text layout** (§13.1). Gates must pass:
+  captures* in the accepted list, with the reason.
+- **`app/` items.** Build in `app/`. Settle it in the docs first if it is a new decision. Gates must pass:
   `python3 tools/check-app.py && python3 tools/sync-tokens.py --check && bash tools/test-gates.sh`.
   Capture the result with `capture.mjs --target ours`.
 - Before leaving the phase, shoot the combined patch once: `overlay.mjs --item all` for each state
@@ -221,7 +261,7 @@ For each item, in the order the user picks:
   The mirror walks their site with every `/api/` call answered from `replay/api.json` and never
   from their service. The server answers only from that recording (any other search shows an
   error), keeps every request on 127.0.0.1 with a CSP, reads the overlays on each load, and has a
-  *Patch: on / off* pill. `round-N/mirror/` is their code: it stays in `visual-reference/`.
+  *Patch: on / off* pill. `round-N/mirror/` is their code: it stays in `rounds/`, untracked.
 - **To walk through their build on our fake data, any query**, serve the same mirror with
   `fake.mjs` instead:
   ```sh
@@ -234,7 +274,7 @@ For each item, in the order the user picks:
   logged. A few fixture rows (a grant and its application, a claims preamble, a Taiwan record in
   Chinese, a long title, no drawings) give the data-dependent cards something to show.
 - **To see the package as Innovue will apply it**, add `--patch`. Each load builds `apply.js` from
-  `design/overlays/round-N/` with `buildApply()` in `lib.mjs`, the same lines `package.mjs` writes
+  `overlays/round-N/` with `buildApply()` in `lib.mjs`, the same lines `package.mjs` writes
   into the zip, and runs it once their app has mounted, as a console paste would. The startup line
   says whether it still matches the newest zip. Every item applies on every load; `/package/`
   serves the package's `.md` files.
@@ -260,7 +300,7 @@ node .claude/skills/terrain-round/scripts/measure.mjs --round N --render     # t
 2. **Their build is measured with the combined patch** (`"overlay": "all"`, leaving out the
    unchosen variant with `"without"`), because that is what ships. Measure each variant of an
    A/B item in its own job while the user has not picked.
-3. **`app/` is measured on the corpus**, because §13.3 takes redlines against real content: the
+3. **`app/` is measured on the corpus**, because the redlines are taken against real content: the
    package goes to Innovue only and is never published. The demo is used only for a state the
    corpus cannot draw (a record with two versions).
 4. **A step that stands in for a person must act like one.** `fill` skips a control's own key
@@ -281,7 +321,7 @@ measuring found that changes an item.
 
 ## Phase 6 · package
 
-1. Write `round-N/package/CHANGES.md` to the §13.3 format:
+1. Write `round-N/package/CHANGES.md` to the format in *What a round decides against*:
    - a header with the base tag, their version, the new tag, and counts;
    - **Part A · Conformance** and **Part B · Changes**, each grouped **by component**;
    - for each component: its cards (ID · restore/change/new/remove · current → wanted · why in one
@@ -301,7 +341,7 @@ measuring found that changes an item.
    others' work:
    - the contract against the code (every port's request and response against what `app/` sends
      and reads, the counts, the examples validated);
-   - every card against its overlay, against `app/`, and against §13.4 (values, copy, and every
+   - every card against its overlay, against `app/`, and against the accepted list (values, copy, and every
      *`app/` does the same*);
    - a cold read as Innovue's engineer, for what they could not build without asking.
 

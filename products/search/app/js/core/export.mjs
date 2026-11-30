@@ -5,8 +5,8 @@
  * a row into a cell, and it is also where "we decline to print this" becomes an
  * empty cell rather than the string "null".
  *
- * A FILE STATES NOTHING ITS PAGE DID NOT (brief.md §1). Every column is a field
- * the row prints, or the search the founder typed. There is no Score column
+ * A FILE STATES NOTHING ITS PAGE DID NOT (product.md). Every column is a field
+ * the row prints, or the search the person typed. There is no Score column
  * when no row carries a score, because the page shows no chip either.
  *
  * THERE IS NO EXPORT PORT. Every value here is already in the client.
@@ -39,9 +39,9 @@ export function toCSV(rows) {
   return [head, ...body].join('\r\n') + '\r\n';
 }
 
-/* A LIST, NOT A TABLE. The founder is pasting this into something they are
+/* A LIST, NOT A TABLE. The person is pasting this into something they are
    already writing; one patent per bullet, its number bolded. THE HEADING IS
-   THE QUERY, the founder's own sentence printed back. */
+   THE QUERY, the person's own sentence printed back. */
 export function toMarkdown(rows, query) {
   const lines = [];
   lines.push('# ' + (query ? String(query).replace(/\s+/g, ' ').trim() : 'Patents'));
@@ -69,7 +69,7 @@ export function download(name, mime, text) {
   requestAnimationFrame(() => URL.revokeObjectURL(url));
 }
 
-/* a filename the founder can find again; the date is the one fact we add */
+/* a filename the person can find again; the date is the one fact we add */
 export function filename(ext, stem = 'results') {
   const d = new Date();
   const p = n => String(n).padStart(2, '0');

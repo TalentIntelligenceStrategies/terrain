@@ -5,12 +5,8 @@
 # exist. Locally that is one command; the point of running it here is the push
 # that skipped it.
 #
-# THIS WORKFLOW USED TO PUBLISH. Terrain served a single-file prototype from a
-# gh-pages branch, and that prototype was the landscape product. The product is
-# search + export now, `app/` is the reference, and nothing is published -- so
-# publish-prototype.sh, strip-comments.py, check-publish.py and check-figures.mjs
-# were retired with it rather than left pointing at a frozen file. What survives
-# gates the SOURCE tree, which is the tree anybody now changes.
+# It does not publish. tools/publish-pages.py does that, by hand, and refuses
+# unless these same gates pass.
 name: Gates
 
 on:

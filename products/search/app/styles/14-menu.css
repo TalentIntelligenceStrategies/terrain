@@ -46,7 +46,7 @@
    against the menu's own 8px of padding. */
 #acctMenu .menu-item:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 
-/* ── search history · platform.md §5 ─────────────────────────────────────
+/* ── search history · spec.md ─────────────────────────────────────
    A ROW IS THE SENTENCE OVER ITS FIELD AND DATE, and the whole of it runs the
    search; the remove control is its own target at the trailing edge, never
    inside the run button. One line of sentence, because the masthead panel is

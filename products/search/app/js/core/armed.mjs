@@ -13,7 +13,7 @@
  * A list that has to stay whole, maintained by hand, in the one file that is
  * being deleted, is three problems:
  *
- *   1 · A flag that survives a route fires on a founder who came back through
+ *   1 · A flag that survives a route fires on a person who came back through
  *       the state list and pressed something unrelated.
  *   2 · Adding a tenth flag means remembering to add it in a second place, and
  *       forgetting is SILENT -- everything works until the one path that reuses

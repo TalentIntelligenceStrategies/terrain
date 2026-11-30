@@ -1,7 +1,7 @@
-# `app/` — the Terrain frontend
+# `app/` — the Terrain Search mock-up
 
 **Run it with a server. `python3 -m http.server 8765` from the repository root, then open
-`http://127.0.0.1:8765/app/`.** Opening `index.html` from the filesystem does not work and never
+`http://127.0.0.1:8765/products/search/app/`.** Opening `index.html` from the filesystem does not work and never
 will: `<script type="module">` is CORS-fetched, a `file://` origin is opaque, and Chrome, Safari and
 Firefox all refuse it.
 
@@ -41,7 +41,7 @@ Shift+Enter is a new line. There is no shortcuts control.
 **A search shows no loader.** Search keeps its label at reduced ink and is busy to a screen reader,
 the rows on screen stay dimmed until the new ones land, and nothing holds the answer back.
 
-**Three references, one each** (`docs/design-language.md` §4, §5, §9): the masthead is Innovue's
+**Three references, one each:** the masthead is Innovue's
 28px recipe; the results surface is the round 4 detail lab value for value (36px controls, small-capital
 field names, the record's 44px actions, 44 below 640px); home is Innovue's live home value for value.
 
@@ -50,12 +50,11 @@ record slides in over the list, full screen, with Back, previous and next in its
 similar* and *CSV | Markdown* in a bar at its foot. Back closes it.
 
 *Open in IPTECH* **points at a sign-in page and always the same one** until the engine returns a
-per-patent source URL (`sourceUrl`); `design/components.md` carries the question. It is the only
+per-patent source URL (`sourceUrl`); [`../engine.md`](../engine.md) carries the question. It is the only
 control in the product whose destination the data did not choose.
 
-`?fail=search,record` arms named ports to refuse and `?fail=all` arms every one, which is how
-`platform.md` §7.1's *a failure is the size of the region that was waiting* gets checked rather than
-asserted. `?empty` makes every search match nothing, standing in for the engine's relevance floor.
+`?fail=search,record` arms named ports to refuse and `?fail=all` arms every one, which is how *a failure is the size of the region that was waiting*
+([`../spec.md`](../spec.md)) gets checked rather than asserted. `?empty` makes every search match nothing, standing in for the engine's relevance floor.
 `?slow=3` multiplies every latency. `?theme=light|dark` pins appearance.
 
 **`corpus/` is the default when it is there, and `?data=demo` forces the demo.** `corpus/fetch.py`
@@ -76,8 +75,7 @@ site carries the corpus**, so a visitor sees real data.
 
 > ### The drawings and the export are only real against the corpus
 >
-> `demo/` never names a real holder and never ships a real patent figure — `CLAUDE.md`'s
-> client-data boundary — so demo rows render skeleton bars and frames, and a file exported from it
+> `demo/` never names a real holder and never ships a real patent figure, so demo rows render skeleton bars and frames, and a file exported from it
 > has empty cells. Both are correct behaviour: a bar means *this value exists and we decline to print
 > it*. To see a drawing or a full export, you need the corpus.
 
@@ -85,23 +83,23 @@ site carries the corpus**, so a visitor sees real data.
 
 ## What this is
 
-**This is the reference Innovue builds Terrain from**, on their own engine; their build is what the
-founder uses. Where a document and `app/` disagree, the code is what was decided. **It is the
+**This is the mock-up Innovue builds Terrain Search from**, on their own engine; their build at
+terrain.innovue.ltd is what people use. Where a document and `app/` disagree, the code is what was decided. **It is the
 reference for the look too**: it was rebuilt from the V8 detail lab, and its type, spacing and
 layout are the ones to build.
 
-The partials and stylesheets name the lab as their source. The lab
-(`visual-reference/innovue-build/round-4/detail-lab/`) is local and is not published; it is where
-the design was chosen, not where it is maintained.
+The partials and stylesheets name the round 4 detail lab as their source. The lab is archived
+outside the repository; it is where the design was chosen, not where it is maintained.
 
 **This tree is published to GitHub Pages as it stands**, against the real corpus rather than the fake
-engine — `docs/brief.md` §4 records the decision and `tools/publish-pages.py` is what does it. The
+engine — `tools/publish-pages.py` is what does it, at the same `/terrain/app/` address as
+before the move. The
 comments go up with it: the repository is public, so every comment is already readable on GitHub.
 **That holds only while the repository is public.**
 
-**This file is not a fifth document.** It is the front door for `app/` and holds no rule that is not
-already in one of the four. **If it ever states a rule that is not in `docs/design-language.md`, the
-rule is in the wrong file.**
+**The documents beside it:** [`../product.md`](../product.md) is what Search is and how the live
+build differs, [`../spec.md`](../spec.md) is how it behaves, [`../engine.md`](../engine.md) is the
+engine contract, and [`brand/identity.md`](../../../brand/identity.md) is the look.
 
 ---
 
@@ -126,7 +124,7 @@ matches what is on disk and that `99-reduced-motion.css` is **last**.
 | `99` | reduced motion, **which must load last** |
 
 **`99-reduced-motion.css` must load last because most of its rules are same-specificity overrides
-declaring end states.** `design-language.md` §6 *Reduced motion* is the contract.
+declaring end states.**
 
 **There is no `@layer`, and the reason is `!important`.** Inside a layer, `!important` *reverses*
 layer order, and the reduced-motion block has to be the thing that wins.
@@ -137,8 +135,8 @@ layer order, and the reduced-motion block has to be the thing that wins.
 
 ## The five token tiers
 
-`app/styles/tokens.css` is **the one authored copy** and **the only file permitted to declare a
-custom property on `:root`**. `design-language.md` §3.9 is the rule; this is the summary.
+`brand/tokens.css` is **the one authored copy** for the whole family and **the only file permitted to
+declare a custom property on `:root`**.
 
 | Tier | Count | Declared | Rule |
 | --- | --- | --- | --- |
@@ -150,7 +148,7 @@ custom property on `:root`**. `design-language.md` §3.9 is the rule; this is th
 
 **Every other copy of the token block is generated.** `tools/sync-tokens.py --write` writes it into
 the loading lab between sentinels; `--check` verifies it **byte for byte** and CI runs it on every
-push to `main`. `app/index.html` is not a target: it links `styles/tokens.css`.
+push to `main`. `app/index.html` is not a target: it links `../../../brand/tokens.css`.
 
 ### The properties JavaScript sets
 
@@ -201,7 +199,7 @@ button to tab to.
 
 ## The engine seam
 
-`js/ports.mjs` is `design/components.md` §1 made executable: **six named ports** — `fields`,
+`js/ports.mjs` is [`../engine.md`](../engine.md) made executable: **six named ports** — `fields`,
 `coverage`, `search`, `sort`, `similar`, `record` — a typedef for each shape, and a `NullEngine`
 that implements every port by refusing.
 
@@ -228,7 +226,7 @@ the newest `handoff-2026-11-17`. **The V8 rebuild changes the contract after tha
 `similar` port, the record's `status`, `priority`, `ipcWords`, `kindCode`, `url` and `version`, the
 search settings' `rerank` and `priority` basis, and the six ports in place of twenty — and a new
 package with a new tag is how it reaches them. `git diff handoff-2026-11-17 -- app/js/ports.mjs
-design/components.md` is what has moved. `/terrain-round` builds the package.
+products/search/app/js/ports.mjs` is what has moved. `/terrain-round` builds the package.
 
 ---
 

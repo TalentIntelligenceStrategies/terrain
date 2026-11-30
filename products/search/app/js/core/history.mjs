@@ -1,9 +1,9 @@
-/* history — the searches the founder has run, newest first. platform.md §5.
+/* history — the searches the person has run, newest first. spec.md
  *
  * ═══ IT REPLACES PROJECTS ═════════════════════════════════════════════════
  * A project was a saved object with a name, a set and a switcher, and nothing
- * the founder did ever made one: the switcher listed a roster the engine
- * invented. What a founder coming back actually wants is the search they ran
+ * the person did ever made one: the switcher listed a roster the engine
+ * invented. What a person coming back actually wants is the search they ran
  * on Tuesday, run again. So the masthead keeps a list of searches, each one
  * press away from running, and the engine is not asked for any of it.
  *

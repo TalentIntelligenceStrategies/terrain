@@ -1,24 +1,22 @@
 ---
 name: tis-copy
-description: Write or review Terrain / Patent Search copy — deck slides and speaker notes, website and sales lines, interface strings, emails to buyers. Enforces what Terrain may claim (docs/brief.md §1, §3), the banned phrases, and English that reads as first-language. Use for "write copy", "review this copy", "headline", "deck line", "tagline", "CTA", "is this sayable", or any line a buyer, founder or practitioner will read.
+description: Write or review TIS Terrain copy — deck slides and speaker notes, website and sales lines, interface strings, emails to buyers — for any of the five products (Search, Licensing, Grading, Reports, Portfolio). Applies what each product may claim, the Innovue figure rule, the banned phrases, and English that reads as first-language. Use for "write copy", "review this copy", "headline", "deck line", "tagline", "CTA", "is this sayable", or any line a buyer, startup or practitioner will read.
 ---
 
 # /tis-copy
 
-How to write and review a line of Terrain copy. **This skill is procedure, not canon.** It applies
-rules owned elsewhere and defines none of its own:
+How to write and review a line of TIS Terrain copy. **This skill is procedure.** The facts it
+writes from belong to these files:
 
 | Source | Owns |
 | --- | --- |
-| `docs/brief.md` §1 | What Terrain may say about a set, *trusted* vs *near*, *generative AI* not a chatbot's name, that a reading is printed nowhere, how the relevance score is spoken of |
-| `docs/brief.md` §3 | What may be said about the engine and Innovue's research; credentials cited as Innovue's; a deck names them *our IP-technology provider* |
-| `docs/design-language.md` §4 *Case, and who owns it* | The case of every interface string, the label forms (`micro` uppercase by `text-transform`), counts and engine values |
-| `sales/answers.md` Part 4 *Never say* | The banned words and wrong values (local only) |
-| `~/Desktop/TIS/brand/brand-voice.md` §4 | TIS's company-wide banned phrases. **Read it, don't recall it.** Read-only, and only §4: its voice anchor and its Innovue section do not govern Terrain |
-| this skill | How to execute a copy task against them, and the checks a rule list cannot do |
+| `family/architecture.md` | What each product is and does, the names and codes, how Innovue and IPTECH are named, the family's pitch |
+| `products/search/product.md` | What Search shows and what it does not claim about a set |
+| `brand/identity.md` | Case, labels, how numbers and grades print, the language rule |
+| The UC Berkeley deck (artifact `8rXrQUU8vJaVWdPogQhmg6`) | The voice: short, concrete, spoken. Reuse its lines where they fit |
+| `sales/answers.md` (local) | Buyer questions, figures with their status, the never-say list |
 
-**Where they disagree, `docs/brief.md` wins.** Terrain's voice is not yet defined;
-until it is, the voice is the bans plus the brief, and this skill does not invent one.
+Where these disagree with this skill, they win.
 
 ## Route by size
 
@@ -28,89 +26,92 @@ until it is, the voice is the bans plus the brief, and this skill does not inven
 | Slide, section, card set, email | **Block** | 1 → 5 |
 | Deck, page, long-form | **Long** | 1 → 5, and show the skeleton before prose |
 
-Do not inflate a string into a pipeline.
+Do not turn a single string into a pipeline.
 
 ## 1 · Locate before writing
 
-- **Is it already said?** Grep `sales/answers.md` and `docs/brief.md` for the claim. A deck line
-  that exists is reused verbatim; a second phrasing of one claim is drift.
-- **Which claim is it?** A claim about the **record** (real, as published) holds by construction. A
-  claim about the **set** (near, finds) is an aim and reads *built to return*. Anything about
-  **Innovue's evaluation** is 🔒 unless `sales/answers.md` marks it ✅ as a roadshow figure, which is
-  cited as Innovue's with its scope. Either way, remind the user to confirm with Innovue before it
-  leaves.
-- **Who reads it?** Founder, practitioner or institutional buyer. The practitioner changes the
-  vocabulary a line may use, and the buyer how seats are sold; neither changes what the product
-  claims.
+- **Is it already said?** Grep the deck, `family/architecture.md` and `sales/answers.md`. A line
+  that exists is reused word for word, because a second phrasing of one claim is drift.
+- **Which product, and which kind of claim?**
+  - **What a product does:** state it plainly, as `architecture.md` does.
+  - **Search's set:** an aim, so it reads *built to return the real patents nearest your idea*.
+    The record itself is real, *as published*.
+  - **Grading's score:** the engine's grade against a stated pool. It is reproducible and
+    explainable; it is not a valuation or a promise.
+  - **Reports:** written by TIS analysts, with a defined scope, and every finding traced to its
+    source patents.
+  - **A figure** (records, countries, clients, test results): Innovue's. Cite it as theirs, with
+    its scope, and **remind the user to confirm it with Innovue before it goes public.**
+- **Who reads it?** A startup or the people who back it, a university licensing office, an
+  in-house IP team, or an investor. The reader changes the vocabulary; it never changes the claim.
 
 ## 2 · Draft (string lane)
 
-Write three candidates. Name the claim each carries and its basis. Keep one and say why.
+Write three candidates. Name the claim each one carries and its basis. Keep one and say why.
 
-**The swap test does the most work.** Substitute a competitor's name — a generative AI tool, Google
-Patents, an analyst platform. If the line still reads true, it is generic. Rewrite with what only
-Terrain can say: one sentence in and a set out; real records as published, with nothing generated
-and nothing generated; the set leaves as a file carrying exactly what the page showed.
+**The swap test does most of the work.** Swap in a competitor's name: a generative AI tool, Google
+Patents, a consultancy. If the line still reads true, it is generic; rewrite it with what only
+Terrain can say:
+- one place for search, grade, licence, report and portfolio;
+- real patents as published, from six offices, matched across languages;
+- a grade that is the same every time;
+- analysis traced to its sources.
 
 ## 3 · Draft (block and long lanes)
 
-Reader-first opening: the first clause is the reader's situation, and Terrain arrives as the reply.
-One claim per paragraph. Asymmetric weight — the section that matters gets the room.
+**Open on the reader's situation**, then bring Terrain in as the answer. Make one claim per
+paragraph. The deck's grammar is a short title, one supporting line, and a statement at the foot.
 
 ## 4 · Check
 
 Run [`references/detection.md`](references/detection.md) in full, then
-[`references/en-native.md`](references/en-native.md) on all English. Both are mechanical; a failure
-is a rewrite, not a discussion.
+[`references/en-native.md`](references/en-native.md) on all English. Both are mechanical, and a
+failure means rewriting the line, not arguing for it. For zh-TW copy, have a native reader check it
+and keep *Terrain* in Latin.
 
-## Interface strings, as they stand
+## Interface strings, as they stand (Search)
 
-Reuse these verbatim; a second phrasing of one string is drift. `app/` is where they live.
+Reuse these word for word. They live in `products/search/app/`.
 
 | Where | String |
 | --- | --- |
+| Home | *What are you building?* |
 | List head | *Search results*; the ⓘ says the list is ordered by the engine's relevance score |
 | Row | *Relevance score 0.8862*, *#1*, *Invention · Grant* |
 | Empty record | *Select a patent* / *Its full record opens here: the drawings, the claims and every field, as published.* |
 | Record actions | *Find similar*, *Export this record*, *Open in IPTECH* |
-| Record | *Show all 22 drawings*, *Show all 20 claims*; *As published. Class words are CPC's own, where the record carries them.* |
-| List controls | *Group by topic*, *Relevance*, *Newest first*, *Oldest first*, *Export results*, *Restore order* |
-| Masthead | *New*, *History*, *Keyboard shortcuts* |
+| List controls | *Group by topic*, *Relevance*, *Newest first*, *Oldest first*, *Export*, *Restore order* |
+| Masthead | *New*, *History* |
 | Settings | *Search settings*, *Results to show*, *Where to search*, *Rerank*, *What to include*, *Reset*, *Done* |
 
 ## 5 · Report
 
-- Where the copy lands, and every file it must land in.
-- Each claim, with its basis (`brief` §, `answers` entry) and its public-use mark (✅ 🔒 ⛔).
-- Any rule it deliberately breaks, and on whose authority.
-- **For anything public that rests on an Innovue figure, the confirm reminder.** It is not
-  optional.
+- Where the copy lands, and every file it has to be added to.
+- Each claim, with its basis (a section of `architecture.md`, a deck slide, an `answers` entry).
+- Any rule it breaks on purpose, and on whose authority.
+- **For anything public that uses an Innovue figure, the reminder to confirm it with Innovue.**
+  It is never optional.
 
 ## Red lines
 
-Scan every output.
+Scan every output against these.
 
-1. **No banned phrase** — `sales/answers.md` Part 4 and `brand-voice.md` §4. Read both.
-2. **No hedge** — *may*, *could potentially*, *helps you*. Commit or cut the claim.
-3. **No unbacked claim** — every claim carries its basis: a published figure with its scope, a
-   behaviour of the product, a named public source. Softening an unbacked claim is not a fix.
-4. **No reading, anywhere** — no verdict, no summary, no *strong match*, no *white space*, no
-   *open ground*. A sentence must stay true if the rest of the world's patents were added to the
-   index (`brief.md` §1). Never *infringes*, *is clear*, *is novel*. The relevance score is the
-   engine's order, never a confidence.
-5. **Nothing in the product is a report.** Never *report* for what Terrain produces (it produces a
-   search and a file), never *insights*, *decision-ready*, *actionable* or *AI-powered*, and never
-   *free* or *Pro*: Terrain has no tier word.
-6. **No figure without its scope.** A figure from Innovue's internal research stays out of public
-   material until Innovue confirms it; a roadshow figure (✅ in `sales/answers.md`) is cited as
-   Innovue's, with its cutoffs.
-7. **No swap-test failure.**
-8. **No urgency theatre** — no scarcity, no countdown, no FOMO. The evidence is the sell.
-9. **No emoji** in copy.
-10. **English only** — no Chinese copy and no bilingual markup in anything Terrain ships.
+1. **No banned phrase.** Check the never-say list in `sales/answers.md` and §4 of
+   `~/Desktop/TIS/brand/brand-voice.md` (read only that section; read it rather than recall it).
+2. **No hedge.** Cut *may*, *could potentially* and *helps you*. Commit to the claim or drop it.
+3. **No unbacked claim.** Every claim needs a basis: a figure with its scope, something the
+   product does, or a named public source.
+4. **No legal advice stated as fact.** Never *infringes*, *is clear* or *is novel*. A report states
+   its findings within its scope. Search prints what came back and offers no reading of it.
+5. **No figure without its scope.** Innovue's figures are cited as Innovue's and confirmed before
+   anything goes public.
+6. **Names are whole.** Write *Terrain Licensing*, never *Licensing* alone. The first mention in
+   running text says *TIS Terrain*. *Terrain* is never translated.
+7. **No urgency theatre:** no scarcity, no countdown. The evidence does the selling.
+8. **No emoji in copy.**
+9. Write *startups*, not *founders*.
 
 ---
 
 *`detection.md` adapts [great-writer](https://github.com/d-wwei/great-writer) (MIT). Both
-references were adapted from TIS USA's copy of the TIS monorepo's `tis-copy` skill; the Chinese
-track was left behind, because Terrain is English-only.*
+references were adapted from the TIS monorepo's `tis-copy` skill.*

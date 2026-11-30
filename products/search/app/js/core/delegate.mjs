@@ -15,7 +15,7 @@
  * Bind `type` on `root`, calling `fn(matchedElement, event)` when the event
  * originated inside something matching `sel`.
  *
- * `closest` AND NOT `matches`: the founder clicks the label inside the button,
+ * `closest` AND NOT `matches`: the person clicks the label inside the button,
  * not the button, and a `matches` test on the target misses every one of those.
  */
 export function on(root, type, sel, fn, opts) {

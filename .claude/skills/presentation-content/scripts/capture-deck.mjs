@@ -3,20 +3,20 @@
  *
  *   node capture-deck.mjs --claims <dir>
  *
- * visual-reference/deck/demos.json lists the demos: [{tag, file, to, find,
+ * reference/deck/demos.json lists the demos: [{tag, file, to, find,
  * record}], where `file` is a text file in <dir> holding the query as
  * published, `to` the latest filing year, `find` the numbers whose result
  * rows are cropped, and `record` the number whose record is opened and used as
  * the find-similar anchor. Both stay local, so no patent text or number enters
  * a tracked file. The first demo drives every shot.
  *
- * Writes visual-reference/deck/captures/NN-<shot>.png and log.md: the build's
+ * Writes reference/deck/captures/NN-<shot>.png and log.md: the build's
  * version, the date, and every setting each shot was taken under, because a
  * rank on a slide is a fact about one search on one day.
  *
  * ONE COMPONENT PER SHOT, AND NEVER THE APP'S FOOTER. A full window spends
  * most of a slide on margins, and the footer carries the provider's wordmark,
- * which a deck does not print (docs/brief.md §3).
+ * which the capture leaves out.
  *
  * THE CUTOFF IS THE YEAR BEFORE FILING. Their build takes a year and sends it
  * as 31 December, so the filing year itself lets the query patent and its own
@@ -27,9 +27,9 @@ import { args, open, click, THEIRS, ROOT, die } from '../../terrain-round/script
 
 const a = args();
 if (!a.claims) die('--claims <dir> is required');
-const DEMOS = JSON.parse(fs.readFileSync(path.join(ROOT, 'visual-reference', 'deck', 'demos.json'), 'utf8'));
+const DEMOS = JSON.parse(fs.readFileSync(path.join(ROOT, 'reference', 'deck', 'demos.json'), 'utf8'));
 const demo = DEMOS[0];
-const dir = path.join(ROOT, 'visual-reference', 'deck', 'captures');
+const dir = path.join(ROOT, 'reference', 'deck', 'captures');
 fs.mkdirSync(dir, { recursive: true });
 const log = ['# Deck captures · ' + THEIRS, '', 'Taken: ' + new Date().toISOString(), ''];
 let n = 0;

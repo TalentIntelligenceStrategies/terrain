@@ -8,7 +8,7 @@
  * ═══ EVERY FIGURE HERE IS ILLUSTRATIVE ═════════════════════════════════════
  * No number is a real filing count and no party is real. The figures are the
  * prototype's own, carried across rather than re-invented, because they satisfy
- * platform.md §11's invariants and re-deriving them would mean re-deriving the
+ * spec.md's invariants and re-deriving them would mean re-deriving the
  * arithmetic that makes the surface internally consistent:
  *
  *   cells sum to shown (51), shown < total (124), a sentence says why
@@ -24,7 +24,7 @@
  * ═══ null MEANS RENDER THE SKELETON BAR ════════════════════════════════════
  * And it is the only thing that means that — ports.mjs is the rule. Holder
  * names, patent numbers, application numbers, IPC symbols and inventors are
- * null here because design-language.md §8 makes them bars, NOT because nobody
+ * null here because brand/identity.md makes them bars, NOT because nobody
  * has written them. A real engine returning real names changes nothing but the
  * presence of a value; no renderer branches on whether the data is real.
  *
@@ -37,7 +37,7 @@
    not in the product; corpus/ keeps its copy because a dead port there still
    reads it. */
 
-/* ── the one populated record · design-language.md §8's fourth exception ──── */
+/* ── the one populated record · brand/identity.md's fourth exception ──── */
 export const DEMO_TITLE =
   'Foldable quadrotor airframe with load-bearing arm hinges and an integrated ' +
   'motor mount';
@@ -52,7 +52,7 @@ export const DEMO_ABSTRACT =
 
 /* A REAL DEPENDENCY TREE — 1 independent, 2-9 dependent, two of them dependent
    on a dependent. A flat list of nine independent claims is not what a patent
-   looks like, and what a patent looks like is the one thing a founder is on
+   looks like, and what a patent looks like is the one thing a person is on
    this surface to learn. */
 export const DEMO_CLAIMS = [
   'An airframe for a rotary-wing unmanned aircraft, comprising: a central body; ' +
@@ -113,7 +113,7 @@ export const DEMO_IDEA = 'drone';
 
 /* ── the list ────────────────────────────────────────────────────────────────
    SET_CEILING is how many rows the demo set holds, and it is also what the
-   set reports as `matched`: matched is the count the founder can page
+   set reports as `matched`: matched is the count the person can page
    through, so a larger number would keep Show more on screen with nothing
    behind it. */
 export const SET_CEILING = 124;
@@ -167,7 +167,7 @@ export function patentRows(count = SET_CEILING) {
          a result looks like.
 
          It is not a thumb on the scale. The demonstration row IS the patent
-         closest to what the founder described; a set where the nearest match
+         closest to what the person described; a set where the nearest match
          is the one we can say nothing about would be the odd arrangement. */
       score: i === 0 ? 0.9880 : s.score,
       /* THE ROW'S DRAWINGS, AND THE SAME TWO ABSENCES THE RECORD USES. The
@@ -294,7 +294,7 @@ export const FIELDS = [
 
 /* THE SENTENCE AND THE TABLE MUST AGREE, and on their surface they do not:
    the prose names four jurisdictions and the table lists six. Whichever is
-   right, an interface that says both is telling the founder its own coverage
+   right, an interface that says both is telling the person its own coverage
    is not known. Ours names what the table carries. */
 export const COVERAGE_SCOPE =
   'Terrain currently covers semiconductor devices filed in the United States, '

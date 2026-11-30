@@ -47,7 +47,7 @@ export function die(msg) { console.error(`refused: ${msg}`); process.exit(1); }
    makes (hover:hover) and (pointer:fine) false, so a hover-only control is
    missing here exactly as it is on a phone. A 390px desktop window would match
    every width query and still report a mouse. floor and narrow are the widths
-   design-language.md §6 designs down to and wraps the masthead at. */
+   brand/identity.md designs down to and wraps the masthead at. */
 const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const touch = { isMobile: true, hasTouch: true, userAgent: IPHONE_UA };
 export const VIEWPORTS = {

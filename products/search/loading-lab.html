@@ -60,7 +60,7 @@
 
      ─── THE TIMINGS ARE UPSTREAM'S, AND THAT IS A DIVERGENCE ───────────────
 
-     RECORDED RATHER THAN HIDDEN. design-language.md §6 says: "One indicator
+     RECORDED RATHER THAN HIDDEN. brand/identity.md says: "One indicator
      cycle per page, 1.6s, linear. Any indicator added later takes the same
      1.6s." These two do not. They run at upstream's own timings, which is a
      deliberate instruction to reproduce the reference rather than to restate
@@ -168,7 +168,7 @@
    component that silently stays light and throws nothing — impossible to
    commit. Safe, because custom properties resolve by cascade, not by position.
 
-   The cost is that a token does not sit where design-language.md discusses it:
+   The cost is that a token does not sit where brand/identity.md discusses it:
    --shadow-float is under §5 "Space, radius, elevation" there and is THEMED,
    so it is in the themed half here. That mismatch is
    the reason the file is not organised by §.
@@ -179,7 +179,7 @@
      3 semantic   27   declared in all three blocks — this is the dark contract
      4 derived     1   resolves THROUGH a themed token. Never in a dark block
      5 component   —   not here at all. On the component's own class,
-                       design-language.md §3.9
+                       brand/identity.md
 
    THIS IS THE ONLY FILE PERMITTED TO DECLARE A CUSTOM PROPERTY ON :root.
    check-app.py gate C refuses one anywhere else, which turns §3.2's exemption
@@ -187,7 +187,7 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 /* both schemes declared, so the scrollbars, form controls and the canvas
-   behind the page follow the theme. [data-theme] pins it once the founder
+   behind the page follow the theme. [data-theme] pins it once the person
    has chosen — the attribute is what the toggle writes. */
 html{color-scheme:light dark;background:var(--ground)}
 :root[data-theme="light"]{color-scheme:light}
@@ -196,7 +196,7 @@ html{color-scheme:light dark;background:var(--ground)}
 /* ── 1 · PRIMITIVE ─────────────────────────────────────────────────────────
    NO COMPONENT MAY READ ONE. A component that reads --n-* is a component that
    stays light and throws nothing, logs nothing, and reads as correct CSS.
-   design-language.md §3.2; check-app.py gate A refuses it. */
+   brand/identity.md; check-app.py gate A refuses it. */
 :root{
   /* neutral ramp — even in L*, true neutral (R = G = B)
 
@@ -225,9 +225,9 @@ html{color-scheme:light dark;background:var(--ground)}
   --s-40:40px; --s-56:56px; --s-72:72px;
   --r-chip:4px; --r-seg:6px; --r-control:8px; --r-inner:12px;
   --r-widget:16px; --r-shell:20px; --r-pill:999px;
-  /* two curves. --ease for anything the founder initiated; --ease-in-out for
+  /* two curves. --ease for anything the person initiated; --ease-in-out for
      system-driven movement only, because it is flat at the start. Constant
-     motion is linear. design-language.md §6.                                  */
+     motion is linear. brand/identity.md                                  */
   --ease:cubic-bezier(.2,0,0,1);
   --ease-in-out:cubic-bezier(.77,0,.175,1);
   --dur-1:120ms; --dur-2:200ms; --dur-3:320ms; --dur-4:520ms;
@@ -249,7 +249,7 @@ html{color-scheme:light dark;background:var(--ground)}
    Gate D asserts the PROPERTY, and gate G is what holds the number, in the
    one place it is argued.                                                  */
 :root{
-  /* THE GROUND IS SLATE, AND IT CARRIES ONE LIGHT · design-language.md §2.
+  /* THE GROUND IS SLATE, AND IT CARRIES ONE LIGHT · brand/identity.md
      The deck's grounds, taken exactly: #ECEEF0 under a radial light at the
      top right, #FFFFFF at its centre to #E4E6E9 from 70%, which is most of the
      page. The only tinted values in the system (hue 248, chroma under .015):
@@ -262,7 +262,7 @@ html{color-scheme:light dark;background:var(--ground)}
   --border:#D0D4D8; --border-strong:var(--n-5);
   --ground-light:radial-gradient(ellipse at 86% 16%,#FFFFFF 0%,#F2F3F5 34%,#E4E6E9 70%);
   --edge-silver:linear-gradient(135deg,#3A4148 0%,#C9D0D6 30%,#4A5158 55%,#9AA2AA 80%,#3A4148 100%);
-  /* THE ACCENT · brief.md §5, design-language.md §3.8.
+  /* THE ACCENT · product.md, brand/identity.md
      Terrain's accent is ACHROMATIC. It is the near-black ink pair, and that is
      the decision rather than a slot waiting on a hue.
 
@@ -352,7 +352,7 @@ html{color-scheme:light dark;background:var(--ground)}
      AND THAT IS WHY IT IS ALPHA AND NOT A HEX. A solid #E4E4E4 edge measures
      1.20:1 on the #D1D1D1 pill -- but INVERTED, lighter than what it edges. A
      hairline darker than its pill over paper and lighter than it over a drawn
-     line changes polarity as the founder pans, and an edge that changes
+     line changes polarity as the person pans, and an edge that changes
      polarity reads as an artefact rather than as an edge.
 
      INK AND NOT BLACK, for --scrim's reason: it composites over whatever is
@@ -425,7 +425,7 @@ html{color-scheme:light dark;background:var(--ground)}
      difference between them is how far off the page a thing is.
 
      A THING THAT HAS LIFTED WITHOUT LEAVING. Still in the flow, pushing
-     nothing aside, under the founder's pointer -- a drawing tile coming
+     nothing aside, under the person's pointer -- a drawing tile coming
      toward them. It is ALWAYS paired with the 1px translate that causes it,
      because a shadow with no movement is a thing that grew rather than rose.
 
@@ -436,7 +436,7 @@ html{color-scheme:light dark;background:var(--ground)}
   --shadow-raise:0 1px 2px rgba(37,37,37,.05), 0 3px 8px -3px rgba(37,37,37,.10);
 }
 
-/* ── 3 · SEMANTIC · dark · design-language.md §10 ──────────────────────────
+/* ── 3 · SEMANTIC · dark · brand/identity.md ──────────────────────────
    §10 is a contract with two halves and this is both of them.
 
    The mechanical half: dark redefines SEMANTIC TOKENS ONLY and touches no
@@ -471,7 +471,7 @@ html{color-scheme:light dark;background:var(--ground)}
      hue to re-measure against this ground, which is the maintenance cost §3.8
      stops paying by dropping the colour — a hue chosen against white and
      carried unchanged into dark is how a component silently stops meeting
-     contrast (brief.md §5). */
+     contrast (product.md). */
   --accent:#F0F0F0; --accent-ink:#141414; --accent-hover:#FFFFFF;
   --accent-on-surface:#F0F0F0;
   --text-1:#F0F0F0; --text-2:#B4B4B4; --text-3:#9AA2AA;
@@ -528,7 +528,7 @@ html{color-scheme:light dark;background:var(--ground)}
      hue to re-measure against this ground, which is the maintenance cost §3.8
      stops paying by dropping the colour — a hue chosen against white and
      carried unchanged into dark is how a component silently stops meeting
-     contrast (brief.md §5). */
+     contrast (product.md). */
   --accent:#F0F0F0; --accent-ink:#141414; --accent-hover:#FFFFFF;
   --accent-on-surface:#F0F0F0;
   --text-1:#F0F0F0; --text-2:#B4B4B4; --text-3:#9AA2AA;
@@ -592,7 +592,7 @@ html{color-scheme:light dark;background:var(--ground)}
 /* ── 6 · INCREASED CONTRAST ────────────────────────────────────────────────
    The silver edge reads from whichever half of its gradient contrasts with
    the ground, so half of it is always faint. Asked for more contrast, it is a
-   solid --text-1 edge: the same 2px, nothing faint. design-language.md §3.8. */
+   solid --text-1 edge: the same 2px, nothing faint. brand/identity.md */
 @media (prefers-contrast:more){
   :root{--edge-silver:linear-gradient(var(--text-1),var(--text-1))}
 }
@@ -982,7 +982,7 @@ a{text-decoration:none;color:inherit}
      these eight.
 
      WHAT IS DELIBERATELY ABSENT IS THE LARGER HALF. Roughly eighteen further
-     moments are PROVABLY LOCAL and get nothing, because design-language.md §6
+     moments are PROVABLY LOCAL and get nothing, because brand/identity.md
      is explicit that "a wait the system is not actually having is the one
      thing an indicator may never assert" -- restoring the original order,
      the Market/Technology toggle, starring, sorting the rivals table,
@@ -1085,7 +1085,7 @@ a{text-decoration:none;color:inherit}
 
   <!-- ── 4 ─────────────────────────────────────────────────────────────
        Eleven identifiers, an abstract and up to fifteen claims -- none of
-       which the row holds. design-language.md is explicit that the heading
+       which the row holds. brand/identity.md is explicit that the heading
        is present throughout: "a heading held at opacity:0 is the
        visibility:hidden failure wearing a different property -- announced
        and invisible". So the head is real English and the body waits. -->

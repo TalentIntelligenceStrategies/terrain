@@ -33,8 +33,8 @@ fails = []
 def fail(m): fails.append(m)
 
 # ── what is in scope ──────────────────────────────────────────────────────
-# Only files this repository authors. The two IPtech previews are deliberately
-# out: they exist to argue with this system rather than conform to it.
+# Only files this repository authors: the Search mock-up, its demo engine, the
+# loading lab, and brand/tokens.css.
 def walk(rel, exts):
     base = os.path.join(ROOT, rel)
     if not os.path.isdir(base):
@@ -100,7 +100,7 @@ for p, t in texts.items():
 
 
 # ── GATE A · no component may read a primitive or a raw hex ───────────────
-# design-language.md §3.2. A component that reads --n-* is a component that
+# brand/identity.md A component that reads --n-* is a component that
 # STAYS LIGHT and throws nothing, logs nothing, and reads as correct CSS.
 # Eleven of them did before the dark pass, and every one reported clean.
 HEX = re.compile(r'#[0-9A-Fa-f]{3,8}\b')
@@ -211,7 +211,7 @@ if os.path.exists(os.path.join(ROOT, TOKENS)):
 
 # ── GATE G · every printed copy of the tier counts matches tokens.css ──────
 # THE SUCCESSOR TO A RULE THAT COULD ONLY BE OBEYED BY REMEMBERING.
-# design-language.md §10.1 used to claim it was "the one place that count
+# brand/identity.md used to claim it was "the one place that count
 # appears". It was not -- the number lived in three files, and it drifted in
 # all three: they read 42 while tokens.css held 29. A number repeated in three
 # documents is a number nobody can keep right by discipline, so it is parsed
@@ -225,18 +225,9 @@ if os.path.exists(os.path.join(ROOT, TOKENS)) and len(light) >= 4:
               'semantic': len(light[2]), 'derived': len(light[3])}
     # (file, regex with the tier's count as group 1, tier)
     PRINTED = [
-        ('docs/design-language.md',
-         r'\*\*(\d+) semantic tokens\*\*', 'semantic'),
-        ('docs/design-language.md',
-         r'\|\s*\*\*semantic\*\*\s*\|\s*(\d+)\s*\|', 'semantic'),
-        ('docs/design-language.md',
-         r'\|\s*\*\*derived\*\*\s*\|\s*(\d+)\s*\|', 'derived'),
-        ('CLAUDE.md',
-         r'swap of \*\*(\d+) semantic tokens\*\*', 'semantic'),
-        (APP + '/README.md',
-         r'\|\s*semantic\s*\|\s*(\d+)\s*\|', 'semantic'),
-        (APP + '/README.md',
-         r'\|\s*derived\s*\|\s*(\d+)\s*\|', 'derived'),
+        ('brand/identity.md', r'(\d+) semantic tokens', 'semantic'),
+        (APP + '/README.md', r'\|\s*semantic\s*\|\s*(\d+)\s*\|', 'semantic'),
+        (APP + '/README.md', r'\|\s*derived\s*\|\s*(\d+)\s*\|', 'derived'),
     ]
     for rel, pat, tier in PRINTED:
         ap = os.path.join(ROOT, rel)
@@ -359,7 +350,7 @@ if iface:
 
 
 # ── GATE I · every font-size is a step of the scale ─────────────────────────
-# design-language.md §4: eleven sizes, each a role. A size off the scale is a
+# brand/identity.md: eleven sizes, each a role. A size off the scale is a
 # role nobody named. The two exceptions are literal: the wordmark is brand,
 # not text, and 98-bench.css styles lab.html's bench chrome.
 #
@@ -391,7 +382,7 @@ for p in APP_CSS:
                 if size in TYPE_SCALE or size == 'inherit':
                     continue
                 fail(f"{p}: {sel} sets font-size {size}, off the type scale -- the steps are "
-                     f"11 12 13 14 15 16 18 20 24 26 36 (design-language.md §4)")
+                     f"11 12 13 14 15 16 18 20 24 26 36 (brand/identity.md)")
 
 # ── the state conventions · three, written down, not unified ──────────────
 # 1 Does ARIA already have a word for it? Then ARIA is the state and CSS styles
@@ -449,7 +440,7 @@ if len(demo_importers) > 1:
 # <link> keeps DevTools honest about which file a rule came from. The last one
 # must be 99-reduced-motion.css -- 20 of its 28 rules are same-specificity
 # overrides declaring END STATES, which is what prevents the blank-screen
-# failure design-language.md §6 records from a real incident.
+# failure brand/identity.md records from a real incident.
 linked_anywhere = set()
 for p in APP_HTML:
     t = texts[p]
