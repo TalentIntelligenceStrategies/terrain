@@ -15,3 +15,9 @@ for whoever takes the change across. Remove an item once it is fixed upstream.
 | `website/protect/`, IP Ascent document | Reports as Protect or IP Ascent deliverables | *Terrain Reports*, with its catalogue |
 | `operations-site/` (live Licensing app) | Chinese-only lockup, light only, no Innovue credit | Family lockup, dark theme, *Powered by Innovue* on home. Ship between releases. |
 | Company brand files | No Portfolio product anywhere | *Terrain Portfolio*, once its owner is confirmed |
+
+## Inside this repository
+
+| Where | What it says | What is open |
+| --- | --- | --- |
+| `tis-brand/` (the TIS parent brand's LinkedIn kit) | The near-black ground is the parent's, the IP page stands on deep slate, and the five product tiles have a slate face | `brand/identity.md` still gives near-black to Terrain, and the deck, mock-up and product use it. Decide whether Terrain follows the kit or the kit returns the ground. |

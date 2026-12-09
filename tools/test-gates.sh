@@ -138,6 +138,29 @@ runsrc "I · off-scale size in font:"   "off the type scale" "tools/check-app.py
 runsrc "H · comment closes early"      "selector prelude" "tools/check-app.py"           h_orphan
 runsrc "H · comment never closes"      "unterminated"    "tools/check-app.py"           h_unterm
 
+# ── K · the brand kit: what stays local must not be publishable ──
+# publish-pages.py --check-kit runs the kit's refusals alone. Each plant copies
+# the tracked kit into the mirror and adds the one thing that must be refused.
+kit()      { mkdir -p "$1/tis-brand"; for p in index.html base brand content family studies; do cp -R "tis-brand/$p" "$1/tis-brand/"; done; }
+k_notes()  { kit "$1"; python3 - "$1/tis-brand/content/mro.json" <<'PY'
+import json,sys
+p=sys.argv[1]; k=json.load(open(p,encoding='utf-8')); k['notes']={'en':['internal'],'zh':['internal']}
+json.dump(k,open(p,'w',encoding='utf-8'),ensure_ascii=False)
+PY
+}
+k_name()   { kit "$1"; printf '\nThe partner is Suntek Group.\n' >> "$1/tis-brand/brand/mro.md"; }
+k_photo()  { kit "$1"; python3 - "$1/tis-brand/content/health.json" <<'PY'
+import json,sys
+p=sys.argv[1]; k=json.load(open(p,encoding='utf-8')); k['boards'][-1]['device']='local/imagery/health/t59.png'
+json.dump(k,open(p,'w',encoding='utf-8'),ensure_ascii=False)
+PY
+}
+k_raster() { kit "$1"; printf 'x' > "$1/tis-brand/content/shot.png"; }
+runsrc "K · kit content carries notes"  "internal notes"  "tools/publish-pages.py --check-kit" k_notes
+runsrc "K · kit names a partner"        "stays out of the public kit" "tools/publish-pages.py --check-kit" k_name
+runsrc "K · kit carries a photograph"   "carries a photograph" "tools/publish-pages.py --check-kit" k_photo
+runsrc "K · a raster in the kit"        "is a raster"     "tools/publish-pages.py --check-kit" k_raster
+
 echo "and the clean source tree itself:"
 for c in "tools/check-app.py" "tools/sync-tokens.py --check"; do
   if out=$(python3 $c 2>&1); then

@@ -46,6 +46,8 @@ products/
                corpus/ and rounds/ are local only
   licensing/  grading/  reports/  portfolio/      README.md each
 tools/         gates (check-app, sync-tokens, test-gates) and publish-pages
+tis-brand/     the TIS parent brand's LinkedIn kit (Corporate, IP, MRO, Health; EN and 中文), published
+               at /terrain/tis-brand/. Self-contained, with its own token file. local/ is ignored
 .claude/skills terrain-round · tis-copy · presentation-outline / -content / -notes
 reference/     local only: Innovue's research on their engine
 sales/         local only: the answer bank
@@ -95,6 +97,11 @@ the product word is (Terrain 檢索, 授權, 評級, 報告, 管理).
 
 **Copy.** Write *startups* rather than *founders* in anything a buyer reads. Use `/tis-copy` for
 copy and `/presentation-*` for decks.
+
+**The brand kit is public too.** `tis-brand/` is the TIS parent brand's kit, not Terrain's; read
+`tis-brand/README.md` before touching it. What is not public (internal notes, an unconfirmed
+figure, device photographs, exports) lives in `tis-brand/local/`, which is ignored, and
+`tools/publish-pages.py` refuses a kit that names a partner or carries a photograph.
 
 **Never edit the TIS monorepo** (`~/Desktop/TIS`) from here. When a decision here changes something
 there, add it to `family/upstream.md`.

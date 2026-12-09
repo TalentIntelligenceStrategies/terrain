@@ -1,0 +1,187 @@
+/* TIS · brand tokens for the family's marketing and social surfaces.
+   THE authored copy. Templates read the semantic tokens below and never a primitive or a hex.
+
+   One structure, four registers. Every register fills the same roles:
+   a ground (one base, one light), text, a rule, two panels, and the cube's three faces.
+   Set the register on the root of a page or a board:  data-register="corporate | ip | health | mro".
+
+   Interfaces keep their own token file. Terrain's is TIS-Terrain/brand/tokens.css, and the
+   ip register below is drawn from Terrain's identity.md, not the other way round. */
+
+:root {
+  /* ── primitives (never used in a template) ── */
+  --n-ink: #252525;
+  --n-white: #FFFFFF;
+
+  /* slate, hue 238: the parent's ramp */
+  --n-slate-50:  #EDF1F3;
+  --n-slate-200: #CED5DB;
+  --n-slate-400: #A2ADB4;
+  --n-slate-600: #59656D;
+  --n-slate-650: #4A5761;
+  --n-slate-700: #3A4750;
+  --n-slate-750: #3C4A53;
+  --n-slate-800: #2D3A43;
+  --n-slate-900: #1F2C34;
+  --n-slate-ink: #434F57;
+  --n-slate-crop: #6B7780;
+
+  /* terrain slate, hue 248: Terrain's own, as in its identity.md */
+  --n-terrain-950: #16191C;
+  --n-terrain-900: #1C2025;
+  --n-terrain-850: #1E2227;
+  --n-terrain-800: #2C3238;
+  --n-terrain-700: #3A4148;
+  --n-terrain-600: #4A5158;
+  --n-terrain-400: #9AA2AA;
+  --n-terrain-200: #D0D0D0;
+  --n-terrain-100: #F0F0F0;
+  --n-terrain-50:  #ECEEF0;
+
+  /* pale slate, hue 238: the light end of the parent's ramp (MRO) */
+  --n-pale-50:  #F4F7F9;
+  --n-pale-100: #EDF1F3;
+  --n-pale-200: #DAE1E5;
+  --n-pale-300: #CCD4DA;
+  --n-pale-500: #A0ADB6;
+  --n-pale-ink: #48555D;
+
+  /* stone, hue 75: Health's ramp, the warm twin of slate */
+  --n-stone-50:  #F9F6F2;
+  --n-stone-100: #F4EFE9;
+  --n-stone-200: #E7DED3;
+  --n-stone-300: #DBD1C3;
+  --n-stone-400: #BDB2A4;
+  --n-stone-700: #5B544C;
+  --n-stone-750: #4C4741;
+  --n-stone-900: #3C342A;
+
+  /* ── shared by every register ── */
+  --sans: "Urbanist", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --mono: "Inconsolata", "Noto Sans TC", "PingFang TC", ui-monospace, monospace;
+  /* how a background pattern thins out toward the text */
+  --fade-cover: linear-gradient(100deg, transparent 16%, black 64%);
+  --fade-post: linear-gradient(28deg, transparent 30%, black 68%);
+  --fade-cover-soft: linear-gradient(100deg, rgb(0 0 0 / .25) 20%, black 60%);
+  --fade-post-soft: linear-gradient(28deg, rgb(0 0 0 / .2) 34%, black 64%);
+  --light-at: 86% 16%;                 /* where the one light sits, on every ground */
+  /* the metallic edge: the thread through the family. One metal per unit, each the same five
+     stops at 135° (dark, light, mid, light-mid, dark). */
+  --edge-graphite: linear-gradient(135deg, #24292E 0%, #8F979E 30%, #353B41 55%, #666E76 80%, #24292E 100%);
+  --edge-silver:   linear-gradient(135deg, #3A4148 0%, #C9D0D6 30%, #4A5158 55%, #9AA2AA 80%, #3A4148 100%);
+  --edge-steel:    linear-gradient(135deg, #3F4A54 0%, #DCE4EA 30%, #5B6873 55%, #A4B1BC 80%, #3F4A54 100%);
+  --edge-copper:   linear-gradient(135deg, #7A4A32 0%, #F2CBB0 30%, #A5674A 55%, #DBA07F 80%, #7A4A32 100%);
+  --n-stone-500: #9A8F80;
+  --n-pale-600: #8794A0;
+}
+
+/* ── Corporate: the parent. The near-black slate that was Terrain's, given to the parent on
+      2026-12-08. The heaviest page in the family. ── */
+[data-register="corporate"] {
+  --pattern-line: rgb(255 255 255 / .085);
+  --pattern-seam: rgb(0 0 0 / .16);
+  --pattern-plane: rgb(255 255 255 / .065);
+  --edge: var(--edge-graphite);      /* no corner marks: the parent stays clean */
+  --ground-base: var(--n-terrain-950);
+  --ground: radial-gradient(ellipse at var(--light-at), var(--n-terrain-800) 0%, var(--n-terrain-850) 34%, var(--n-terrain-950) 70%);
+  --text-1: var(--n-terrain-100);      /* 15.49 */
+  --text-2: var(--n-terrain-200);      /* 11.44 */
+  --text-3: var(--n-terrain-400);      /* 6.83 */
+  --rule: var(--n-terrain-700);
+  --panel: var(--n-terrain-900);
+  --panel-text-1: var(--n-terrain-100);
+  --panel-text-2: var(--n-terrain-200);
+  --panel-rule: var(--n-terrain-700);
+  --sheet: var(--n-terrain-50);
+  --sheet-text-1: var(--n-ink);
+  --sheet-text-2: #595959;
+  --sheet-rule: #D0D4D8;
+  --cube-top: rgb(255 255 255 / .09);
+  --cube-right: rgb(255 255 255 / .045);
+  --cube-left: rgb(0 0 0 / .22);
+  --mark: var(--n-terrain-100);
+  --shot-edge: var(--n-terrain-700);
+}
+
+/* ── IP: TIS Terrain. The deep slate that was the parent's. It keeps Terrain's own furniture:
+      the silver edge and the paper crop marks. ── */
+[data-register="ip"] {
+  --pattern-line: rgb(255 255 255 / .085);
+  --pattern-seam: rgb(0 0 0 / .16);
+  --pattern-plane: rgb(255 255 255 / .065);
+  --edge: var(--edge-silver);
+  --ground-base: var(--n-slate-800);
+  --ground: radial-gradient(ellipse at var(--light-at), var(--n-slate-600) 0%, var(--n-slate-700) 34%, var(--n-slate-800) 70%);
+  --text-1: var(--n-terrain-100);      /* 10.25 on the base */
+  --text-2: var(--n-slate-200);        /* 7.88 */
+  --text-3: var(--n-slate-400);        /* 5.10 */
+  --rule: var(--n-slate-650);
+  --panel: var(--n-slate-900);         /* text 12.55 */
+  --panel-text-1: var(--n-terrain-100);
+  --panel-text-2: var(--n-slate-200);
+  --panel-rule: var(--n-slate-750);
+  --sheet: var(--n-slate-50);          /* ink 13.49 */
+  --sheet-text-1: var(--n-ink);
+  --sheet-text-2: var(--n-slate-ink);  /* 7.41 */
+  --sheet-rule: var(--n-slate-400);
+  --cube-top: rgb(255 255 255 / .09);  /* the same strength as the parent's, now that a background carries the page */
+  --cube-right: rgb(255 255 255 / .045);
+  --cube-left: rgb(0 0 0 / .20);
+  --mark: var(--n-terrain-100);
+  --shot-edge: var(--n-slate-650);
+}
+
+/* ── Health: warm stone, ink text and a dark mark. Light on purpose: health reads as daylight. ── */
+[data-register="health"] {
+  --pattern-line: rgb(255 255 255 / .62);
+  --pattern-seam: rgb(37 37 37 / .07);
+  --pattern-plane: rgb(255 255 255 / .4);
+  --edge: var(--edge-copper);
+  --ground-base: var(--n-stone-300);
+  --ground: radial-gradient(ellipse at var(--light-at), var(--n-stone-100) 0%, var(--n-stone-200) 34%, var(--n-stone-300) 70%);
+  --text-1: var(--n-ink);              /* 10.16 on the base */
+  --text-2: var(--n-stone-750);        /* 6.09 */
+  --text-3: var(--n-stone-700);        /* 4.94 */
+  --rule: var(--n-stone-400);
+  --panel: var(--n-stone-50);          /* ink 14.23 */
+  --panel-text-1: var(--n-ink);
+  --panel-text-2: var(--n-stone-750);
+  --panel-rule: var(--n-stone-200);
+  --sheet: var(--n-stone-900);         /* the one dark panel; white 12.23 */
+  --sheet-text-1: var(--n-white);
+  --sheet-text-2: var(--n-stone-200);
+  --sheet-rule: var(--n-stone-700);
+  --cube-top: rgb(255 255 255 / .55);
+  --cube-right: rgb(255 255 255 / .28);
+  --cube-left: rgb(37 37 37 / .06);
+  --mark: var(--n-ink);
+  --shot-edge: var(--n-stone-400);
+  --device-shadow: rgb(60 52 42 / .28);
+}
+
+/* ── MRO: pale slate, ink text and a dark mark. The light end of the parent's own slate. ── */
+[data-register="mro"] {
+  --pattern-line: rgb(255 255 255 / .62);
+  --pattern-seam: rgb(37 37 37 / .07);
+  --pattern-plane: rgb(255 255 255 / .4);
+  --edge: var(--edge-steel);
+  --ground-base: var(--n-pale-300);
+  --ground: radial-gradient(ellipse at var(--light-at), var(--n-pale-100) 0%, var(--n-pale-200) 34%, var(--n-pale-300) 70%);
+  --text-1: var(--n-ink);              /* 10.22 on the base */
+  --text-2: var(--n-slate-ink);        /* 5.61 */
+  --text-3: var(--n-pale-ink);         /* 5.12 */
+  --rule: var(--n-pale-500);
+  --panel: var(--n-pale-50);           /* ink 14.25 */
+  --panel-text-1: var(--n-ink);
+  --panel-text-2: var(--n-slate-ink);
+  --panel-rule: var(--n-pale-200);
+  --sheet: var(--n-slate-800);         /* the parent's deep slate, as the one dark panel */
+  --sheet-text-1: var(--n-terrain-100);
+  --sheet-text-2: var(--n-slate-200);
+  --sheet-rule: var(--n-slate-650);
+  --cube-top: rgb(255 255 255 / .55);
+  --cube-right: rgb(255 255 255 / .28);
+  --cube-left: rgb(37 37 37 / .06);
+  --mark: var(--n-ink);
+  --shot-edge: var(--n-pale-500);
+}
