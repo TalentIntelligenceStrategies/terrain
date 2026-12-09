@@ -1,4 +1,4 @@
-/* core/url — the search, in the address bar. platform.md §4.
+/* core/url — the search, in the address bar. spec.md
  *
  * A SEARCH THE URL CANNOT HOLD IS A SEARCH BACK, RELOAD AND A LINK ALL LOSE.
  * The results surface was `#set` and nothing else, so a reload brought back a
@@ -6,7 +6,7 @@
  * whatever the engine happened to hold. Now a search writes what ran —
  * `#set?q=…&field=…&mode=…` — and the open record adds `&rec=…`.
  *
- * A SEARCH IS A STEP, AND SO IS WHATEVER COVERS IT (platform.md §4). Each
+ * A SEARCH IS A STEP, AND SO IS WHATEVER COVERS IT (spec.md). Each
  * search assigns the hash, so Back walks from this search to the last one. An
  * enlarged drawing is one more step everywhere, and below 1080, where the
  * record is a card over the list, so is the record: Back closes the drawing

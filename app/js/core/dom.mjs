@@ -1,6 +1,6 @@
 /* dom — query, escape, build. Four functions and no framework.
  *
- * `esc` is the one that matters. The founder's own typed words reach innerHTML
+ * `esc` is the one that matters. The person's own typed words reach innerHTML
  * in EXACTLY ONE PLACE in this product -- the exclusion chips at the gate --
  * and they go through here first. Everywhere else that renders what they typed
  * uses textContent and needs nothing. Keeping that true is cheaper than

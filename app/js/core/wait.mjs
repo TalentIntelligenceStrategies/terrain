@@ -1,6 +1,6 @@
 /* wait — the one pair that starts and ends every wait, and the other way one ends.
  *
- * THERE IS NO LOADER (design-language.md §6). A region that is waiting keeps
+ * THERE IS NO LOADER (brand/identity.md). A region that is waiting keeps
  * what it holds, dimmed, with aria-busy on it, until the answer replaces it;
  * a region that held nothing stays empty at its reserved height. Nothing
  * moves to say a request is in flight, and nothing holds the answer back.
@@ -19,7 +19,7 @@ import { $, esc } from './dom.mjs';
  *
  * WHAT IS ON SCREEN STAYS, DIMMED, rather than being emptied: a blank panel
  * for the length of a request claims there is nothing, and the rows a
- * founder was just reading are still the truest thing to show until the new
+ * person was just reading are still the truest thing to show until the new
  * ones land. A failure block left from the last request is cleared, because
  * it is about a request that is no longer the one in flight.
  */
@@ -55,7 +55,7 @@ export function landIn(el, html) {
  * clear the inline min-height. Real content sets its own height; a sentence
  * does not, and the region would collapse. Two layout jumps to say one thing
  * did NOT arrive is the exact fault waitOn's reserve exists to prevent, and
- * failure is where it bites hardest -- the founder is already re-reading the
+ * failure is where it bites hardest -- the person is already re-reading the
  * screen to work out what happened. This is deliberate, not an omission.
  */
 export function failIn(el, html) {
@@ -78,7 +78,7 @@ const FAIL_ICON =
 /**
  * The failure block.
  *
- * `act` IS OPTIONAL BY RULE, not by convenience. platform.md §7 requires the
+ * `act` IS OPTIONAL BY RULE, not by convenience. spec.md requires the
  * surface to offer `try again` ONLY where trying again could work: a block
  * with no way forward says so by HAVING NO BUTTON, rather than by having a
  * dead one. This is where the engine contract and the interface meet -- a port
@@ -115,7 +115,7 @@ export function failHTML(say, act) {
  * `retry` IS THE WHOLE SWITCH, and it comes straight from the port's
  * `retryable`. Pass a function and the block offers `Try again` and calls it;
  * pass nothing and the block says there is no way forward BY HAVING NO BUTTON,
- * which is platform.md §7's rule rather than this function's convenience.
+ * which is spec.md's rule rather than this function's convenience.
  *
  * `{ once: true }` because a retry that is pressed twice while the first is in
  * flight is two requests for one intention — and the block is replaced by the

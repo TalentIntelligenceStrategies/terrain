@@ -1,11 +1,11 @@
-/* motion — the durations, and whether the founder asked for less of it.
+/* motion — the durations, and whether the person asked for less of it.
  *
  * REDUCED IS LIVE, AND IN THE PROTOTYPE IT WAS NOT. There it is read once at
  * parse time and never updated, so turning reduced motion on mid-session moved
  * the CSS and left the JavaScript behind: closeRecord still waited out a
  * transition that would never run, and dcOpen stopped setting data-done
  * synchronously -- which is the documented blank-region failure
- * (design-language.md §6) arriving by the back door. A `change` listener costs
+ * (brand/identity.md) arriving by the back door. A `change` listener costs
  * three lines and removes the whole class of bug.
  *
  * READ IT THROUGH reduced(), NEVER BY CACHING IT IN A MODULE-LEVEL CONST at
@@ -47,7 +47,7 @@ export const DUR2 = 200;
 export const DUR3 = 320;
 export const DUR4 = 520;
 
-/* THE STAGGER, design-language.md §6 "Lists and records". Rows that a request
+/* THE STAGGER, brand/identity.md "Lists and records". Rows that a request
  * brought into existence arrive 30ms apart, and only the first eight do -- the
  * ninth row is below the fold on every supported window, and a stagger that
  * kept counting would make the last visible row wait on rows nobody can see. */
@@ -56,7 +56,7 @@ export const STAGGER_MAX = 8;
 
 
 /* ══ ENTER · rows a request brought into existence ════════════════════════
- * design-language.md §6 "Lists and records". Each node starts at
+ * brand/identity.md "Lists and records". Each node starts at
  * [data-enter] — opacity 0 and 6px low, transitions off — and is released on
  * the next frame with a delay of k × STAGGER, so the first eight arrive in
  * order and the rest arrive with the eighth.

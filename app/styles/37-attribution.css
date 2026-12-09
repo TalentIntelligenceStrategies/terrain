@@ -1,14 +1,14 @@
-/* 37 · attribution — brief.md §3
+/* 37 · attribution — product.md
  *
  * EXTRACTED from the prototype. Powered by Innovue, at the foot of every
  * surface, rendered as their own mark.
  *
  * THE TWO .foot-mark-* SELECTORS ARE THE ONLY NAMED COMPONENT EXCEPTIONS TO
- * THE DARK TOKEN SWAP — design-language.md §10.1. Innovue's blue may appear
+ * THE DARK TOKEN SWAP — brand/identity.md Innovue's blue may appear
  * only inside the Innovue mark itself; in a border, a chip, a chart or a
  * button it has been misread. */
 
-/* ── attribution · brief.md §3 ──────────────────────────────
+/* ── attribution · product.md ──────────────────────────────
    "Powered by" is ours and takes our italic; the mark is Innovue's and is
    theirs, in their own blue. That split is the whole rule: the colour is
    attribution to a third party, not an accent entering Terrain's palette, and
@@ -23,7 +23,7 @@
    actually producing two different answers on four surfaces. One rule now,
    centred everywhere, and the credit reads as belonging to the product rather
    than to the column it happens to sit under. */
-/* CENTRED, on every surface — design-language.md §7. It was briefly left to
+/* CENTRED, on every surface — brand/identity.md It was briefly left to
    the grid gutter and that rule is retired: the dock never came close to it,
    and the conversation surface had centred its line from the first build, so
    "aligned with the page" was producing two answers across four surfaces. */
@@ -48,7 +48,7 @@
 
    margin-block-start:auto ANSWERS BOTH. In a flex column an auto start
    margin absorbs whatever is left, so a short page pins the credit to the
-   bottom and a long one pushes it past the fold. It is read when the founder
+   bottom and a long one pushes it past the fold. It is read when the person
    reaches the end of the page, which is what a foot is, and it is never
    spending a strip of every screen to say the same thing.
 
@@ -82,5 +82,5 @@
    mark — the same class of misfiling the .pref block was.
 
    .caption WENT WITH THE WIDGETS. A caption stated a finding, a finding is a
-   reading of the data, and brief.md §1 puts those outside the product. Its
+   reading of the data, and product.md puts those outside the product. Its
    partner rule in 05-wait-fail went with it. Nothing emitted either. */

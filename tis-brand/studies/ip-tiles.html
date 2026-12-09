@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP product tiles: colour study</title>
+<style>
+/* Standalone study. Nothing in the kit reads this file. */
+@font-face { font-family: "Urbanist"; font-weight: 500; src: url("../../brand/fonts/Urbanist-500.woff2") format("woff2"); }
+@font-face { font-family: "Urbanist"; font-weight: 600; src: url("../../brand/fonts/Urbanist-600.woff2") format("woff2"); }
+@font-face { font-family: "Inconsolata"; font-weight: 500; src: url("../../brand/fonts/Inconsolata-500.woff2") format("woff2"); }
+:root { --page: #ECEEF0; --line: #D0D4D8; --t1: #252525; --t2: #4F555B; --t3: #5F666D; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--t1); font: 500 16px/1.5 "Urbanist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1128px; margin-inline: auto; padding: 48px clamp(16px, 4vw, 40px) 120px; }
+h1 { font-size: 32px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; margin: 0; }
+h2 { font-size: 22px; font-weight: 600; line-height: 1.25; margin: 0; }
+p { margin: 8px 0 0; color: var(--t2); max-width: 70ch; text-wrap: pretty; }
+section { margin-top: 72px; }
+code { font: 500 13px "Inconsolata", ui-monospace, monospace; color: var(--t3); }
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.opt h3 { font-size: 16px; font-weight: 600; margin: 14px 0 0; }
+.opt p { font-size: 14px; margin-top: 4px; }
+.stage { border-radius: 12px; padding: 28px 20px; display: flex; justify-content: center; gap: 10px; border: 1px solid var(--line); }
+.opt { min-width: 0; }
+.stage svg { flex: 1 1 0; min-width: 0; max-width: 56px; height: auto; aspect-ratio: 1; display: block; }
+.on-ip { background: radial-gradient(120% 140% at 86% 16%, #59656D 0%, #3A4750 42%, #2D3A43 100%); border-color: transparent; }
+.on-corp { background: radial-gradient(120% 140% at 86% 16%, #2C3238 0%, #1E2227 42%, #16191C 100%); border-color: transparent; }
+.on-white { background: #fff; }
+.rows { display: grid; gap: 10px; }
+.cap { font-size: 13px; color: var(--t3); margin: 18px 0 6px; }
+.band { margin-top: 16px; border-radius: 4px; height: 191px; position: relative; overflow: hidden; background: radial-gradient(90% 260% at 86% 16%, #59656D 0%, #3A4750 42%, #2D3A43 100%); container-type: inline-size; }
+.band .hl { position: absolute; left: 20.6%; top: 50%; translate: 0 -50%; color: #F0F0F0; font-size: clamp(20px, 4.1cqw, 46px); font-weight: 600; letter-spacing: -.022em; line-height: 1.08; }
+.band .hl small { display: block; font: 500 clamp(9px, 1.3cqw, 15px) "Inconsolata", monospace; letter-spacing: 2px; text-transform: uppercase; color: #A2ADB4; margin-bottom: 12px; }
+.band .tiles { position: absolute; right: 4.25%; top: 50%; translate: 0 -50%; display: flex; gap: 1.06cqw; }
+.band .tiles svg { width: 6cqw; height: 6cqw; display: block; }
+.sizes { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+.sizes figure { margin: 0; text-align: center; }
+.sizes figcaption { font: 500 12px "Inconsolata", monospace; color: var(--t3); margin-top: 6px; }
+@media (max-width: 820px) { .opts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>IP product tiles: which colour?</h1>
+  <p>The five TIS Terrain tiles (TS, TL, TG, TR, TP) are drawn today with a near-black face. After the swap, near-black is Corporate's ground and deep slate is the IP page's. This page shows the tiles as they are, and what they look like if they take the IP colour instead. The silver edge and the letters do not change.</p>
+
+  <section>
+    <h2>Three faces</h2>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section>
+    <h2>On the IP cover</h2>
+    <p>The banner at its real proportions, with each set of tiles where they sit today.</p>
+    <div id="bands"></div>
+  </section>
+
+  <section>
+    <h2>At small sizes</h2>
+    <p>A tile also appears as an app icon and in a browser tab, usually on white.</p>
+    <div id="sizes"></div>
+  </section>
+</main>
+<script>
+const CODES = ['TS', 'TL', 'TG', 'TR', 'TP'];
+const FACES = {
+  a: { name: 'A · Today: near-black', stops: ['#2C3238', '#1E2227', '#16191C'], note: 'The face is Corporate’s ground. Strongest contrast with the letters (11:1 to 16:1 across the face) and the clearest shape on the IP ground, but it is the parent’s colour on the unit’s product.' },
+  b: { name: 'B · IP deep slate', stops: ['#59656D', '#3A4750', '#2D3A43'], note: 'The face is the IP page’s own ground. Reads as one family with the page. On the IP ground the face disappears and only the silver edge and letters hold the shape. Letters measure 5:1 in the lit corner and 10:1 at the darkest point.' },
+  c: { name: 'C · IP slate, one step darker (chosen)', stops: ['#3A4750', '#27333B', '#1F2C34'], note: 'The IP hue at the depth of its panel colour. Keeps the slate tint, and still separates from the IP ground. Letters measure 8:1 to 13:1 across the face.' },
+};
+let n = 0;
+function tile(code, k) {
+  const id = 't' + (n++), f = FACES[k].stops;
+  return `<svg viewBox="0 0 96 96" role="img" aria-label="${code}"><defs>
+    <linearGradient id="${id}e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4148"/><stop offset=".30" stop-color="#C9D0D6"/><stop offset=".55" stop-color="#4A5158"/><stop offset=".80" stop-color="#9AA2AA"/><stop offset="1" stop-color="#3A4148"/></linearGradient>
+    <radialGradient id="${id}f" cx=".82" cy=".14" r="1.05"><stop offset="0" stop-color="${f[0]}"/><stop offset=".42" stop-color="${f[1]}"/><stop offset="1" stop-color="${f[2]}"/></radialGradient></defs>
+    <rect width="96" height="96" rx="23" fill="url(#${id}e)"/><rect x="2" y="2" width="92" height="92" rx="21" fill="url(#${id}f)"/>
+    <text x="48" y="49" text-anchor="middle" dominant-baseline="central" fill="#F0F0F0" font-family="Urbanist, Arial, sans-serif" font-weight="600" font-size="36" letter-spacing="-0.5">${code}</text></svg>`;
+}
+const set = k => CODES.map(c => tile(c, k)).join('');
+const keys = Object.keys(FACES);
+document.getElementById('opts').innerHTML = keys.map(k => `<div class="opt"><div class="rows">
+  <div class="stage on-ip">${set(k)}</div><div class="stage on-corp">${set(k)}</div><div class="stage on-white">${set(k)}</div></div>
+  <h3>${FACES[k].name}</h3><code>${FACES[k].stops.join(' → ')}</code><p>${FACES[k].note}</p></div>`).join('')
+  + '';
+document.getElementById('bands').innerHTML = keys.map(k => `<p class="cap">${FACES[k].name}</p><div class="band"><div class="hl"><small>IP strategy and licensing</small>True giants see<br>what’s next.</div><div class="tiles">${set(k)}</div></div>`).join('');
+document.getElementById('sizes').innerHTML = keys.map(k => `<p class="cap">${FACES[k].name}</p><div class="sizes">${[96, 64, 48, 32, 16].map(s => `<figure><div style="width:${s}px;height:${s}px">${tile('TS', k).replace('<svg ', `<svg width="${s}" height="${s}" `)}</div><figcaption>${s}</figcaption></figure>`).join('')}</div>`).join('');
+</script>
+</body>
+</html>

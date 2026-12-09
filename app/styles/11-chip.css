@@ -1,6 +1,6 @@
 /* ══ 11 · CHIP ═══════════════════════════════════════════════════════════
    NEVER COLOUR ALONE, and there is no colour here to begin with: a chip is
-   ink on a hairline, and what it says is its word. design-language.md §2.
+   ink on a hairline, and what it says is its word. brand/identity.md
 
    ── THE [hidden] OVERRIDES ARE NOT DECORATION. `display:inline-flex` here is an
    AUTHOR declaration and `[hidden]{display:none}` is a USER-AGENT one, so
@@ -23,6 +23,6 @@
 .wordmark span{color:var(--text-3);font-weight:500}
 
 /* THE STATUS CHIP AND THE DELTA PILL ARE BOTH GONE. The pill was specced
-   and emitted nowhere; the chip left with legal status (platform.md §13,
+   and emitted nowhere; the chip left with legal status (an earlier round,
    R1-17). With them went the state hues, so nothing in this file, or in the
-   product, takes a colour: design-language.md §2. */
+   product, takes a colour: brand/identity.md */

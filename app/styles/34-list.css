@@ -90,7 +90,7 @@
 .chip-r{display:inline-flex;align-items:center;height:28px;padding:0 var(--s-10);border-radius:var(--r-control);
         background:var(--surface);border:1px solid var(--border-strong);color:var(--text-1);
         font-family:'Inconsolata',ui-monospace,monospace;font-weight:500;font-size:15px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-/* the score wears the record actions' silver edge (design-language.md §3.8) */
+/* the score wears the record actions' silver edge (brand/identity.md) */
 .chip-r.score{border:1px solid transparent;
               background:linear-gradient(var(--surface), var(--surface)) padding-box, var(--edge-silver) border-box}
 @media (prefers-contrast:more){ .chip-r.score{background:linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(var(--text-1), var(--text-1)) border-box} }

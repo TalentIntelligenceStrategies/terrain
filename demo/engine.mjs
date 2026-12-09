@@ -10,19 +10,19 @@
  * and this is one implementation of it; a component shaped around the fake
  * engine is a component that breaks against the real one. When this file is
  * awkward, that is information about the contract — take it to
- * design/components.md, not to the renderer.
+ * engine.md, not to the renderer.
  *
  * ═══ LATENCY IS PART OF THE DEMONSTRATION ══════════════════════════════════
  * Every port waits. A fake engine that resolves synchronously makes every
  * loader, every skeleton and every wait/fail path unreachable — and those are
- * more than a third of what app/js/core exists to do. platform.md §7's whole
+ * more than a third of what app/js/core exists to do. spec.md's whole
  * argument is that every wait can end two ways; an engine with no latency
  * deletes the first ending and the second along with it.
  *
  * ═══ FAILURE IS REACHABLE ON PURPOSE ═══════════════════════════════════════
  * `?fail=search,record` arms named ports to refuse, and `?fail=all` arms every
  * one. This is how the failure vocabulary gets exercised without editing code:
- * platform.md §7.1 says a failure is the size of the region that was waiting,
+ * spec.md says a failure is the size of the region that was waiting,
  * and that claim is only checkable if the regions can be made to fail one at a
  * time. `?slow=N` multiplies every delay.
  */

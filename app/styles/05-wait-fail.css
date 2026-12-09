@@ -5,7 +5,7 @@
    failHTML. Read the two together; neither is complete alone.
    ═══════════════════════════════════════════════════════════════════════ */
 
-/* ── a waiting region · design-language.md §6 ──────────────────────────────
+/* ── a waiting region · brand/identity.md ──────────────────────────────
    THERE IS NO LOADER. A region that is waiting keeps what it holds at
    reduced ink, with aria-busy on it, until the answer replaces it; one that
    held nothing stays empty at the height waitOn reserved. Nothing moves to
@@ -15,12 +15,12 @@
    be replaced is not a row to open. */
 .is-wait>*{opacity:.5;pointer-events:none}
 
-/* ── the failed region · design-language.md §7, platform.md §7 ─────────────
+/* ── the failed region · brand/identity.md, spec.md ─────────────
    THE SAME REGION, THE OTHER ENDING. `.is-fail` replaces `.is-wait` on the
    host and inherits its whole geometry -- including the inline min-height,
    which failIn() deliberately does NOT clear. A wait that collapsed into a
    short sentence would move everything below it a second time, and the second
-   jump is the one that loses the founder's place. Landing clears the reserve
+   jump is the one that loses the person's place. Landing clears the reserve
    because real content sets its own height; failing keeps it because a
    sentence does not.
 
@@ -44,7 +44,7 @@
    two things is worse than no red.
 
    --surface-sunken IS THE SYSTEM'S BOX-INSIDE-A-CARD FILL, the same one
-   .dc-in takes, so a failure is furniture the founder has seen before rather
+   .dc-in takes, so a failure is furniture the person has seen before rather
    than a shape that only appears when something is wrong.
 
    16 BETWEEN THE SENTENCE AND THE ACTION, 8 INSIDE THE SENTENCE. §5's floor

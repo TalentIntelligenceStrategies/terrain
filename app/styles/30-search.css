@@ -46,7 +46,7 @@
 .settings .seg{justify-self:start}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s-6)}
 /* A MULTI-SELECT CHIP THAT IS ON IS NOT ONE OF N, so it takes no fill
-   (design-language.md §3.8): an ink edge, the full ink and a tick. */
+   (brand/identity.md): an ink edge, the full ink and a tick. */
 .chip-t{display:inline-flex;align-items:center;gap:var(--s-6);height:32px;padding:0 var(--s-12);border-radius:var(--r-control);
         border:1px solid var(--border-strong);background:var(--surface);color:var(--text-2);font-size:13px;font-weight:500;line-height:1;cursor:pointer}
 .chip-t svg.i{width:14px;height:14px;display:none}
@@ -65,7 +65,7 @@
   .settings{position:fixed;left:var(--s-8);right:var(--s-8);top:64px;width:auto;max-height:calc(100dvh - 80px);overflow:auto}
   .set-grid{grid-template-columns:1fr}
   .chip-t,.dates input{height:44px}
-  /* what a founder types on a phone is 16, or iOS zooms the page (§4) */
+  /* what a person types on a phone is 16, or iOS zooms the page (§4) */
   .dates input{font-size:16px}
   .settings .seg button{height:38px}
 }

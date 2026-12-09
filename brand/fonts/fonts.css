@@ -19,11 +19,10 @@
    The woff2 here are SUBSETS of the upstream fonts, which OFL permits — see each
    licence for the terms that apply to a modified version.
 
-   Terrain is English-only; there is no CJK face here on purpose. If that ever changes,
-   Noto Sans TC lives in the marketing site's subset build as FOUR files, each with its own
+   There is no CJK face yet; it is added with the first zh-TW surface. Noto Sans TC lives in the marketing site's subset build as FOUR files, each with its own
    unicode-range — all four are required, and dropping one falls back silently.
 
-   Usage from design/previews/:
+   Usage from a standalone page:
      <link rel="stylesheet" href="../../brand/fonts/fonts.css">
 */
 

@@ -1,0 +1,443 @@
+{
+  "register": "ip",
+  "unit": "Terrain",
+  "inBrief": true,
+  "handle": "TIS · IP Strategy & Licensing",
+  "page": {
+    "name": "TIS | IP Strategy & Licensing",
+    "tagline": {
+      "en": "True Giants See What's Next.",
+      "zh": "真正的巨人，能更早掌握未來。"
+    },
+    "about": {
+      "en": [
+        "In an era of rapid technological change, intellectual property is more than a legal asset. It is a strategic tool for building competitive advantage.",
+        "TIS helps businesses leverage patent intelligence, AI-driven technology analysis, and IP strategy to identify technology trends, assess competitive landscapes, and explore patent licensing and commercialization opportunities.",
+        "We believe true competitive advantage comes not only from what a company owns today, but also from how early it can recognize what lies ahead."
+      ],
+      "zh": [
+        "在技術快速演進的時代，智慧財產不只是法律資產，更是企業建立競爭優勢的重要策略工具。",
+        "TIS 協助企業運用專利情報、AI 驅動的技術分析與智慧財產策略，掌握產業技術趨勢、評估競爭態勢，並探索專利授權與商業化機會。",
+        "我們相信，真正的競爭優勢不只來自今天擁有什麼，更來自企業能否提前看見未來。",
+        "True Giants See What's Next."
+      ]
+    }
+  },
+  "why": {
+    "colour": {
+      "en": "IP sits on deep slate, one step lighter than the parent, with the silver edge TIS Terrain already uses on what leads.",
+      "zh": "IP 使用深石板灰，比母品牌淺一階，並沿用 TIS Terrain 既有的銀色金屬邊。"
+    },
+    "background": {
+      "en": "Its background is a landscape: a field divided into areas of different sizes, a few of them lit, the way a patent landscape maps a technology.",
+      "zh": "背景是一張地景圖：畫面分成大小不一的區塊，其中幾塊亮起，如同專利地圖呈現一個技術領域。"
+    },
+    "fit": {
+      "en": "It fits because the unit’s work is reading that map early: which ground is held, which is open, and what comes next.",
+      "zh": "它符合這個事業的工作：及早讀懂這張圖，看清哪些領域已被布局、哪些仍然開放，以及接下來的方向。"
+    }
+  },
+  "boards": [
+    {
+      "id": "ip-avatar",
+      "group": "identity",
+      "title": {
+        "en": "Page avatar",
+        "zh": "頁面頭像"
+      },
+      "template": "avatar",
+      "format": "avatar-sm"
+    },
+    {
+      "id": "ip-cover",
+      "group": "identity",
+      "title": {
+        "en": "Page cover",
+        "zh": "頁面封面"
+      },
+      "template": "cover",
+      "headline": {
+        "en": "True giants see what’s next.",
+        "zh": "真正的巨人，\n能更早掌握未來。"
+      },
+      "label": {
+        "en": "IP strategy and licensing",
+        "zh": "智慧財產策略與授權"
+      },
+      "tiles": [
+        "TS",
+        "TL",
+        "TG",
+        "TR",
+        "TP"
+      ]
+    },
+    {
+      "id": "ip-key-visual",
+      "group": "identity",
+      "title": {
+        "en": "Key visual",
+        "zh": "主視覺"
+      },
+      "template": "campaign",
+      "format": "landscape",
+      "label": "TIS Terrain",
+      "line": {
+        "en": "Every patent question starts in one place.",
+        "zh": "每個專利問題，\n都從同一個地方開始。"
+      }
+    },
+    {
+      "id": "ip-campaign",
+      "group": "campaign",
+      "title": {
+        "en": "True Giants See What’s Next",
+        "zh": "真正的巨人，能更早掌握未來"
+      },
+      "template": "campaign",
+      "format": "square",
+      "label": "True Giants",
+      "line": {
+        "en": "True giants see what’s next.",
+        "zh": "真正的巨人，\n能更早掌握未來。"
+      },
+      "body": {
+        "en": "Find it, value it, license it, manage it.",
+        "zh": "檢索、評級、授權、管理。"
+      }
+    },
+    {
+      "id": "ip-campaign-portrait",
+      "group": "campaign",
+      "title": {
+        "en": "True Giants · portrait",
+        "zh": "真正的巨人 · 直式"
+      },
+      "template": "campaign",
+      "format": "portrait",
+      "label": "True Giants",
+      "line": {
+        "en": "True giants see what’s next.",
+        "zh": "真正的巨人，\n能更早掌握未來。"
+      },
+      "body": {
+        "en": "Find it, value it, license it, manage it.",
+        "zh": "檢索、評級、授權、管理。"
+      }
+    },
+    {
+      "id": "ip-insight",
+      "group": "template",
+      "sample": true,
+      "title": {
+        "en": "Insight post",
+        "zh": "觀點貼文"
+      },
+      "template": "insight",
+      "format": "square",
+      "label": {
+        "en": "Prior art",
+        "zh": "先前技術"
+      },
+      "headline": {
+        "en": "Prior art hides in other languages.",
+        "zh": "先前技術，\n藏在其他語言裡。"
+      },
+      "body": {
+        "en": "Terrain Search matches on meaning, so an English sentence reaches Japanese and Korean patents.",
+        "zh": "Terrain 檢索以語意比對，一句英文就能找到日文與韓文專利。"
+      }
+    },
+    {
+      "id": "ip-data",
+      "group": "template",
+      "sample": true,
+      "title": {
+        "en": "IP data card",
+        "zh": "IP 數據圖卡"
+      },
+      "template": "data",
+      "format": "square",
+      "label": {
+        "en": "Sample figure",
+        "zh": "範例數據"
+      },
+      "figure": "00",
+      "caption": {
+        "en": "Sample layout. Replace with one sourced figure and what it measures.",
+        "zh": "範例版面。請換成一個有來源的數據，並說明它衡量什麼。"
+      },
+      "means": {
+        "en": "One or two sentences on what this figure changes for a patent decision.",
+        "zh": "用一到兩句話，說明這個數據對專利決策的影響。"
+      },
+      "source": {
+        "en": "Source · publication · year",
+        "zh": "資料來源 · 出處 · 年份"
+      },
+      "unit": "%"
+    },
+    {
+      "id": "ip-analysis",
+      "group": "template",
+      "sample": true,
+      "title": {
+        "en": "Patent strategy and competitive analysis",
+        "zh": "專利策略與技術競爭分析"
+      },
+      "template": "analysis",
+      "format": "square",
+      "label": {
+        "en": "Sample data",
+        "zh": "範例數據"
+      },
+      "heading": {
+        "en": "Who holds the patents nearest this technology",
+        "zh": "誰持有最接近這項技術的專利"
+      },
+      "rows": [
+        {
+          "name": {
+            "en": "Holder A",
+            "zh": "權利人 A"
+          },
+          "value": 42
+        },
+        {
+          "name": {
+            "en": "Holder B",
+            "zh": "權利人 B"
+          },
+          "value": 31
+        },
+        {
+          "name": {
+            "en": "Holder C",
+            "zh": "權利人 C"
+          },
+          "value": 24
+        },
+        {
+          "name": {
+            "en": "Holder D",
+            "zh": "權利人 D"
+          },
+          "value": 17
+        },
+        {
+          "name": {
+            "en": "Holder E",
+            "zh": "權利人 E"
+          },
+          "value": 9
+        }
+      ],
+      "source": {
+        "en": "Sample data · replace from the Fact Sheet",
+        "zh": "範例數據 · 請依 Fact Sheet 更換"
+      }
+    },
+    {
+      "id": "ip-product",
+      "group": "template",
+      "sample": true,
+      "title": {
+        "en": "AI patent intelligence",
+        "zh": "AI Patent Intelligence"
+      },
+      "template": "product",
+      "format": "square",
+      "label": {
+        "en": "Terrain Search",
+        "zh": "Terrain 檢索"
+      },
+      "headline": {
+        "en": "Describe what you’re building.",
+        "zh": "說出你\n正在打造的東西。"
+      },
+      "body": {
+        "en": "See the real patents nearest it, ranked by the engine’s relevance score.",
+        "zh": "看見最接近的真實專利，依引擎的相關性分數排序。"
+      },
+      "slot": {
+        "en": "Terrain Search screen · place an approved capture of the live product",
+        "zh": "Terrain 檢索畫面 · 請放入經核准的正式產品截圖"
+      }
+    },
+    {
+      "id": "ip-case",
+      "group": "template",
+      "sample": true,
+      "title": {
+        "en": "Case study",
+        "zh": "案例研究"
+      },
+      "template": "case",
+      "format": "portrait",
+      "heading": {
+        "en": "One line that names the decision.",
+        "zh": "用一句話點出這個決策。"
+      },
+      "challenge": {
+        "en": "What the company needed to decide, in one or two sentences.",
+        "zh": "企業需要做出什麼決定，用一到兩句話說明。"
+      },
+      "analysis": {
+        "en": "Which Terrain report or search was run, and its scope.",
+        "zh": "執行了哪一份 Terrain 報告或檢索，以及其範圍。"
+      },
+      "insight": {
+        "en": "The finding, traced to its source patents.",
+        "zh": "分析的發現，並可追溯至來源專利。"
+      },
+      "outcome": {
+        "en": "What the company did next.",
+        "zh": "企業接下來採取的行動。"
+      },
+      "source": {
+        "en": "Anonymised · shared with permission",
+        "zh": "匿名案例 · 經同意分享"
+      }
+    },
+    {
+      "id": "ip-carousel",
+      "group": "template",
+      "sample": true,
+      "title": {
+        "en": "IP carousel",
+        "zh": "IP 多頁貼文"
+      },
+      "template": "carousel",
+      "pages": [
+        {
+          "type": "cover",
+          "label": "TIS Terrain",
+          "headline": {
+            "en": "Three gaps every patent team hits.",
+            "zh": "每個專利團隊\n都會遇到的三個缺口。"
+          }
+        },
+        {
+          "type": "point",
+          "index": "01",
+          "title": {
+            "en": "Search",
+            "zh": "檢索"
+          },
+          "body": {
+            "en": "Prior art hides in other languages, and most free AI search tools take English only.",
+            "zh": "先前技術藏在其他語言裡，而多數免費的 AI 檢索工具只接受英文。"
+          }
+        },
+        {
+          "type": "point",
+          "index": "02",
+          "title": {
+            "en": "Value",
+            "zh": "價值"
+          },
+          "body": {
+            "en": "A patent’s value is a guess, with few repeatable ways to say which patents matter.",
+            "zh": "專利的價值多半靠猜測，很少有可重複的方法能指出哪些專利重要。"
+          }
+        },
+        {
+          "type": "point",
+          "index": "03",
+          "title": {
+            "en": "Use",
+            "zh": "運用"
+          },
+          "body": {
+            "en": "Good patents sit idle and are never licensed, while smaller companies can’t afford the deals.",
+            "zh": "好專利被閒置、從未授權，而較小的公司又負擔不起交易。"
+          }
+        },
+        {
+          "type": "close",
+          "label": "TIS Terrain",
+          "headline": {
+            "en": "Find it, value it, license it, manage it.",
+            "zh": "檢索、評級、授權、管理。"
+          },
+          "body": {
+            "en": "One login, one project, one evidence trail.",
+            "zh": "一個帳號，一個專案，一條證據軌跡。"
+          }
+        }
+      ]
+    }
+  ],
+  "brief": [
+    {
+      "item": {
+        "en": "IP Page Avatar",
+        "zh": "IP Page Avatar"
+      },
+      "board": "ip-avatar"
+    },
+    {
+      "item": {
+        "en": "IP Page Cover",
+        "zh": "IP Page Cover"
+      },
+      "board": "ip-cover"
+    },
+    {
+      "item": {
+        "en": "IP Key Visual",
+        "zh": "IP Key Visual"
+      },
+      "board": "ip-key-visual"
+    },
+    {
+      "item": {
+        "en": "“True Giants See What’s Next” campaign visual",
+        "zh": "「真正的巨人，能更早掌握未來」Campaign Visual"
+      },
+      "board": "ip-campaign"
+    },
+    {
+      "item": {
+        "en": "Patent strategy and technology competitive analysis visual template",
+        "zh": "專利策略與技術競爭分析視覺模板"
+      },
+      "board": "ip-analysis"
+    },
+    {
+      "item": {
+        "en": "AI Patent Intelligence visual template",
+        "zh": "AI Patent Intelligence 視覺模板"
+      },
+      "board": "ip-product"
+    },
+    {
+      "item": {
+        "en": "IP data card template",
+        "zh": "IP 數據圖卡模板"
+      },
+      "board": "ip-data"
+    },
+    {
+      "item": {
+        "en": "IP Carousel / PDF template",
+        "zh": "IP Carousel / PDF 模板"
+      },
+      "board": "ip-carousel"
+    },
+    {
+      "item": {
+        "en": "Insight Post template",
+        "zh": "Insight Post 模板"
+      },
+      "board": "ip-insight"
+    },
+    {
+      "item": {
+        "en": "Case Study template",
+        "zh": "Case Study 模板"
+      },
+      "board": "ip-case"
+    }
+  ]
+}

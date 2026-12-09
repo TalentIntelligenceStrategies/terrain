@@ -14,7 +14,7 @@
   these two values carry would each smuggle one in.)
 
   One honest limit: this follows the BROWSER's colour scheme, not Terrain's
-  in-app theme control. A founder who picks light-in-app on a dark OS gets the
+  in-app theme control. A person who picks light-in-app on a dark OS gets the
   light-on-dark icon, and nothing an external SVG can do changes that.
 
   SVG only. CLAUDE.md refuses rasters wholesale — that rule is the guard that
