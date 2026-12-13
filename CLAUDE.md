@@ -46,6 +46,9 @@ products/
                corpus/ and rounds/ are local only
   licensing/  grading/  reports/  portfolio/      README.md each
 tools/         gates (check-app, sync-tokens, test-gates) and publish-pages
+tis-ip/        the site for TIS | IP Strategy & Licensing (a proposal, not published)
+tis-health/    the site for TIS | Health Technology & Wellbeing (a proposal, not published); local/ is ignored
+tis-site/      the layout and script those two sites share; a site is its own tokens and content
 tis-brand/     the TIS parent brand's LinkedIn kit (Corporate, IP, MRO, Health; EN and 中文), published
                at /terrain/tis-brand/. Self-contained, with its own token file. local/ is ignored
 .claude/skills terrain-round · tis-copy · presentation-outline / -content / -notes

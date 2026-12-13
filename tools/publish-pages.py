@@ -68,6 +68,17 @@ KIT_PATHS = ['index.html', 'base', 'brand', 'content', 'family', 'studies']
 KIT_NEVER = ('lotus', '深禾', 'suntek', 'pg union', 'fairtech')
 RASTERS = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.tiff')
 
+# The unit sites (IP Strategy & Licensing, Health) and the engine they share, named path by path
+# for the same reason: tis-health/local/ holds the manufacturer's photographs.
+SITES = {
+    'tis-site': ['base'],
+    'tis-ip': ['index.html', 'base', 'content', 'services', 'terrain', 'approach', 'contact'],
+    'tis-health': ['index.html', 'base', 'content', 'corporate', 'products', 'science', 'inquire'],
+}
+# What a unit site must not say, beyond the names the kit refuses: a price, and Innovue's record
+# count, which needs Innovue's confirmation before it is public.
+SITE_NEVER = KIT_NEVER + ('nt$', 'twd', '180m', '180 million', '1.8 billion', '18 億', '1.8 億')
+
 FAIL = []
 
 
@@ -119,6 +130,9 @@ def checks():
     # 6 · THE BRAND KIT CARRIES NOTHING THAT STAYS LOCAL.
     check_kit()
 
+    # 7 · NEITHER DO THE UNIT SITES.
+    check_sites()
+
 
 def kit_files():
     for name in KIT_PATHS:
@@ -162,7 +176,51 @@ def check_kit():
                     refuse(f'{rel} board {b.get("id")} carries a photograph — it stays in tis-brand/local/')
 
 
+def site_files():
+    for site, paths in SITES.items():
+        for name in paths:
+            src = ROOT / site / name
+            if src.is_file():
+                yield src
+            elif src.is_dir():
+                yield from (f for f in sorted(src.rglob('*')) if f.is_file() and f.name != '.DS_Store')
+
+
+def check_sites():
+    """A unit site is public the moment it is staged. Refuse what must stay local."""
+    for site, paths in SITES.items():
+        if 'local' in paths:
+            refuse(f'{site}/local is in the publish set and must not be')
+        for name in paths:
+            if not (ROOT / site / name).exists():
+                refuse(f'{site}/{name} is missing — the site would publish broken')
+    for f in site_files():
+        rel = f.relative_to(ROOT)
+        if 'local' in rel.parts:
+            refuse(f'{rel} is under local/ and must not be published')
+        if f.suffix.lower() in RASTERS:
+            refuse(f'{rel} is a raster — a unit site publishes no photograph')
+            continue
+        try:
+            low = f.read_text(encoding='utf-8').lower()
+        except UnicodeDecodeError:
+            refuse(f'{rel} is not text — a unit site publishes text files only')
+            continue
+        for word in SITE_NEVER:
+            if word in low:
+                refuse(f'{rel} carries "{word}", which stays out of a public unit site')
+
+
 def stage(dest: Path):
+    for site, paths in SITES.items():
+        for name in paths:
+            src, to = ROOT / site / name, dest / site / name
+            to.parent.mkdir(parents=True, exist_ok=True)
+            if src.is_dir():
+                shutil.copytree(src, to, dirs_exist_ok=True, ignore=shutil.ignore_patterns('.DS_Store'))
+            else:
+                shutil.copy2(src, to)
+
     for name in KIT_PATHS:
         src, to = KIT / name, dest / 'tis-brand' / name
         to.parent.mkdir(parents=True, exist_ok=True)
@@ -238,6 +296,12 @@ def main():
     if '--check-kit' in sys.argv:
         # the kit's refusals alone, so tools/test-gates.sh can watch each one fire
         check_kit()
+        for f in FAIL:
+            print(f'refusing to publish: {f}', file=sys.stderr)
+        return 1 if FAIL else 0
+    if '--check-sites' in sys.argv:
+        # the unit sites' refusals alone, for tools/test-gates.sh
+        check_sites()
         for f in FAIL:
             print(f'refusing to publish: {f}', file=sys.stderr)
         return 1 if FAIL else 0

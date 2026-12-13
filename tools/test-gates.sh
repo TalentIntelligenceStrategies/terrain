@@ -40,9 +40,10 @@ mirror() {
 runsrc() { # runsrc <name> <expected-substring> <checker-args> <setup-fn>
   local name=$1 want=$2 checker=$3 fn=$4
   local d; d=$(mktemp -d); mirror "$d"
-  $fn "$d"
-  local out; out=$(cd "$d" && python3 $checker 2>&1); local rc=$?
-  rm -rf "$d"
+  local tmp=$d                      # kept apart from d, which a setup function could reassign
+  $fn "$tmp"
+  local out; out=$(cd "$tmp" && python3 $checker 2>&1); local rc=$?
+  case $tmp in /*) rm -rf "$tmp" ;; esac   # only ever an absolute temp path
   if [ $rc -ne 0 ] && grep -qi -- "$want" <<<"$out"; then
     printf '  PASS  %-34s (refused: %s)\n' "$name" "$want"; pass=$((pass+1))
   else
@@ -160,6 +161,23 @@ runsrc "K · kit content carries notes"  "internal notes"  "tools/publish-pages.
 runsrc "K · kit names a partner"        "stays out of the public kit" "tools/publish-pages.py --check-kit" k_name
 runsrc "K · kit carries a photograph"   "carries a photograph" "tools/publish-pages.py --check-kit" k_photo
 runsrc "K · a raster in the kit"        "is a raster"     "tools/publish-pages.py --check-kit" k_raster
+
+# ── S · the unit sites: what stays local must not be publishable ──
+# publish-pages.py --check-sites runs the unit sites' refusals alone.
+# Every name in a setup function is local: runsrc keeps its temp directory in $d and removes it
+# afterwards, and a setup that reassigned d would send that rm at the working tree.
+sites()    { local to=$1 unit part
+             for unit in tis-site tis-ip tis-health; do mkdir -p "$to/$unit"; done; cp -R tis-site/base "$to/tis-site/"
+             for part in index.html base content services terrain approach contact; do cp -R "tis-ip/$part" "$to/tis-ip/"; done
+             for part in index.html base content corporate products science inquire; do cp -R "tis-health/$part" "$to/tis-health/"; done; }
+s_name()   { sites "$1"; printf '\n<!-- made by 深禾 -->\n' >> "$1/tis-health/products/index.html"; }
+s_raster() { sites "$1"; printf 'x' > "$1/tis-health/content/t59w.png"; }
+s_figure() { sites "$1"; printf '\n/* 180M patents */\n' >> "$1/tis-ip/base/tokens.css"; }
+s_price()  { sites "$1"; printf '\n<!-- NT$9,990 a month -->\n' >> "$1/tis-ip/services/index.html"; }
+runsrc "S · a site names the manufacturer" "stays out of a public unit site" "tools/publish-pages.py --check-sites" s_name
+runsrc "S · a raster in a site"         "is a raster"     "tools/publish-pages.py --check-sites" s_raster
+runsrc "S · a site carries a record count" "stays out of a public unit site" "tools/publish-pages.py --check-sites" s_figure
+runsrc "S · a site carries a price"     "stays out of a public unit site" "tools/publish-pages.py --check-sites" s_price
 
 echo "and the clean source tree itself:"
 for c in "tools/check-app.py" "tools/sync-tokens.py --check"; do
