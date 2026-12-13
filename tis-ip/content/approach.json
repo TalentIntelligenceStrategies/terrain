@@ -1,0 +1,194 @@
+{
+  "title": {
+    "en": "Approach",
+    "zh": "做法"
+  },
+  "description": {
+    "en": "How TIS runs an IP engagement: four stages, evidence you can check, and a plain statement of what is not promised.",
+    "zh": "TIS 如何執行智財委託：四個階段、可查核的依據，以及明確說明不承諾的事項。"
+  },
+  "sections": [
+    {
+      "type": "pageHero",
+      "crumb": {
+        "en": "Approach",
+        "zh": "做法"
+      },
+      "title": {
+        "en": "Start from where the business is going.",
+        "zh": "從事業要去的方向開始。"
+      },
+      "lede": {
+        "en": "Patent work is useful when it follows the company’s plan. Our strategy engagements run in four stages and end with your own team able to carry on.",
+        "zh": "專利工作只有跟著公司計畫走才有用。我們的策略委託分為四個階段，最後讓您自己的團隊能夠接手。"
+      },
+      "actions": [
+        {
+          "href": "contact/",
+          "label": {
+            "en": "Start with a diagnosis",
+            "zh": "從現況診斷開始"
+          }
+        }
+      ],
+      "statement": {
+        "en": "True giants see what’s next.",
+        "zh": "真正的巨人，能更早掌握未來。"
+      }
+    },
+    {
+      "type": "rows",
+      "label": {
+        "en": "Four stages",
+        "zh": "四個階段"
+      },
+      "heading": {
+        "en": "From a first diagnosis to a team that runs it.",
+        "zh": "從第一次診斷，到團隊能自行運作。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Diagnose where you stand",
+            "zh": "診斷現況"
+          },
+          "body": {
+            "en": "We read the portfolio you have against the products you sell and the competitors you face.",
+            "zh": "我們把您現有的專利組合，與您銷售的產品和面對的競爭者放在一起檢視。"
+          }
+        },
+        {
+          "title": {
+            "en": "Define where you’re heading",
+            "zh": "定義去向"
+          },
+          "body": {
+            "en": "Together we set what the portfolio is for: protection, licensing income, a funding round, or entry to a new market.",
+            "zh": "我們共同確定專利組合的目的：保護、授權收入、募資，或進入新市場。"
+          }
+        },
+        {
+          "title": {
+            "en": "Build the IP system",
+            "zh": "建置制度"
+          },
+          "body": {
+            "en": "Disclosure, review and filing become a routine your company runs, with clear owners.",
+            "zh": "把提案、審查與申請變成公司內部有明確負責人的例行流程。"
+          }
+        },
+        {
+          "title": {
+            "en": "Hand over the capability",
+            "zh": "能力交棒"
+          },
+          "body": {
+            "en": "The engagement ends with your team trained and the records in your hands.",
+            "zh": "委託結束時，您的團隊已完成訓練，所有紀錄也在您手上。"
+          }
+        }
+      ]
+    },
+    {
+      "type": "bento",
+      "label": {
+        "en": "How we work",
+        "zh": "工作原則"
+      },
+      "heading": {
+        "en": "Three rules we keep.",
+        "zh": "我們堅持的三個原則。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Evidence you can check",
+            "zh": "可以查核的依據"
+          },
+          "body": {
+            "en": "Every finding in a report is traced to its source patents. Your own team can follow the trail.",
+            "zh": "報告中的每項發現都可追溯到來源專利，您的團隊可以沿著軌跡查核。"
+          }
+        },
+        {
+          "title": {
+            "en": "The same answer twice",
+            "zh": "兩次結果相同"
+          },
+          "body": {
+            "en": "A grade is reproducible: same patent, same pool, same score. If the pool changes, we say so.",
+            "zh": "評級可重現：同一件專利、同一個母體、同一個分數。若母體改變，我們會說明。"
+          }
+        },
+        {
+          "title": {
+            "en": "Advice apart from volume",
+            "zh": "建議與件數無關"
+          },
+          "body": {
+            "en": "Our retainer does not depend on how much you file. Your patents stay yours.",
+            "zh": "我們的顧問費不取決於您申請多少件。您的專利仍然屬於您。"
+          }
+        }
+      ]
+    },
+    {
+      "type": "notice",
+      "label": {
+        "en": "What we do not promise",
+        "zh": "我們不承諾的事"
+      },
+      "heading": {
+        "en": "Clear limits, stated first.",
+        "zh": "先把界線說清楚。"
+      },
+      "items": [
+        {
+          "body": {
+            "en": "That a patent will be granted, or that a product is free to sell. Those are legal conclusions, and they belong to your attorney.",
+            "zh": "專利一定核准，或產品可以自由銷售。這些是法律結論，屬於您的律師或代理人。"
+          }
+        },
+        {
+          "body": {
+            "en": "That a search found everything. Terrain Search is built to return the real patents nearest your idea, as published.",
+            "zh": "檢索找到了所有先前技術。Terrain 檢索的設計目標，是找出與您的構想最接近的真實專利，內容與公告一致。"
+          }
+        },
+        {
+          "body": {
+            "en": "That a grade is a price. A grade is a rating against a stated pool.",
+            "zh": "評級等於價格。評級是相對於明確母體的評比。"
+          }
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "heading": {
+        "en": "Tell us the patent question in front of you.",
+        "zh": "告訴我們，您眼前的專利問題是什麼。"
+      },
+      "lede": {
+        "en": "A filing decision, a portfolio to grade, a patent to license. We reply with a scope and a next step.",
+        "zh": "一項申請決策、一批待評級的專利、一件想授權的專利。我們會回覆建議的範圍與下一步。"
+      },
+      "actions": [
+        {
+          "href": "contact/",
+          "label": {
+            "en": "Contact the IP team",
+            "zh": "聯絡智財團隊"
+          }
+        },
+        {
+          "href": "services/",
+          "label": {
+            "en": "See the services",
+            "zh": "查看服務內容"
+          }
+        }
+      ]
+    }
+  ]
+}

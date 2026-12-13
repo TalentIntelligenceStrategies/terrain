@@ -1,0 +1,159 @@
+{
+  "title": {
+    "en": "Contact",
+    "zh": "聯絡我們"
+  },
+  "description": {
+    "en": "Contact the TIS IP team about strategy, grading, reports or licensing.",
+    "zh": "就智財策略、評級、報告或授權，與 TIS 智財團隊聯絡。"
+  },
+  "sections": [
+    {
+      "type": "pageHero",
+      "band": false,
+      "crumb": {
+        "en": "Contact",
+        "zh": "聯絡我們"
+      },
+      "title": {
+        "en": "Tell us the patent question in front of you.",
+        "zh": "告訴我們，您眼前的專利問題是什麼。"
+      },
+      "lede": {
+        "en": "A few lines are enough. We reply with a proposed scope and a next step.",
+        "zh": "幾句話就夠了。我們會回覆建議的範圍與下一步。"
+      }
+    },
+    {
+      "type": "form",
+      "heading": {
+        "en": "Write to the IP team.",
+        "zh": "寫信給智財團隊。"
+      },
+      "lede": {
+        "en": "This form opens your own email program with the message written, so you keep a copy.",
+        "zh": "這份表單會開啟您自己的電子郵件程式並帶入訊息，方便您留存。"
+      },
+      "subject": {
+        "en": "IP inquiry",
+        "zh": "智財服務洽詢"
+      },
+      "submit": {
+        "en": "Write the email",
+        "zh": "產生電子郵件"
+      },
+      "fields": [
+        {
+          "name": "who",
+          "type": "choice",
+          "required": true,
+          "label": {
+            "en": "I am with",
+            "zh": "我的身分"
+          },
+          "options": [
+            {
+              "en": "A startup",
+              "zh": "新創公司"
+            },
+            {
+              "en": "An investor or accelerator",
+              "zh": "投資人或加速器"
+            },
+            {
+              "en": "A university licensing office",
+              "zh": "大學技轉單位"
+            },
+            {
+              "en": "An in-house IP team",
+              "zh": "企業智財團隊"
+            },
+            {
+              "en": "Other",
+              "zh": "其他"
+            }
+          ]
+        },
+        {
+          "name": "topic",
+          "type": "choice",
+          "required": true,
+          "label": {
+            "en": "I am interested in",
+            "zh": "感興趣的項目"
+          },
+          "options": [
+            {
+              "en": "Not sure yet",
+              "zh": "尚未決定"
+            },
+            {
+              "en": "IP strategy",
+              "zh": "智財策略"
+            },
+            {
+              "en": "Terrain Grading",
+              "zh": "Terrain 評級"
+            },
+            {
+              "en": "Terrain Reports",
+              "zh": "Terrain 報告"
+            },
+            {
+              "en": "Terrain Licensing",
+              "zh": "Terrain 授權"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "required": true,
+          "half": true,
+          "auto": "name",
+          "label": {
+            "en": "Name",
+            "zh": "姓名"
+          }
+        },
+        {
+          "name": "org",
+          "half": true,
+          "auto": "organization",
+          "label": {
+            "en": "Organisation",
+            "zh": "單位名稱"
+          }
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "auto": "email",
+          "label": {
+            "en": "Email",
+            "zh": "電子郵件"
+          }
+        },
+        {
+          "name": "message",
+          "type": "textarea",
+          "required": true,
+          "label": {
+            "en": "Your question",
+            "zh": "您的問題"
+          },
+          "placeholder": {
+            "en": "Please leave out anything confidential about an unfiled invention.",
+            "zh": "尚未申請的發明細節，請先不要填寫。"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "en": "Nothing is sent from this page. Your message goes from your own email account to contact@tisglobalinc.com.",
+          "zh": "本頁不會傳送任何資料。訊息會由您自己的電子郵件帳號寄至 contact@tisglobalinc.com。"
+        }
+      ]
+    }
+  ]
+}

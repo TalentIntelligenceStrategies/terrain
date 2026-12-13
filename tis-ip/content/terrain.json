@@ -1,0 +1,168 @@
+{
+  "title": {
+    "en": "TIS Terrain",
+    "zh": "TIS Terrain"
+  },
+  "description": {
+    "en": "TIS Terrain is TIS’s family of patent products: Terrain Search, Terrain Licensing, Terrain Grading, Terrain Reports and Terrain Portfolio.",
+    "zh": "TIS Terrain 是 TIS 的專利產品家族：Terrain 檢索、授權、評級、報告與管理。"
+  },
+  "sections": [
+    {
+      "type": "pageHero",
+      "crumb": "TIS Terrain",
+      "title": {
+        "en": "Find it, value it, license it, manage it.",
+        "zh": "檢索、評級、授權、管理。"
+      },
+      "lede": {
+        "en": "TIS Terrain is our family of patent products. Search, valuation, licensing and management usually live in separate tools. Terrain puts them in one family.",
+        "zh": "TIS Terrain 是我們的專利產品家族。檢索、評價、授權與管理通常分散在不同工具裡，Terrain 把它們放進同一個家族。"
+      },
+      "actions": [
+        {
+          "href": "https://terrain.innovue.ltd",
+          "label": {
+            "en": "Open Terrain Search",
+            "zh": "開啟 Terrain 檢索"
+          }
+        }
+      ],
+      "media": {
+        "kind": "tiles"
+      }
+    },
+    {
+      "type": "products",
+      "detail": true,
+      "label": {
+        "en": "The five products",
+        "zh": "五項產品"
+      },
+      "heading": {
+        "en": "Five products, and where each one stands today.",
+        "zh": "五項產品，以及各自目前的進度。"
+      }
+    },
+    {
+      "type": "bento",
+      "label": {
+        "en": "Why these five belong together",
+        "zh": "為什麼是這五項"
+      },
+      "heading": {
+        "en": "One engine, one grade scale, one portfolio.",
+        "zh": "一個引擎、一套評級、一個組合。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "One engine",
+            "zh": "一個引擎"
+          },
+          "body": {
+            "en": "Terrain Search and Terrain Grading run on the same data and vector search. Terrain Licensing takes its patent records and grades from the same feed.",
+            "zh": "Terrain 檢索與 Terrain 評級使用同一套資料與向量檢索，Terrain 授權的專利紀錄與等級也來自同一個來源。"
+          }
+        },
+        {
+          "title": {
+            "en": "One grade scale",
+            "zh": "一套評級"
+          },
+          "body": {
+            "en": "The S to D grades that Terrain Grading prints are the ones that set a licensing bundle, and the ones a report cites.",
+            "zh": "Terrain 評級給出的 S 至 D 等級，同時也是授權組合的依據，以及報告引用的等級。"
+          }
+        },
+        {
+          "title": {
+            "en": "One portfolio",
+            "zh": "一個組合"
+          },
+          "body": {
+            "en": "The pool a patent is graded against is the portfolio that gets licensed. Terrain Portfolio is where a company keeps what the other four work on.",
+            "zh": "評級所比較的母體，就是用於授權的組合。Terrain 管理則是公司保存其他四項產品工作成果的地方。"
+          }
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "label": {
+        "en": "Brand, engine and analyst platform",
+        "zh": "品牌、引擎與分析平台"
+      },
+      "heading": {
+        "en": "TIS Terrain is the brand. Innovue is the engine.",
+        "zh": "TIS Terrain 是品牌，Innovue 是引擎。"
+      },
+      "body": [
+        {
+          "en": "We name our partners openly. Innovue provides the patent data and the search engine that Terrain Search and Terrain Grading run on. TIS analysts build every report on IPTECH, the analyst platform in-house IP teams use.",
+          "zh": "我們公開說明合作夥伴。Innovue 提供 Terrain 檢索與 Terrain 評級所使用的專利資料與檢索引擎；TIS 分析師則在企業智財團隊使用的分析平台 IPTECH 上完成每一份報告。"
+        }
+      ],
+      "partner": {
+        "name": "Innovue",
+        "mark": "../brand/logos/innovue/Innovue_Logo_Blue_eng_inline.svg",
+        "w": 205,
+        "h": 28,
+        "line": {
+          "en": "The engine behind TIS Terrain: patent data and vector search.",
+          "zh": "TIS Terrain 背後的引擎：專利資料與向量檢索。"
+        }
+      },
+      "list": [
+        {
+          "label": {
+            "en": "The brand",
+            "zh": "品牌"
+          },
+          "value": "TIS Terrain"
+        },
+        {
+          "label": {
+            "en": "The engine",
+            "zh": "引擎"
+          },
+          "value": "Innovue"
+        },
+        {
+          "label": {
+            "en": "The analyst platform",
+            "zh": "分析平台"
+          },
+          "value": "IPTECH"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "heading": {
+        "en": "Tell us the patent question in front of you.",
+        "zh": "告訴我們，您眼前的專利問題是什麼。"
+      },
+      "lede": {
+        "en": "A filing decision, a portfolio to grade, a patent to license. We reply with a scope and a next step.",
+        "zh": "一項申請決策、一批待評級的專利、一件想授權的專利。我們會回覆建議的範圍與下一步。"
+      },
+      "actions": [
+        {
+          "href": "contact/",
+          "label": {
+            "en": "Contact the IP team",
+            "zh": "聯絡智財團隊"
+          }
+        },
+        {
+          "href": "services/",
+          "label": {
+            "en": "See the services",
+            "zh": "查看服務內容"
+          }
+        }
+      ]
+    }
+  ]
+}

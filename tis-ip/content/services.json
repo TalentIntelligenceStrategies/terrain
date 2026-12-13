@@ -1,0 +1,446 @@
+{
+  "title": {
+    "en": "Services",
+    "zh": "服務"
+  },
+  "description": {
+    "en": "IP strategy, patent grading, analysis reports and licensing from TIS. Each has a stated scope and a fixed deliverable.",
+    "zh": "TIS 的智財策略、專利評級、分析報告與授權服務，每一項都有明確範圍與固定交付項目。"
+  },
+  "sections": [
+    {
+      "type": "pageHero",
+      "crumb": {
+        "en": "Services",
+        "zh": "服務"
+      },
+      "title": {
+        "en": "Patent work with a stated scope.",
+        "zh": "範圍明確的專利工作。"
+      },
+      "lede": {
+        "en": "Four services, one team. For each one we say what you send, what you receive and who does the work, before anything starts.",
+        "zh": "四項服務，一個團隊。每一項在開始之前，我們都會說明您需要提供什麼、會收到什麼，以及由誰執行。"
+      },
+      "actions": [
+        {
+          "href": "contact/",
+          "label": {
+            "en": "Ask for a scope",
+            "zh": "索取服務範圍"
+          }
+        }
+      ],
+      "statement": {
+        "en": "Our retainer does not depend on how much you file.",
+        "zh": "我們的顧問費，不取決於您申請多少件。"
+      }
+    },
+    {
+      "type": "trays",
+      "label": {
+        "en": "The four services",
+        "zh": "四項服務"
+      },
+      "heading": {
+        "en": "Strategy, grading, reports and licensing.",
+        "zh": "策略、評級、報告與授權。"
+      },
+      "items": [
+        {
+          "id": "strategy",
+          "label": {
+            "en": "IP strategy",
+            "zh": "智財策略"
+          },
+          "title": {
+            "en": "Decide what to file, where, and what to leave alone.",
+            "zh": "決定申請什麼、在哪裡申請，以及哪些不必申請。"
+          },
+          "body": {
+            "en": "A standing adviser for companies whose patents have to follow a product roadmap. Advice is separate from filing volume, so the recommendation can be to file less.",
+            "zh": "為專利必須跟著產品藍圖走的公司，提供長期顧問。建議與申請件數無關，所以我們也會建議少申請。"
+          },
+          "points": [
+            {
+              "en": "Strategic intelligence: where competitors file, and where they do not",
+              "zh": "策略情報：競爭者在哪裡申請、在哪裡沒有申請"
+            },
+            {
+              "en": "Application enhancement before a filing goes in",
+              "zh": "申請前的說明書與請求項強化"
+            },
+            {
+              "en": "Office-action strategy with your patent attorney",
+              "zh": "與您的專利代理人共同擬定答辯策略"
+            }
+          ],
+          "media": {
+            "kind": "spec",
+            "items": [
+              {
+                "label": {
+                  "en": "You send",
+                  "zh": "您提供"
+                },
+                "value": {
+                  "en": "Your product roadmap and current filings",
+                  "zh": "產品藍圖與現有申請案"
+                }
+              },
+              {
+                "label": {
+                  "en": "You receive",
+                  "zh": "您會收到"
+                },
+                "value": {
+                  "en": "A filing strategy, reviewed as the roadmap changes",
+                  "zh": "申請策略，並隨藍圖調整而更新"
+                }
+              },
+              {
+                "label": {
+                  "en": "Done by",
+                  "zh": "執行者"
+                },
+                "value": {
+                  "en": "TIS analysts, alongside your attorney",
+                  "zh": "TIS 分析師，與您的代理人協作"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "grading",
+          "code": "TG",
+          "label": {
+            "en": "Terrain Grading",
+            "zh": "Terrain 評級"
+          },
+          "title": {
+            "en": "Same patent, same pool, same score.",
+            "zh": "同一件專利、同一個母體、同一個分數。"
+          },
+          "body": {
+            "en": "A 0⁠–⁠100 strength rating, graded S to D, against a comparison pool we state up front. Every score breaks down to its indicators, so you can see why a patent landed where it did.",
+            "zh": "0⁠–⁠100 的強度評分，分為 S 至 D 級，比較母體事先說明。每個分數都能拆解回各項指標，您可以看到一件專利為何落在這個位置。"
+          },
+          "points": [
+            {
+              "en": "Eight pillars, from legal strength to licensing potential",
+              "zh": "八大面向，從法律強度到授權潛力"
+            },
+            {
+              "en": "One patent, or a whole portfolio in one pass",
+              "zh": "單一專利，或一次完成整個組合"
+            },
+            {
+              "en": "A grade is a rating against a pool, not a valuation",
+              "zh": "評級是相對於母體的評比，不是鑑價"
+            }
+          ],
+          "media": {
+            "kind": "spec",
+            "sample": {
+              "label": {
+                "en": "Sample format",
+                "zh": "格式範例"
+              },
+              "value": "Grade A · 82/100"
+            },
+            "items": [
+              {
+                "label": {
+                  "en": "You send",
+                  "zh": "您提供"
+                },
+                "value": {
+                  "en": "Patent numbers, or a portfolio list",
+                  "zh": "專利號，或專利組合清單"
+                }
+              },
+              {
+                "label": {
+                  "en": "You receive",
+                  "zh": "您會收到"
+                },
+                "value": {
+                  "en": "A grade and score for each patent, with its breakdown",
+                  "zh": "每件專利的等級與分數，以及指標拆解"
+                }
+              },
+              {
+                "label": {
+                  "en": "Done by",
+                  "zh": "執行者"
+                },
+                "value": {
+                  "en": "TIS analysts, working with the engine",
+                  "zh": "TIS 分析師搭配引擎"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "reports",
+          "code": "TR",
+          "label": {
+            "en": "Terrain Reports",
+            "zh": "Terrain 報告"
+          },
+          "title": {
+            "en": "Analysis with a fixed deliverable, not consulting hours.",
+            "zh": "固定交付項目的分析，而不是顧問時數。"
+          },
+          "body": {
+            "en": "Each report has a defined scope and is written by TIS analysts on IPTECH. Every finding is traced to its source patents, so your own team can check it.",
+            "zh": "每份報告都有明確範圍，由 TIS 分析師在 IPTECH 上撰寫。每項發現都可追溯到來源專利，您的團隊可以自行查核。"
+          },
+          "points": [
+            {
+              "en": "Competitor landscape: rivals’ filings, pace, fields and geography",
+              "zh": "競爭者布局：對手的申請量、節奏、領域與地區"
+            },
+            {
+              "en": "Design-around analysis: blocking patents, claim by claim, with options",
+              "zh": "迴避設計分析：逐項檢視阻礙專利，並提出選項"
+            },
+            {
+              "en": "Ordered one at a time, or as a package",
+              "zh": "可單份委託，也可組合委託"
+            }
+          ],
+          "media": {
+            "kind": "spec",
+            "items": [
+              {
+                "label": {
+                  "en": "You send",
+                  "zh": "您提供"
+                },
+                "value": {
+                  "en": "The question, and the technology it concerns",
+                  "zh": "問題，以及相關的技術內容"
+                }
+              },
+              {
+                "label": {
+                  "en": "You receive",
+                  "zh": "您會收到"
+                },
+                "value": {
+                  "en": "A report with every finding traced to its sources",
+                  "zh": "一份每項發現皆可追溯來源的報告"
+                }
+              },
+              {
+                "label": {
+                  "en": "Done by",
+                  "zh": "執行者"
+                },
+                "value": {
+                  "en": "TIS analysts, on IPTECH",
+                  "zh": "TIS 分析師，使用 IPTECH"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "licensing",
+          "code": "TL",
+          "label": {
+            "en": "Terrain Licensing",
+            "zh": "Terrain 授權"
+          },
+          "title": {
+            "en": "Short-term, non‑exclusive licences.",
+            "zh": "短期、非專屬授權。"
+          },
+          "body": {
+            "en": "TIS stands between licensor and licensee. A holder licenses patents that would otherwise sit idle; a licensee gets cover without a long negotiation.",
+            "zh": "TIS 居於授權方與被授權方之間。權利人把原本閒置的專利授權出去；被授權方不必經過冗長談判，就能取得保障。"
+          },
+          "points": [
+            {
+              "en": "A single patent at its holder’s price, or a curated bundle",
+              "zh": "單一專利由權利人定價，或選擇策劃好的專利組合"
+            },
+            {
+              "en": "Exclusive, long-term and sale deals go back to the holder",
+              "zh": "專屬、長期與買賣交易交回權利人"
+            },
+            {
+              "en": "University portfolios are welcome",
+              "zh": "歡迎大學專利組合加入"
+            }
+          ],
+          "media": {
+            "kind": "spec",
+            "items": [
+              {
+                "label": {
+                  "en": "You send",
+                  "zh": "您提供"
+                },
+                "value": {
+                  "en": "The patents you hold, or the field you need cover in",
+                  "zh": "您持有的專利，或您需要保障的領域"
+                }
+              },
+              {
+                "label": {
+                  "en": "You receive",
+                  "zh": "您會收到"
+                },
+                "value": {
+                  "en": "A licence with a verifiable TIS seal",
+                  "zh": "附有可驗證 TIS 標章的授權"
+                }
+              },
+              {
+                "label": {
+                  "en": "Done by",
+                  "zh": "執行者"
+                },
+                "value": {
+                  "en": "Terrain Licensing, with TIS between the parties",
+                  "zh": "Terrain 授權平台，由 TIS 居中服務雙方"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "rows",
+      "label": {
+        "en": "How an engagement runs",
+        "zh": "委託流程"
+      },
+      "heading": {
+        "en": "Four steps, the same for every service.",
+        "zh": "四個步驟，每項服務都相同。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Send the question",
+            "zh": "提出問題"
+          },
+          "body": {
+            "en": "Tell us what you are deciding. Leave out anything confidential about an unfiled invention; we do not need it to scope the work.",
+            "zh": "告訴我們您正在做的決定。尚未申請的發明細節請先不要提供，界定範圍並不需要這些資訊。"
+          }
+        },
+        {
+          "title": {
+            "en": "Scope and quote",
+            "zh": "界定範圍與報價"
+          },
+          "body": {
+            "en": "We reply with what is in scope, what is not, the deliverable and a quote for that case.",
+            "zh": "我們會回覆哪些在範圍內、哪些不在、交付項目，以及這個案件的報價。"
+          }
+        },
+        {
+          "title": {
+            "en": "Analysis",
+            "zh": "進行分析"
+          },
+          "body": {
+            "en": "TIS analysts do the work on the same engine and data the Terrain products run on.",
+            "zh": "TIS 分析師在 Terrain 產品所使用的同一套引擎與資料上完成工作。"
+          }
+        },
+        {
+          "title": {
+            "en": "Deliver and walk through",
+            "zh": "交付與說明"
+          },
+          "body": {
+            "en": "You receive the deliverable, and we walk your team through how each finding was reached.",
+            "zh": "您會收到交付項目，我們也會向您的團隊說明每項發現是如何得出的。"
+          }
+        }
+      ]
+    },
+    {
+      "type": "notice",
+      "label": {
+        "en": "Limits",
+        "zh": "服務界線"
+      },
+      "heading": {
+        "en": "What these services do not do.",
+        "zh": "這些服務不做的事。"
+      },
+      "lede": {
+        "en": "Saying this plainly is part of the scope.",
+        "zh": "把這些說清楚，本身就是服務範圍的一部分。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "No legal opinion",
+            "zh": "不提供法律意見"
+          },
+          "body": {
+            "en": "A report states its findings within its scope. It does not say a product infringes, or that a patent will be granted. Those calls belong to your attorney.",
+            "zh": "報告在其範圍內陳述發現，不會斷言產品是否侵權，也不會保證專利能否核准。這些判斷屬於您的律師或代理人。"
+          }
+        },
+        {
+          "title": {
+            "en": "No valuation",
+            "zh": "不做鑑價"
+          },
+          "body": {
+            "en": "A grade ranks a patent against a stated pool. It is not a price.",
+            "zh": "評級是將專利與明確的母體相比，不是價格。"
+          }
+        },
+        {
+          "title": {
+            "en": "No reading of a search",
+            "zh": "不解讀檢索結果"
+          },
+          "body": {
+            "en": "Terrain Search shows the patents that came back, as published. It says nothing about what the set means.",
+            "zh": "Terrain 檢索呈現檢索到的專利，內容與公告一致，不對結果代表什麼意義下任何結論。"
+          }
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "heading": {
+        "en": "Tell us the patent question in front of you.",
+        "zh": "告訴我們，您眼前的專利問題是什麼。"
+      },
+      "lede": {
+        "en": "A filing decision, a portfolio to grade, a patent to license. We reply with a scope and a next step.",
+        "zh": "一項申請決策、一批待評級的專利、一件想授權的專利。我們會回覆建議的範圍與下一步。"
+      },
+      "actions": [
+        {
+          "href": "contact/",
+          "label": {
+            "en": "Contact the IP team",
+            "zh": "聯絡智財團隊"
+          }
+        },
+        {
+          "href": "approach/",
+          "label": {
+            "en": "How we work",
+            "zh": "了解我們的做法"
+          }
+        }
+      ]
+    }
+  ]
+}
