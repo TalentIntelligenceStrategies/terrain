@@ -1,0 +1,178 @@
+{
+  "title": {
+    "en": "Inquire",
+    "zh": "洽詢"
+  },
+  "description": {
+    "en": "Tell us what you need: workplace group testing, long-term corporate implementation, or personal product details.",
+    "zh": "無論是企業職場團測、長期導入評估，或個人產品資訊諮詢，歡迎留下訊息。"
+  },
+  "sections": [
+    {
+      "type": "pageHero",
+      "band": false,
+      "crumb": {
+        "en": "Inquire",
+        "zh": "洽詢"
+      },
+      "title": {
+        "en": "Tell Us What You Need. Let’s Plan Your Next Step Together.",
+        "zh": "告訴我們您的需求，讓專人為您規劃下一步。"
+      },
+      "lede": {
+        "en": "Whether you are exploring workplace group testing, long-term corporate implementation, or personal product details, leave us a message and our team will reach out shortly.",
+        "zh": "無論是企業職場團測、長期導入評估，或個人產品資訊諮詢，歡迎留下訊息，我們將於近期內與您聯繫。"
+      }
+    },
+    {
+      "type": "form",
+      "heading": {
+        "en": "Write to TIS Health.",
+        "zh": "寫信給 TIS Health。"
+      },
+      "lede": {
+        "en": "This form opens your own email program with the message written, so you keep a copy.",
+        "zh": "這份表單會開啟您自己的電子郵件程式並帶入訊息，方便您留存。"
+      },
+      "subject": {
+        "en": "TIS Health inquiry",
+        "zh": "TIS Health 洽詢"
+      },
+      "submit": {
+        "en": "Submit Inquiry",
+        "zh": "送出洽詢"
+      },
+      "fields": [
+        {
+          "name": "who",
+          "type": "choice",
+          "required": true,
+          "label": {
+            "en": "I am a",
+            "zh": "您的身分"
+          },
+          "options": [
+            {
+              "en": "Company",
+              "zh": "企業"
+            },
+            {
+              "en": "Individual",
+              "zh": "個人"
+            }
+          ]
+        },
+        {
+          "name": "topic",
+          "type": "choice",
+          "required": true,
+          "label": {
+            "en": "I am interested in",
+            "zh": "感興趣的項目"
+          },
+          "options": [
+            {
+              "en": "Not Sure Yet: I’d Like to Learn More",
+              "zh": "尚未決定，希望進一步了解"
+            },
+            {
+              "en": "Workplace Group Testing",
+              "zh": "職場團測"
+            },
+            {
+              "en": "Long-term Implementation",
+              "zh": "長期導入方案"
+            },
+            {
+              "en": "Product information",
+              "zh": "產品資訊"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "required": true,
+          "half": true,
+          "auto": "name",
+          "label": {
+            "en": "Contact Name",
+            "zh": "聯絡人姓名"
+          }
+        },
+        {
+          "name": "company",
+          "half": true,
+          "auto": "organization",
+          "label": {
+            "en": "Company Name",
+            "zh": "公司名稱"
+          }
+        },
+        {
+          "name": "title",
+          "half": true,
+          "auto": "organization-title",
+          "label": {
+            "en": "Job Title",
+            "zh": "職稱"
+          }
+        },
+        {
+          "name": "size",
+          "half": true,
+          "label": {
+            "en": "Number of Employees",
+            "zh": "員工人數"
+          }
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "half": true,
+          "auto": "email",
+          "label": {
+            "en": "Email Address",
+            "zh": "電子郵件"
+          }
+        },
+        {
+          "name": "phone",
+          "type": "tel",
+          "half": true,
+          "auto": "tel",
+          "label": {
+            "en": "Phone Number",
+            "zh": "電話"
+          }
+        },
+        {
+          "name": "message",
+          "type": "textarea",
+          "label": {
+            "en": "Additional Comments",
+            "zh": "其他需求"
+          },
+          "placeholder": {
+            "en": "Please briefly describe your inquiry. Do not include personal health information or medical history.",
+            "zh": "請簡單描述您的需求。請勿填寫健康資料或病史資訊。"
+          }
+        }
+      ],
+      "consent": {
+        "en": "I have read and agree to the Personal Data Collection Notice.",
+        "zh": "我已閱讀並同意個人資料蒐集告知事項。"
+      },
+      "notes": [
+        {
+          "en": "This inquiry form collects only your basic contact details, so that TIS can reach you about your inquiry. It does not collect any personal health or medical history data.",
+          "zh": "本洽詢表單僅蒐集您的基本聯絡資訊，供 TIS 專人聯繫及業務諮詢之用，不蒐集任何個人健康或病史資料。"
+        },
+        {
+          "en": "Nothing is sent from this page. Your message goes from your own email account to contact@tisglobalinc.com.",
+          "zh": "本頁不會傳送任何資料。訊息會由您自己的電子郵件帳號寄至 contact@tisglobalinc.com。"
+        }
+      ]
+    }
+  ]
+}

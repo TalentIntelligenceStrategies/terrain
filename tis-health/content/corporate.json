@@ -1,0 +1,274 @@
+{
+  "title": {
+    "en": "For organisations",
+    "zh": "企業方案"
+  },
+  "description": {
+    "en": "Supporting employee health starts with a simple experience: workplace group testing first, then a long-term plan.",
+    "zh": "關心員工健康，從一次無負擔的體驗開始：先透過職場團測了解需求，再規劃長期健康照護。"
+  },
+  "sections": [
+    {
+      "type": "pageHero",
+      "crumb": {
+        "en": "For organisations",
+        "zh": "企業方案"
+      },
+      "title": {
+        "en": "Supporting Employee Health Starts with a Simple Experience.",
+        "zh": "關心員工健康，從一次無負擔的體驗開始。"
+      },
+      "lede": {
+        "en": "No heavy upfront commitments. Start with an introductory group testing experience, then build a tailored workplace healthcare roadmap from there.",
+        "zh": "不需一次到位的高門檻決策。先透過職場團測了解需求，再由專人為企業規劃合適的長期健康照護路徑。"
+      },
+      "actions": [
+        {
+          "href": "inquire/",
+          "label": {
+            "en": "Contact Corporate Team",
+            "zh": "預約企業洽談"
+          }
+        }
+      ],
+      "statement": {
+        "en": "People are every organization’s core asset.",
+        "zh": "人才，是企業最核心的資產。"
+      }
+    },
+    {
+      "type": "notice",
+      "label": {
+        "en": "Why employee health matters",
+        "zh": "為什麼企業應關心員工健康"
+      },
+      "heading": {
+        "en": "Every employee carries a team, and a family.",
+        "zh": "每一位員工的背後，都有一個團隊與一個家庭。"
+      },
+      "items": [
+        {
+          "body": {
+            "en": "Every employee is integral to your team’s momentum and their own family’s daily life.",
+            "zh": "每一位員工的背後，都連繫著一個團隊的運作，以及一個家庭的日常。"
+          }
+        },
+        {
+          "body": {
+            "en": "In today’s fast-paced workplace, prioritizing employee health is more than a benefit. It is an essential step toward building a supportive culture, fulfilling employer responsibility, and caring for talent over the long term.",
+            "zh": "在現今高壓、快節奏的職場環境中，企業對員工健康的關注，不只是福利制度的一環，更是建立友善職場、展現雇主責任，以及長期關懷人才的重要行動。"
+          }
+        }
+      ]
+    },
+    {
+      "type": "trays",
+      "id": "two-steps",
+      "label": {
+        "en": "Two-step approach",
+        "zh": "先體驗，再規劃"
+      },
+      "heading": {
+        "en": "Experience first, then plan.",
+        "zh": "先體驗，再規劃。"
+      },
+      "items": [
+        {
+          "id": "group-testing",
+          "label": {
+            "en": "Step 1",
+            "zh": "第一步"
+          },
+          "title": {
+            "en": "Experience First with Workplace Group Testing",
+            "zh": "職場團測，讓員工先體驗"
+          },
+          "body": {
+            "en": "Start with an introductory group testing experience. Our team brings convenient on-site testing directly to your workplace, providing employees with individual results while giving leadership an aggregated overview of group health trends.",
+            "zh": "無需繁瑣的前置採購。透過專業團隊到場檢測，讓員工在熟悉的職場環境中參與體驗，並取得個人檢測結果；企業則能透過整體彙總概況，了解團隊的健康關注需求。"
+          },
+          "cta": {
+            "href": "inquire/",
+            "label": {
+              "en": "Inquire About Group Testing",
+              "zh": "洽詢職場團測"
+            }
+          },
+          "media": {
+            "kind": "steps",
+            "title": {
+              "en": "Group testing in three steps",
+              "zh": "職場團測三步驟"
+            },
+            "items": [
+              {
+                "title": {
+                  "en": "Testing",
+                  "zh": "檢測"
+                },
+                "body": {
+                  "en": "Employees participate in quick, intuitive on-site testing designed to fit smoothly into their workday.",
+                  "zh": "員工於職場現場參與檢測，流程直覺順暢，不影響日常工作節奏。"
+                }
+              },
+              {
+                "title": {
+                  "en": "Results",
+                  "zh": "結果"
+                },
+                "body": {
+                  "en": "Each participant receives their individual test results directly, supporting personal health awareness.",
+                  "zh": "受測者本人取得個人檢測結果，自主了解自身檢測資訊。"
+                }
+              },
+              {
+                "title": {
+                  "en": "Summary",
+                  "zh": "彙總"
+                },
+                "body": {
+                  "en": "The organization receives de-identified, aggregated group insights to inform future healthcare initiatives.",
+                  "zh": "企業端取得去識別化之團體彙總資訊，作為規劃未來員工健康照護的參考。"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "long-term",
+          "label": {
+            "en": "Step 2",
+            "zh": "第二步"
+          },
+          "title": {
+            "en": "Plan for the Long Term",
+            "zh": "專人評估，規劃長期健康照護方案"
+          },
+          "body": {
+            "en": "Based on your organization’s size and workforce needs, our consultants tailor a sustainable, long-term healthcare roadmap during a dedicated consultation.",
+            "zh": "依企業規模與員工實際需求，由專人一對一規劃長期健康照護方案，讓健康關懷自然融入企業日常。"
+          },
+          "cta": {
+            "href": "inquire/",
+            "label": {
+              "en": "Schedule a Consultation",
+              "zh": "預約專人諮詢"
+            }
+          },
+          "media": {
+            "kind": "steps",
+            "title": {
+              "en": "Implementation process",
+              "zh": "導入流程"
+            },
+            "items": [
+              {
+                "title": {
+                  "en": "Submit an Inquiry",
+                  "zh": "線上提出洽詢"
+                },
+                "body": {
+                  "en": "Leave your organization’s basic details and initial needs.",
+                  "zh": "留下企業基本資訊與初步需求。"
+                }
+              },
+              {
+                "title": {
+                  "en": "Dedicated Consultation",
+                  "zh": "專人一對一聯繫"
+                },
+                "body": {
+                  "en": "We learn about your organization’s size and needs.",
+                  "zh": "深入了解貴司規模與需求。"
+                }
+              },
+              {
+                "title": {
+                  "en": "Group Testing or Tailored Proposal",
+                  "zh": "安排團測或深度面談"
+                },
+                "body": {
+                  "en": "An on-site experience or a proposal, as your needs call for.",
+                  "zh": "依需求啟動現場體驗或方案規劃。"
+                }
+              },
+              {
+                "title": {
+                  "en": "Long-Term Implementation",
+                  "zh": "規劃長期健康照護"
+                },
+                "body": {
+                  "en": "We stay alongside as care for your people becomes routine.",
+                  "zh": "陪伴企業持續落實人才關懷。"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "notice",
+      "label": {
+        "en": "Voluntary participation and data privacy",
+        "zh": "參與與資料隱私原則"
+      },
+      "heading": {
+        "en": "Voluntary for every employee. Private by design.",
+        "zh": "自願參與，尊重隱私。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Voluntary",
+            "zh": "自願參加"
+          },
+          "body": {
+            "en": "Participation is voluntary, with clear disclosure of testing and data processing practices beforehand.",
+            "zh": "職場團體檢測採行員工自願參加制，受測前皆會清楚說明檢測與資料處理方式。"
+          }
+        },
+        {
+          "title": {
+            "en": "No direct identifiers",
+            "zh": "不蒐集直接識別資料"
+          },
+          "body": {
+            "en": "Testing is initiated via a unique serial number and QR code without collecting direct identifiers such as names, national ID numbers, or phone numbers. Only gender and birth year are entered for test processing.",
+            "zh": "團測流程以專屬序號及 QR Code 進行，不要求受測者提供姓名、身分證字號或電話等直接識別資料，僅需輸入性別及出生年份以供檢測判讀。"
+          }
+        },
+        {
+          "title": {
+            "en": "Employers see the summary only",
+            "zh": "企業僅取得彙總資訊"
+          },
+          "body": {
+            "en": "Employers receive aggregated summary insights only. Individual test reports are never shared with employers or used for HR evaluations.",
+            "zh": "企業端僅會取得整體彙總資訊，不提供個別員工之檢測報告予雇主，亦不作為任何人事考核、升遷或管理依據。"
+          }
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "heading": {
+        "en": "Let’s Start a Conversation About Your Team’s Health.",
+        "zh": "開始為團隊規劃健康照護，從一場對話開始。"
+      },
+      "lede": {
+        "en": "Connect with the TIS corporate advisory team to explore the right approach for your organization.",
+        "zh": "歡迎與 TIS 企業顧問團隊聯繫，讓我們為您說明適合貴司需求的導入方式。"
+      },
+      "actions": [
+        {
+          "href": "inquire/",
+          "label": {
+            "en": "Contact Corporate Team",
+            "zh": "預約企業洽談"
+          }
+        }
+      ]
+    }
+  ]
+}

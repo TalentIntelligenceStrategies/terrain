@@ -40,3 +40,7 @@ build/
 # Internal notes, unconfirmed figures, the device photographs, exports and the
 # archived studies. tis-brand/base/kit.js reads local/<unit>.json on 127.0.0.1 only.
 tis-brand/local/
+
+# ── TIS Health: what is not public ───────────────────────────────────────────
+# The device photographs. tis-health/base/site.js reads local/ on 127.0.0.1 only.
+tis-health/local/

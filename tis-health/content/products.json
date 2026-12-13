@@ -1,0 +1,175 @@
+{
+  "title": {
+    "en": "Products",
+    "zh": "產品"
+  },
+  "description": {
+    "en": "The medical devices distributed by TIS. Specifications, usage instructions and intended applications are shown once the manufacturer confirms them.",
+    "zh": "TIS 經銷之醫療器材系列。產品規格、操作方式與適用範圍，待原廠確認後呈現。"
+  },
+  "sections": [
+    {
+      "type": "pageHero",
+      "crumb": {
+        "en": "Products",
+        "zh": "產品"
+      },
+      "title": {
+        "en": "Approved Medical Devices for Informed Everyday Health.",
+        "zh": "專業醫療器材，支援更從容的日常健康關注。"
+      },
+      "lede": {
+        "en": "Explore the medical devices distributed by TIS, including specifications, usage instructions, and intended applications.",
+        "zh": "瀏覽 TIS 經銷之醫療器材系列，深入了解產品規格、操作方式與適用範圍。"
+      },
+      "actions": [
+        {
+          "href": "inquire/",
+          "label": {
+            "en": "Inquire About a Product",
+            "zh": "洽詢產品資訊"
+          }
+        }
+      ],
+      "media": {
+        "kind": "devices",
+        "keys": [
+          "t39c",
+          "t59w"
+        ],
+        "labels": false
+      }
+    },
+    {
+      "type": "trays",
+      "label": {
+        "en": "The devices",
+        "zh": "產品系列"
+      },
+      "heading": {
+        "en": "Two devices, shown by model.",
+        "zh": "兩款產品，以型號呈現。"
+      },
+      "lede": {
+        "en": "Product names, descriptions and specifications use the manufacturer’s confirmed wording, and appear here once it is confirmed in writing.",
+        "zh": "產品名稱、簡介與規格皆採用原廠正式確認之文字，待書面確認後於此呈現。"
+      },
+      "items": [
+        {
+          "id": "t59w",
+          "chip": {
+            "en": "Pending manufacturer confirmation",
+            "zh": "待原廠確認"
+          },
+          "big": true,
+          "title": "T59W",
+          "cta": {
+            "href": "inquire/",
+            "label": {
+              "en": "Inquire About This Product",
+              "zh": "洽詢產品資訊"
+            }
+          },
+          "media": {
+            "kind": "device",
+            "key": "t59w"
+          }
+        },
+        {
+          "id": "t39c",
+          "chip": {
+            "en": "Pending manufacturer confirmation",
+            "zh": "待原廠確認"
+          },
+          "big": true,
+          "title": "T39C",
+          "cta": {
+            "href": "inquire/",
+            "label": {
+              "en": "Inquire About This Product",
+              "zh": "洽詢產品資訊"
+            }
+          },
+          "media": {
+            "kind": "device",
+            "key": "t39c"
+          }
+        }
+      ]
+    },
+    {
+      "type": "bento",
+      "label": {
+        "en": "How to choose and use safely",
+        "zh": "選購與使用須知"
+      },
+      "heading": {
+        "en": "Clear Information for More Confident Health Decisions.",
+        "zh": "懂得多一點，對自己與家人的照顧就更踏實一點。"
+      },
+      "lede": {
+        "en": "Everyone’s health needs and daily routine are unique. Before choosing any medical device, we encourage you to review three key considerations.",
+        "zh": "每個人的生活步調與健康需求都是獨一無二的。在了解或選擇任何醫療器材之前，我們建議您先確認以下三個重點。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Review Intended Users & Limitations",
+            "zh": "確認適用對象與限制"
+          },
+          "body": {
+            "en": "Check the approved scope of use to ensure the device aligns with your personal health monitoring needs.",
+            "zh": "仔細閱讀產品核准之適用範圍，確認是否符合您的日常健康關注需求。"
+          }
+        },
+        {
+          "title": {
+            "en": "Understand Proper Usage",
+            "zh": "了解正確操作方式"
+          },
+          "body": {
+            "en": "Familiarize yourself with the operating instructions and precautions outlined in the official user manual.",
+            "zh": "熟悉檢測流程與使用注意事項，確保每次使用皆符合原廠說明書規範。"
+          }
+        },
+        {
+          "title": {
+            "en": "Maintain Sound Medical Perspective",
+            "zh": "建立正確醫療觀念"
+          },
+          "body": {
+            "en": "Personal monitoring devices support everyday health awareness and do not replace professional medical diagnosis, regular check-ups, or clinical treatment.",
+            "zh": "家用或日常健康監測器材旨在協助您關注日常生理資訊，不可取代醫師診斷、定期檢查或專業醫療追蹤。"
+          }
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "heading": {
+        "en": "Whether for Your Team or for Yourself, Start with the Details.",
+        "zh": "無論為團隊或為自己，先從完整的資訊開始。"
+      },
+      "lede": {
+        "en": "Whether you are building proactive habits or following medical guidance, explore full product details and intended uses to make an informed choice.",
+        "zh": "無論是日常健康關注，或依循醫療建議的持續自我管理，先完整認識產品資訊與適用範圍，再做出最適合的選擇。"
+      },
+      "actions": [
+        {
+          "href": "inquire/",
+          "label": {
+            "en": "Personal Inquiry",
+            "zh": "個人專人洽詢"
+          }
+        },
+        {
+          "href": "corporate/",
+          "label": {
+            "en": "Explore Corporate Solutions",
+            "zh": "探索企業健康方案"
+          }
+        }
+      ]
+    }
+  ]
+}
