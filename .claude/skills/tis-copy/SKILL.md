@@ -97,7 +97,7 @@ Reuse these word for word. They live in `products/search/app/`.
 Scan every output against these.
 
 1. **No banned phrase.** Check the never-say list in `sales/answers.md` and §4 of
-   `~/Desktop/TIS/brand/brand-voice.md` (read only that section; read it rather than recall it).
+   `~/Desktop/TIS/_archive/2026-12-brand-v1/brand-voice.md` (read only that section; read it rather than recall it).
 2. **No hedge.** Cut *may*, *could potentially* and *helps you*. Commit to the claim or drop it.
 3. **No unbacked claim.** Every claim needs a basis: a figure with its scope, something the
    product does, or a named public source.

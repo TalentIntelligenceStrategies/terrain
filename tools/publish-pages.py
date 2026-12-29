@@ -16,11 +16,6 @@ stranger can open the result.
   brand/    fonts and the two Innovue marks the attribution line renders
   corpus/   engine.mjs · data.mjs · figures/ · thumbs/ AND NOTHING ELSE
             (from products/search/corpus/)
-  tis-brand/  the TIS brand kit: one page, four units, two languages
-            (from tis-brand/, BY NAMED PATH). tis-brand/local/ holds what is not
-            public (internal notes, an unconfirmed figure, device photographs,
-            exports) and is never in the set; the kit checks below refuse a
-            tree where any of it has leaked into a tracked file.
 
 THE PUBLISHED TREE KEEPS ITS OLD SHAPE so the shared URL, /terrain/app/, does
 not move. In the repository the app sits three levels below brand/ and links
@@ -58,26 +53,6 @@ REPO_BRAND, SITE_BRAND = '../../../brand/', '../brand/'
 # stays back is larger than what goes.
 CORPUS_FILES = ['engine.mjs', 'data.mjs']
 CORPUS_TREES = ['figures', 'thumbs']
-
-# tis-brand/ is named path by path for the same reason corpus/ is: local/ sits
-# beside these, and a directory copy is how it would travel.
-KIT = ROOT / 'tis-brand'
-KIT_PATHS = ['index.html', 'base', 'brand', 'content', 'family', 'studies']
-# What the public copy of the kit must not say: partners that are not named in
-# public, and a product brand whose owner has not approved its use.
-KIT_NEVER = ('lotus', '深禾', 'suntek', 'pg union', 'fairtech')
-RASTERS = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.tiff')
-
-# The unit sites (IP Strategy & Licensing, Health) and the engine they share, named path by path
-# for the same reason: tis-health/local/ holds the manufacturer's photographs.
-SITES = {
-    'tis-site': ['base'],
-    'tis-ip': ['index.html', 'base', 'content', 'services', 'terrain', 'approach', 'contact'],
-    'tis-health': ['index.html', 'base', 'content', 'corporate', 'products', 'science', 'inquire'],
-}
-# What a unit site must not say, beyond the names the kit refuses: a price, and Innovue's record
-# count, which needs Innovue's confirmation before it is public.
-SITE_NEVER = KIT_NEVER + ('nt$', 'twd', '180m', '180 million', '1.8 billion', '18 億', '1.8 億')
 
 FAIL = []
 
@@ -127,108 +102,8 @@ def checks():
         if tree in ('rounds', 'corpus', 'reference'):
             refuse(f'{tree} must not be published wholesale')
 
-    # 6 · THE BRAND KIT CARRIES NOTHING THAT STAYS LOCAL.
-    check_kit()
-
-    # 7 · NEITHER DO THE UNIT SITES.
-    check_sites()
-
-
-def kit_files():
-    for name in KIT_PATHS:
-        src = KIT / name
-        if src.is_file():
-            yield src
-        elif src.is_dir():
-            yield from (f for f in sorted(src.rglob('*')) if f.is_file() and f.name != '.DS_Store')
-
-
-def check_kit():
-    """The brand kit is public the moment it is staged. Refuse what must stay local."""
-    import json
-    if 'local' in KIT_PATHS:
-        refuse('tis-brand/local is in the publish set and must not be')
-    for name in KIT_PATHS:
-        if not (KIT / name).exists():
-            refuse(f'tis-brand/{name} is missing — the kit would publish broken')
-    for f in kit_files():
-        rel = f.relative_to(ROOT)
-        if 'local' in f.relative_to(KIT).parts:
-            refuse(f'{rel} is under local/ and must not be published')
-        if f.suffix.lower() in RASTERS:
-            refuse(f'{rel} is a raster — the kit publishes no photograph or export')
-            continue
-        try:
-            t = f.read_text(encoding='utf-8')
-        except UnicodeDecodeError:
-            refuse(f'{rel} is not text — the kit publishes text files only')
-            continue
-        low = t.lower()
-        for word in KIT_NEVER:
-            if word in low:
-                refuse(f'{rel} names "{word}", which stays out of the public kit')
-        if f.parent == KIT / 'content' and f.suffix == '.json':
-            k = json.loads(t)
-            if 'notes' in k:
-                refuse(f'{rel} carries internal notes — move them to tis-brand/local/')
-            for b in k.get('boards', []):
-                if b.get('device') or b.get('image'):
-                    refuse(f'{rel} board {b.get("id")} carries a photograph — it stays in tis-brand/local/')
-
-
-def site_files():
-    for site, paths in SITES.items():
-        for name in paths:
-            src = ROOT / site / name
-            if src.is_file():
-                yield src
-            elif src.is_dir():
-                yield from (f for f in sorted(src.rglob('*')) if f.is_file() and f.name != '.DS_Store')
-
-
-def check_sites():
-    """A unit site is public the moment it is staged. Refuse what must stay local."""
-    for site, paths in SITES.items():
-        if 'local' in paths:
-            refuse(f'{site}/local is in the publish set and must not be')
-        for name in paths:
-            if not (ROOT / site / name).exists():
-                refuse(f'{site}/{name} is missing — the site would publish broken')
-    for f in site_files():
-        rel = f.relative_to(ROOT)
-        if 'local' in rel.parts:
-            refuse(f'{rel} is under local/ and must not be published')
-        if f.suffix.lower() in RASTERS:
-            refuse(f'{rel} is a raster — a unit site publishes no photograph')
-            continue
-        try:
-            low = f.read_text(encoding='utf-8').lower()
-        except UnicodeDecodeError:
-            refuse(f'{rel} is not text — a unit site publishes text files only')
-            continue
-        for word in SITE_NEVER:
-            if word in low:
-                refuse(f'{rel} carries "{word}", which stays out of a public unit site')
-
 
 def stage(dest: Path):
-    for site, paths in SITES.items():
-        for name in paths:
-            src, to = ROOT / site / name, dest / site / name
-            to.parent.mkdir(parents=True, exist_ok=True)
-            if src.is_dir():
-                shutil.copytree(src, to, dirs_exist_ok=True, ignore=shutil.ignore_patterns('.DS_Store'))
-            else:
-                shutil.copy2(src, to)
-
-    for name in KIT_PATHS:
-        src, to = KIT / name, dest / 'tis-brand' / name
-        to.parent.mkdir(parents=True, exist_ok=True)
-        if src.is_dir():
-            shutil.copytree(src, to, dirs_exist_ok=True, ignore=shutil.ignore_patterns('.DS_Store'))
-        else:
-            shutil.copy2(src, to)
-
     for name, src in TREES.items():
         shutil.copytree(src, dest / name, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns('.DS_Store'))
@@ -293,18 +168,6 @@ def dry_run():
 def main():
     if '--dry-run' in sys.argv:
         return dry_run()
-    if '--check-kit' in sys.argv:
-        # the kit's refusals alone, so tools/test-gates.sh can watch each one fire
-        check_kit()
-        for f in FAIL:
-            print(f'refusing to publish: {f}', file=sys.stderr)
-        return 1 if FAIL else 0
-    if '--check-sites' in sys.argv:
-        # the unit sites' refusals alone, for tools/test-gates.sh
-        check_sites()
-        for f in FAIL:
-            print(f'refusing to publish: {f}', file=sys.stderr)
-        return 1 if FAIL else 0
     checks()
     if FAIL:
         print('refusing to publish:', file=sys.stderr)

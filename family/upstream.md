@@ -1,7 +1,8 @@
 # What the rest of TIS still says
 
-TIS's company brand files and website live in the TIS monorepo (`~/Desktop/TIS`), and nothing here
-edits them. This is the list of places that disagree with [`architecture.md`](architecture.md),
+TIS's company brand files and website live in the TIS hub (`~/Desktop/TIS`). The hub was
+restructured on 2026-12-29: its old brand files are archived, and the parent brand kit that used
+to sit here is now its `brand/`. Paths in the first table are the hub's old ones. This is the list of places that disagree with [`architecture.md`](architecture.md),
 for whoever takes the change across. Remove an item once it is fixed upstream.
 
 | Where | What it says | What it should say |
@@ -20,4 +21,4 @@ for whoever takes the change across. Remove an item once it is fixed upstream.
 
 | Where | What it says | What is open |
 | --- | --- | --- |
-| `tis-brand/` (the TIS parent brand's LinkedIn kit) | The near-black ground is the parent's, the IP page stands on deep slate, and the five product tiles have a slate face | `brand/identity.md` still gives near-black to Terrain, and the deck, mock-up and product use it. Decide whether Terrain follows the kit or the kit returns the ground. |
+| `~/Desktop/TIS/brand/` (the TIS parent brand, moved out of this repository) | The near-black ground is the parent's, the IP page stands on deep slate, and the five product tiles have a slate face | `brand/identity.md` still gives near-black to Terrain, and the deck, mock-up and product use it. Decide whether Terrain follows the kit or the kit returns the ground. |
